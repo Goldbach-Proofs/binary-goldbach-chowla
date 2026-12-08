@@ -1,5 +1,11 @@
 # Binary Goldbach–Chowla / Corrádi–Kátai (k = 2)
 
+**本仓库的数学突破是用 Lean 4 形式化证明了 1969 年提出的二元 Corrádi–Kátai 猜想。从提出到 2026 年的证明提交，相隔约 57 年。** 猜想断言，当目标整数 $N$ 取遍所有正整数时，Liouville 函数的二元反射相关和是 $o(N)$。因此，相关和除以 $N$ 后趋于零，这个结论覆盖每一个充分大的目标整数。全整数证明中的估计还给出了 $O(N/(\log N)^{1/2})$ 的定量界。仓库也形式化了 Möbius 对应结果，以及偶数目标上更快的近一整对数幂节省。[猜想陈述](https://arxiv.org/html/2608.13266v1#S1.SS2)
+
+**This repository formalizes a Lean 4 proof of the binary Corrádi–Kátai conjecture, posed in 1969, about 57 years before the 2026 proof submission.** The conjecture asserts that the binary reflected Liouville correlation is $o(N)$ as $N$ runs through all positive integers. The all-integer proof estimates also give a quantitative bound of $O(N/(\log N)^{1/2})$. The repository formalizes the Möbius analogue and a faster, near-full logarithmic saving at even targets. [Conjecture statement](https://arxiv.org/html/2608.13266v1#S1.SS2)
+
+全整数 Lean 定理使用随附的 Dirichlet GRH 形式化。独立构建和公理审计已通过，GRH 形式化仍在接受数学界复核。The all-integer Lean theorems use the vendored Dirichlet GRH formalization. The standalone build and axiom audit passed. Mathematical review of the GRH formalization is ongoing.
+
 ## 证明了什么猜想 / What conjecture is proved?
 
 本仓库形式化了 **Corrádi–Kátai 猜想的二元 Liouville 情形**。当 $N$ 取遍正整数并趋于无穷时，反射相关和满足
