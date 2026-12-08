@@ -1,5 +1,7 @@
 # Binary Goldbach–Chowla / Corrádi–Kátai (k = 2)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24971842.svg)](https://doi.org/10.5281/zenodo.24971842)
+
 **本仓库的数学突破是用 Lean 4 形式化证明了 1969 年提出的二元 Corrádi–Kátai 猜想。从提出到 2026 年的证明提交，相隔约 57 年。** 猜想断言，当目标整数 $N$ 取遍所有正整数时，Liouville 函数的二元反射相关和是 $o(N)$。因此，相关和除以 $N$ 后趋于零，这个结论覆盖每一个充分大的目标整数。全整数证明中的估计还给出了 $O(N/(\log N)^{1/2})$ 的定量界。仓库也形式化了 Möbius 对应结果，以及偶数目标上更快的近一整对数幂节省。[猜想陈述](https://arxiv.org/html/2608.13266v1#S1.SS2)
 
 **This repository formalizes a Lean 4 proof of the binary Corrádi–Kátai conjecture, posed in 1969, about 57 years before the 2026 proof submission.** The conjecture asserts that the binary reflected Liouville correlation is $o(N)$ as $N$ runs through all positive integers. The all-integer proof estimates also give a quantitative bound of $O(N/(\log N)^{1/2})$. The repository formalizes the Möbius analogue and a faster, near-full logarithmic saving at even targets. [Conjecture statement](https://arxiv.org/html/2608.13266v1#S1.SS2)
@@ -9,6 +11,14 @@
 **纸面稿公开顺序。** 项目成员 Visio-Vanitas（Chihaya Anon）于北京时间 **2026-12-04 23:12:54** 公开推送项目证明稿。它在无零点半平面假设下给出**偶数目标 Liouville 反射和的近一整对数幂节省**，在两份稿件共同覆盖的这一结论上，**比 Karalis–Cleveland 的 K3 第一版早约 25 小时 10 分钟**。Karalis–Cleveland 的 K1 更早于同日 **21:58:47** 登记，给出单目标双线性估计和全整数的条件性 $o(N)$。K3 第一版随后于北京时间 **2026-12-06 00:22:53** 登记，将同级别的定量界给到所有整数目标。全整数 Lean 证明的提交和核验日期见下文。[项目证明稿](https://github.com/Visio-Vanitas/goldbach-chowla/tree/a44433dba9584a36bcfa299051868e47a0015916) · [K1](https://doi.org/10.5281/zenodo.24832945) · [K3 第一版](https://api.datacite.org/dois/10.5281/zenodo.24867496)
 
 **Public manuscript chronology.** Project member Visio-Vanitas (Chihaya Anon) publicly pushed our proof manuscript on **2026-12-04 at 15:12:54 UTC**. Its near-full logarithmic saving for reflected Liouville correlations at even targets, under a zero-free half-plane hypothesis, was public **about 25 hours and 10 minutes before K3 v1**. Karalis–Cleveland’s earlier K1 deposit at **13:58:47 UTC on December 4** gave a single-target bilinear estimate and conditional all-integer $o(N)$. K3 v1, registered on **2026-12-05 at 16:22:53 UTC**, gave the near-full quantitative saving at all integer targets. The all-integer Lean proof commits and verification dates are recorded below. [Project manuscript](https://github.com/Visio-Vanitas/goldbach-chowla/tree/a44433dba9584a36bcfa299051868e47a0015916) · [K1](https://doi.org/10.5281/zenodo.24832945) · [K3 v1](https://api.datacite.org/dois/10.5281/zenodo.24867496)
+
+## Zenodo 归档与引用 / Zenodo archive and citation
+
+Zenodo 已公开归档软件版本 **v1.0.0**，包含 Lean 源码、锁定依赖、审计脚本和预印本。引用这个版本时请使用版本 DOI **10.5281/zenodo.24971842**。 [Zenodo 记录](https://zenodo.org/records/24971842) · [GitHub Release v1.0.0](https://github.com/Goldbach-Proofs/binary-goldbach-chowla/releases/tag/v1.0.0)
+
+Cite the archived software version using its version DOI.
+
+> goldbach-proofs. (2026). *A Lean Formalization of the Binary Corrádi–Kátai Conjecture* (v1.0.0) [Software]. Zenodo. https://doi.org/10.5281/zenodo.24971842
 
 ## 论文 / Preprint
 
