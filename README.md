@@ -83,6 +83,23 @@ Let $f$ be the Liouville function $\lambda$ or the Möbius function $\mu$. Write
 
 `Results.lean` imports the declarations above. The `#check` commands in `Audit.lean` print the full Lean types, including quantifiers and thresholds. The original `KcTargetThm15Two*` proofs leave the half-plane premise unused. The `AllN` versions copy those proofs and remove that premise. The all-integer proofs choose exponent parameter $1/2$ and give a normalized bound of $O((\log N)^{-1/2})$. The Lean declarations state $o(N)$.
 
+## Lean 证明与核验证据 / Lean proof and verification evidence
+
+**全整数 Liouville 和 Möbius 定理已通过 Lean 4 内核检查。** 可复核的证明材料是本仓库的 Lean 源码及其锁定依赖。 [定理入口](Results.lean) · [公理审计脚本](Audit.lean) · [Lean 工具链](lean-toolchain) · [依赖锁文件](lake-manifest.json)
+
+| 证据 / Evidence | 核验范围 / What was checked |
+| --- | --- |
+| Lean 源码 / Lean proof sources | `Results.lean` 同时导入六个上游定理、两个 `AllN` 定理及其依赖。运行 `lake build` 时，Lean 检查证明项并生成本地 `.olean` 模块。 |
+| 独立构建 / Standalone build | 在独立克隆中验证源码提交 `b1954dd`，使用 Lean `v4.36.0` 和锁定的 Mathlib。Lake 输出 `Build completed successfully (19888 jobs).`，包括 `Results` 汇总模块。 |
+| 命题与公理审计 / Statement and axiom audit | `lake env lean Audit.lean` 对八个相关和定理及 `New.grh`、`riemannHypothesis` 运行 `#check` 和 `#print axioms`。十项输出均为 `[propext, Classical.choice, Quot.sound]`，其中没有 `sorryAx` 或项目自设公理。 |
+| 占位证明扫描 / Placeholder scan | 扫描构建与审计所用的 Lean 源码，未发现 `sorry`。上游 `Challenge.lean` 的占位证明只用于 Comparator 的挑战题面，位于本仓库构建闭包之外。 |
+
+[独立构建所用提交](https://github.com/Goldbach-Proofs/binary-goldbach-chowla/commit/b1954ddadc876eddcee2767309a0db4ad2ae832c)
+
+这里的可复核 Lean 证书由**源码中的证明项、锁定的工具链与依赖、以及可重跑的审计**组成。`.olean` 是本地构建生成物。随附 GRH 项目报告了 nanoda、con-leche、con-ron 和 Comparator 的独立核验，所报告的对象是上游 GRH 项目。本仓库的全整数结果依赖其中的 `New.grh`。12 月 4 日手稿定理 A 的无条件有界根基估计属于手稿证明，项目提供了结构性 Lean 核验。 [上游 GRH 核验说明](Migrated/lsernau/grh-lean/grh_show_term/README.md) · [手稿项目的形式化范围](https://github.com/Visio-Vanitas/goldbach-chowla#status-scope-and-provenance)
+
+The reproducible Lean evidence consists of the proof terms in the source, the pinned toolchain and dependencies, and the audit script. At source revision `b1954dd`, a standalone clone passed `lake build` and all ten `#print axioms` checks with exactly `propext`, `Classical.choice`, and `Quot.sound`. Lake generates the compiled `.olean` modules locally. The independent-checker reports concern the upstream GRH development used by this repository. The December 4 manuscript’s unconditional bounded-radical estimate is a manuscript proof with structural Lean checks. [Audit script](Audit.lean) · [Upstream GRH checks](Migrated/lsernau/grh-lean/grh_show_term/README.md)
+
 ## 依赖和核验 / Dependencies and verification
 
 全部结论通过社区辅助模块（反射例外对、典型抵消、Möbius 补集与大位移估计、Farey 双曲线矩形、等差数列误差）依赖随附的 GRH 形式化。Levent Alpöge 与 Claude 的工作于 2026-11-20 公布。随附 README 记录了 nanoda、con-leche、con-ron 和 Comparator 的独立核验，数学界仍在复核。
