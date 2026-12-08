@@ -18,7 +18,7 @@ private lemma kcl_log_one_add_ge_half {κ : ℝ} (hκ0 : 0 < κ) (hκ1 : κ ≤ 
   linarith
 
 set_option maxHeartbeats 4000000 in
-lemma kcl_typical_all :
+lemma kcl_typical_all_thm15 :
     ∀ ε : ℝ, 0 < ε → ε < 1 → ∀ A : ℝ, 0 < A →
       ∃ k : ℕ, 1 ≤ k ∧ ∃ C : ℝ, 0 < C ∧ ∃ H₀ : ℕ, 4 ≤ H₀ ∧ ∀ H ≥ H₀,
         let L := Real.log (H : ℝ)
@@ -1285,7 +1285,7 @@ lemma kcl_typical_all :
 end
 end ChowlaLiouvilleTop
 
-namespace KcLiouvilleParity
+namespace KcThm15TwoLiouvilleParity
 open Finset
 open scoped Classical
 noncomputable section
@@ -1422,9 +1422,9 @@ theorem exceptional_card_double {H : ℕ} (hH : 4 ≤ H) (k : ℕ) :
   exact fun h => h₂ (typical_descends hH h)
 
 end
-end KcLiouvilleParity
+end KcThm15TwoLiouvilleParity
 
-namespace KcLiouvilleParity
+namespace KcThm15TwoLiouvilleParity
 open Finset
 open scoped Classical
 noncomputable section
@@ -1518,9 +1518,9 @@ private theorem filter_eq_selected {α : Type*} (s : Finset α) (P : α → Prop
   congr
 
 end
-end KcLiouvilleParity
+end KcThm15TwoLiouvilleParity
 
-open KcLiouvilleParity
+open KcThm15TwoLiouvilleParity
 open scoped Classical
 
 theorem Conjectures.Goldbach.KcTargetThm15TwoLiouville : ((∃ β₀ : ℝ, β₀ < 1 ∧ ∀ (q : ℕ) [NeZero q] (χ : DirichletCharacter ℂ q) (s : ℂ), β₀ < s.re → DirichletCharacter.LFunction χ s ≠ 0) →
@@ -1530,7 +1530,7 @@ theorem Conjectures.Goldbach.KcTargetThm15TwoLiouville : ((∃ β₀ : ℝ, β�
   classical
   intro _ ε hε
   obtain ⟨k, hk, C, hC, H₁, hH₁, good⟩ :=
-    ChowlaLiouvilleTop.kcl_typical_all (1 / 2 : ℝ) (by norm_num) (by norm_num)
+    ChowlaLiouvilleTop.kcl_typical_all_thm15 (1 / 2 : ℝ) (by norm_num) (by norm_num)
       (1 - (1 / 2 : ℝ)) (by norm_num)
   obtain ⟨D, hD, H₂, hH₂, bad⟩ :=
     Conjectures.Goldbach.ChowlaReflectedExceptionalPairs (1 / 2 : ℝ) (by norm_num)
@@ -1553,7 +1553,7 @@ theorem Conjectures.Goldbach.KcTargetThm15TwoLiouville : ((∃ β₀ : ℝ, β�
   have hbad : ((exceptional (2 * H) (2 * k + 2)).card : ℝ) ≤
       D * ((2 * H : ℕ) : ℝ) / (Real.log ((2 * H : ℕ) : ℝ)) ^ e := by
     simpa only [exceptional, typical, indices, hits, bandCount, scale, e,
-      KcLiouvilleParity.filter_eq_selected] using hb
+      KcThm15TwoLiouvilleParity.filter_eq_selected] using hb
   have hsub : ((exceptional H k).card : ℝ) ≤ ((exceptional (2 * H) (2 * k + 2)).card : ℝ) :=
     by exact_mod_cast exceptional_card_double hH k
   have hexc : ((exceptional H k).card : ℝ) ≤ 2 * D * (H : ℝ) / L ^ e := by
@@ -1562,7 +1562,7 @@ theorem Conjectures.Goldbach.KcTargetThm15TwoLiouville : ((∃ β₀ : ℝ, β�
     rw [show D * (2 * (H : ℝ)) = 2 * D * H by ring]
     apply div_le_div_of_nonneg_left (by positivity) hden
     apply Real.rpow_le_rpow hLp.le _ (by norm_num [e])
-    simpa [L] using (KcLiouvilleParity.log_double hH).1
+    simpa [L] using (KcThm15TwoLiouvilleParity.log_double hH).1
   have ht : ∀ b : Bool, |∑ n ∈ (Finset.Ioo 0 H).filter (fun n =>
     typical H k (H - n) ∧ (b = true → ¬ typical H k n)),
     (ArithmeticFunction.liouville n : ℝ) * (ArithmeticFunction.liouville (H - n) : ℝ)| ≤
@@ -1570,13 +1570,13 @@ theorem Conjectures.Goldbach.KcTargetThm15TwoLiouville : ((∃ β₀ : ℝ, β�
     intro b
     have hraw := good H h₁ b
     simpa only [typical, indices, hits, bandCount, scale, L, e,
-      KcLiouvilleParity.filter_eq_selected] using hraw
+      KcThm15TwoLiouvilleParity.filter_eq_selected] using hraw
   have hfalse := ht false
   have htrue := ht true
   simp only [Bool.false_eq_true, false_implies, and_true] at hfalse
   simp only [eq_self, true_implies] at htrue
-  have hsum := KcLiouvilleParity.three_way_reflected_bound (H := H)
-    (fun n => (ArithmeticFunction.liouville n : ℝ)) KcLiouvilleParity.abs_liouville_real_le_one
+  have hsum := KcThm15TwoLiouvilleParity.three_way_reflected_bound (H := H)
+    (fun n => (ArithmeticFunction.liouville n : ℝ)) KcThm15TwoLiouvilleParity.abs_liouville_real_le_one
     (typical H k) hfalse htrue hexc
   have heq : (∑ n ∈ Finset.Ioo 0 H,
     (ArithmeticFunction.liouville n : ℝ) * (ArithmeticFunction.liouville (H - n) : ℝ)) =
