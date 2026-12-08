@@ -41,7 +41,7 @@ Each `#print axioms` should list only `propext`, `Classical.choice`, and `Quot.s
 - 拆题与归约 / Decomposition and reduction: Visio-Vanitas (Chihaya Anon), [PR #8110](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/8110), 2026-12-04.
 - `ChowlaReflectedExceptionalPairs`: @l1ssandra (`b5245cfb21`).
 - `ChowlaTypicalLiouvilleCancellation`: @xilin3 (`3f6f61a26a`).
-- `BinaryChowlaMoebius`: @xilin3 (`8bab4aa9e5`). 内联复用 / Reuses 162 lemmas from `ChowlaTypicalMoebiusCancellation`. [Issue #8308](https://github.com/CGandGameEngineLearner/goldbach-proofs/issues/8308)
+- `BinaryChowlaMoebius`: @xilin3 (`8bab4aa9e5`). 内联复用 / Reuses 162 lemmas from `ChowlaTypicalMoebiusCancellation`. 内联副本使用独立的辅助命名空间，以便与 Liouville 模块一起导入。 The inlined copies use distinct helper namespaces so both sets of results can be imported together. [Issue #8308](https://github.com/CGandGameEngineLearner/goldbach-proofs/issues/8308)
 - `BinaryChowlaLiouville`: @socralee (`b0f517112f`).
 - `MoebiusGoldbachComplement`: @wlwlw (`15193f84c5`).
 - `MoebiusShiftedPrimesLargeShift`: @cediric (`dd179041b2`).
