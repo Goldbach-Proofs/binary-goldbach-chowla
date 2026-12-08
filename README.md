@@ -1,12 +1,29 @@
-# Binary Goldbach–Chowla / Corrádi–Kátai (k = 2)
+# A Formalized Proof of the Corrádi–Kátai Conjecture (1969) in Lean 4
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24971842.svg)](https://doi.org/10.5281/zenodo.24971842)
+This repository contains a Lean 4 formalized proof of the binary **Corrádi–Kátai conjecture**. The reflected Liouville correlation is $o(N)$ as $N$ runs through all positive integers, including odd and even targets. The development also proves the Möbius analogue and quantitative bounds for both correlations. The proofs use `New.grh`, a theorem from the accompanying Dirichlet $L$-function GRH formalization. That upstream formalization has passed independent machine checks and remains under mathematical review. The repository records machine verification. It provides no evidence of journal peer review or a consensus assessment by the mathematical community.
 
-**本仓库的数学突破是用 Lean 4 形式化证明了 1969 年提出的二元 Corrádi–Kátai 猜想。从提出到 2026 年的证明提交，相隔约 57 年。** 猜想断言，当目标整数 $N$ 取遍所有正整数时，Liouville 函数的二元反射相关和是 $o(N)$。因此，相关和除以 $N$ 后趋于零，这个结论覆盖每一个充分大的目标整数。全整数证明中的估计还给出了 $O(N/(\log N)^{1/2})$ 的定量界。仓库也形式化了 Möbius 对应结果，以及偶数目标上更快的近一整对数幂节省。[猜想陈述](https://arxiv.org/html/2608.13266v1#S1.SS2)
+[Preprint](paper/main.pdf) · [Lean statements](Results.lean) · [Independent Linux reproduction](https://github.com/Goldbach-Proofs/binary-goldbach-chowla/discussions/3) · [Zenodo v1.0.0](https://doi.org/10.5281/zenodo.24971842)
 
-**This repository formalizes a Lean 4 proof of the binary Corrádi–Kátai conjecture, posed in 1969, about 57 years before the 2026 proof submission.** The conjecture asserts that the binary reflected Liouville correlation is $o(N)$ as $N$ runs through all positive integers. The all-integer proof estimates also give a quantitative bound of $O(N/(\log N)^{1/2})$. The repository formalizes the Möbius analogue and a faster, near-full logarithmic saving at even targets. [Conjecture statement](https://arxiv.org/html/2608.13266v1#S1.SS2)
+Alternative spellings include **Corradi-Katai conjecture** and **Corradi and Katai conjecture**. [Original statement in modern notation, equation (1.6)](https://arxiv.org/html/2608.13266v1#S1.SS2)
 
-全整数 Lean 定理使用随附的 Dirichlet GRH 形式化。独立构建和公理审计已通过，GRH 形式化仍在接受数学界复核。The all-integer Lean theorems use the vendored Dirichlet GRH formalization. The standalone build and axiom audit passed. Mathematical review of the GRH formalization is ongoing.
+本仓库用 Lean 4 形式化了 1969 年提出的二元 Corrádi–Kátai 猜想，覆盖所有充分大的奇数与偶数目标，并给出 Möbius 对应结果。证明调用随附 Dirichlet GRH 形式化中的定理 `New.grh`。上游已通过独立机器核验，数学复核仍在进行。
+
+## Results at a glance / 主要结果
+
+For $f=\lambda$ (Liouville) or $f=\mu$ (Möbius), set $S_f(N)=\sum_{n=1}^{N-1} f(n)f(N-n)$. For every real $\delta>0$ there is $N_0$ such that $|S_f(N)|\le\delta N$ for every integer $N\ge N_0$. Equivalently, $|S_f(N)|/N\to 0$. In Lean, the extra zero-index term in `Finset.range N` vanishes.
+
+| Scope | Result | Lean source |
+| --- | --- | --- |
+| All positive integer targets, Liouville | $S_\lambda(N)=o(N)$, the binary conjecture | [`KcTargetThm15TwoLiouvilleAllN`](Conjectures/Goldbach/KcTargetThm15TwoLiouvilleAllN.lean#L1526) |
+| All positive integer targets, Möbius | $S_\mu(N)=o(N)$ | [`KcTargetThm15TwoMoebiusAllN`](Conjectures/Goldbach/KcTargetThm15TwoMoebiusAllN.lean#L114) |
+| All positive integer targets, both functions | The proof estimates give $O(N/\sqrt{\log N})$ before the final threshold argument | [Liouville argument](Conjectures/Goldbach/KcTargetThm15TwoLiouvilleAllN.lean#L1532) · [Möbius argument](Conjectures/Goldbach/KcTargetThm15TwoMoebiusAllN.lean#L120) |
+| Sufficiently large even targets, both functions | $O_\varepsilon(N/(\log N)^{1-\varepsilon})$ for each fixed $0<\varepsilon<1$, stated directly as Lean theorems | [`BinaryChowlaLiouville`](Conjectures/Goldbach/BinaryChowlaLiouville.lean) · [`BinaryChowlaMoebius`](Conjectures/Goldbach/BinaryChowlaMoebius.lean) |
+
+The [independent Linux report](https://github.com/Goldbach-Proofs/binary-goldbach-chowla/discussions/3) by @lvjc24 records a source build of the project and its vendored GRH modules at `618956e` with the pinned mathlib cache. [Audit.lean](Audit.lean) reports only `propext`, `Classical.choice`, and `Quot.sound` for all ten audited declarations, including the two `AllN` theorems and `New.grh`. The [Windows reproduction and follow-up](https://github.com/Goldbach-Proofs/binary-goldbach-chowla/discussions/1#discussioncomment-20238138) document which cached artifacts were used. [MIT verification records for the shorter upstream GRH proof](https://math.mit.edu/~drew/shortgrh/)
+
+## Research context / 研究背景
+
+Mangerel proved that both products of Liouville signs occur at each sufficiently large target. Krishnamoorthy obtained quantitative cancellation for almost all targets. The `AllN` theorems cover every sufficiently large target by combining typical cancellation, a reflected exceptional-pair estimate, and a doubling argument for exceptional pairs. The manuscript timeline and comparisons with contemporaneous conditional estimates are below. [Mangerel](https://academic.oup.com/imrn/article/2024/16/11865/7704606) · [Krishnamoorthy](https://arxiv.org/html/2608.13266v1#S1.SS1) · [Project preprint](paper/main.pdf)
 
 **纸面稿公开顺序。** 项目成员 Visio-Vanitas（Chihaya Anon）于北京时间 **2026-12-04 23:12:54** 公开推送项目证明稿。它在无零点半平面假设下给出**偶数目标 Liouville 反射和的近一整对数幂节省**，在两份稿件共同覆盖的这一结论上，**比 Karalis–Cleveland 的 K3 第一版早约 25 小时 10 分钟**。Karalis–Cleveland 的 K1 更早于同日 **21:58:47** 登记，给出单目标双线性估计和全整数的条件性 $o(N)$。K3 第一版随后于北京时间 **2026-12-06 00:22:53** 登记，将同级别的定量界给到所有整数目标。全整数 Lean 证明的提交和核验日期见下文。[项目证明稿](https://github.com/Visio-Vanitas/goldbach-chowla/tree/a44433dba9584a36bcfa299051868e47a0015916) · [K1](https://doi.org/10.5281/zenodo.24832945) · [K3 第一版](https://api.datacite.org/dois/10.5281/zenodo.24867496)
 
@@ -166,6 +183,8 @@ All results depend on the vendored GRH formalization through the community modul
 Lean is pinned to `v4.36.0` and Mathlib to `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
 
 ```sh
+git clone https://github.com/Goldbach-Proofs/binary-goldbach-chowla.git
+cd binary-goldbach-chowla
 lake exe cache get
 lake build
 lake env lean Audit.lean
