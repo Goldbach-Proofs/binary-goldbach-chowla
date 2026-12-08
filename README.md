@@ -1,12 +1,12 @@
 # A Formalized Proof of the Corrádi–Kátai Conjecture (1969) in Lean 4
 
-This repository contains a Lean 4 formalized proof of the binary **Corrádi–Kátai conjecture**. The reflected Liouville correlation is $o(N)$ as $N$ runs through all positive integers, including odd and even targets. The development also proves the Möbius analogue and quantitative bounds for both correlations. The proofs use `New.grh`, a theorem from the accompanying Dirichlet $L$-function GRH formalization. That upstream formalization has passed independent machine checks and remains under mathematical review. The repository records machine verification. It provides no evidence of journal peer review or a consensus assessment by the mathematical community.
+This repository contains a Lean 4 formalized proof of the binary **Corrádi–Kátai conjecture**. The reflected Liouville correlation is $o(N)$ as $N$ runs through all positive integers, including odd and even targets. The development also proves the Möbius analogue and quantitative bounds for both correlations. The proofs use `New.grh`, a theorem from the accompanying Dirichlet $L$-function GRH formalization. The upstream Dirichlet GRH proof has passed independent formal verification. [Verification records](https://math.mit.edu/~drew/shortgrh/)
 
 [Preprint](paper/main.pdf) · [Lean statements](Results.lean) · [Independent Linux reproduction](https://github.com/Goldbach-Proofs/binary-goldbach-chowla/discussions/3) · [Zenodo v1.0.0](https://doi.org/10.5281/zenodo.24971842)
 
 Alternative spellings include **Corradi-Katai conjecture** and **Corradi and Katai conjecture**. [Original statement in modern notation, equation (1.6)](https://arxiv.org/html/2608.13266v1#S1.SS2)
 
-本仓库用 Lean 4 形式化了 1969 年提出的二元 Corrádi–Kátai 猜想，覆盖所有充分大的奇数与偶数目标，并给出 Möbius 对应结果。证明调用随附 Dirichlet GRH 形式化中的定理 `New.grh`。上游已通过独立机器核验，数学复核仍在进行。
+本仓库用 Lean 4 形式化了 1969 年提出的二元 Corrádi–Kátai 猜想，覆盖所有充分大的奇数与偶数目标，并给出 Möbius 对应结果。证明调用随附 Dirichlet GRH 形式化中的定理 `New.grh`。上游 Dirichlet GRH 证明已通过独立形式化核验。[核验记录](https://math.mit.edu/~drew/shortgrh/)
 
 ## Results at a glance / 主要结果
 
@@ -176,9 +176,9 @@ The reproducible Lean evidence consists of the proof terms in the source, the pi
 
 ## 依赖和核验 / Dependencies and verification
 
-全部结论通过社区辅助模块（反射例外对、典型抵消、Möbius 补集与大位移估计、Farey 双曲线矩形、等差数列误差）依赖随附的 GRH 形式化。Levent Alpöge 与 Claude 的工作于 2026-11-20 公布。随附 README 记录了 nanoda、con-leche、con-ron 和 Comparator 的独立核验，数学界仍在复核。
+全部结论通过社区辅助模块（反射例外对、典型抵消、Möbius 补集与大位移估计、Farey 双曲线矩形、等差数列误差）依赖随附的 GRH 形式化。Levent Alpöge 与 Claude 的工作于 2026-11-20 公布。Andrew Sutherland 公开了独立核验记录，覆盖经典黎曼假设与 Dirichlet GRH 的形式化证明。Lean FRO 与 Mathlib Initiative 的联合声明确认了经典黎曼假设的 Lean 陈述与证明。数学方面的进一步解读仍在进行。[独立核验记录](https://math.mit.edu/~drew/shortgrh/) · [Lean 社区联合声明](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
 
-All results depend on the vendored GRH formalization through the community modules for reflected exceptional pairs, typical cancellation, Möbius complements and large shifts, Farey hyperbola rectangles, and progression errors. Levent Alpöge and Claude released the work on 2026-11-20. The vendored README reports independent checks with nanoda, con-leche, con-ron, and Comparator. Mathematical review is ongoing. [Vendored GRH README](Migrated/lsernau/grh-lean/grh_show_term/README.md)
+All results depend on the vendored GRH formalization through the community modules for reflected exceptional pairs, typical cancellation, Möbius complements and large shifts, Farey hyperbola rectangles, and progression errors. Levent Alpöge and Claude released the work on 2026-11-20. Andrew Sutherland published independent verification records covering both classical RH and Dirichlet GRH. The joint statement by Lean FRO and the Mathlib Initiative confirms the Lean statement and proof of classical RH. Further mathematical exposition is ongoing. [Independent verification records](https://math.mit.edu/~drew/shortgrh/) · [Lean community statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Vendored GRH README](Migrated/lsernau/grh-lean/grh_show_term/README.md)
 
 Lean is pinned to `v4.36.0` and Mathlib to `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
 
