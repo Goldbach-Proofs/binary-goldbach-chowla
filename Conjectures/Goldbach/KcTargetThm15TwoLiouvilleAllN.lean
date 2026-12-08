@@ -2,7 +2,7 @@ import Mathlib
 import Conjectures.Goldbach.ChowlaReflectedExceptionalPairs
 import Conjectures.Goldbach.ChowlaTypicalLiouvilleCancellation
 
-namespace ChowlaLiouvilleTopAllN
+namespace ChowlaLiouvilleTop
 open Finset ArithmeticFunction
 open scoped ArithmeticFunction.Moebius BigOperators Classical
 noncomputable section
@@ -18,7 +18,7 @@ private lemma kcl_log_one_add_ge_half {κ : ℝ} (hκ0 : 0 < κ) (hκ1 : κ ≤ 
   linarith
 
 set_option maxHeartbeats 4000000 in
-lemma kcl_typical_all :
+lemma kcl_typical_all_allN :
     ∀ ε : ℝ, 0 < ε → ε < 1 → ∀ A : ℝ, 0 < A →
       ∃ k : ℕ, 1 ≤ k ∧ ∃ C : ℝ, 0 < C ∧ ∃ H₀ : ℕ, 4 ≤ H₀ ∧ ∀ H ≥ H₀,
         let L := Real.log (H : ℝ)
@@ -237,7 +237,7 @@ lemma kcl_typical_all :
     3 * k ≤ ((range (ChowlaPoolTypeI.poolB ε H)).filter (fun j => ChowlaPoolTypeI.hitH ε H j v)).card
   let Q_b : ℕ → Prop := fun v => b = true → ¬ P_typ v
   -- Step 4: Exact gcd-split over ALL divisors g ∣ H
-  have hgcd_split := ChowlaLiouvilleTop.gcd_split_liouville_sum H (by omega) P_typ Q_b
+  have hgcd_split := gcd_split_liouville_sum H (by omega) P_typ Q_b
     (fun g hg v => typ_mul_of_dvd_H hg v)
     (fun g hg v => by dsimp only [Q_b]; exact imp_congr_right fun _ => not_congr (typ_mul_of_dvd_H hg v))
   have hgoal_eq :
@@ -1283,7 +1283,7 @@ lemma kcl_typical_all :
   exact (abs_add_le _ _).trans ((add_le_add hmain_g htail_g).trans_eq (by ring))
 
 end
-end ChowlaLiouvilleTopAllN
+end ChowlaLiouvilleTop
 
 namespace KcLiouvilleParityAllN
 open Finset
@@ -1530,7 +1530,7 @@ theorem Conjectures.Goldbach.KcTargetThm15TwoLiouvilleAllN : (
   classical
   intro ε hε
   obtain ⟨k, hk, C, hC, H₁, hH₁, good⟩ :=
-    ChowlaLiouvilleTopAllN.kcl_typical_all (1 / 2 : ℝ) (by norm_num) (by norm_num)
+    ChowlaLiouvilleTop.kcl_typical_all_allN (1 / 2 : ℝ) (by norm_num) (by norm_num)
       (1 - (1 / 2 : ℝ)) (by norm_num)
   obtain ⟨D, hD, H₂, hH₂, bad⟩ :=
     Conjectures.Goldbach.ChowlaReflectedExceptionalPairs (1 / 2 : ℝ) (by norm_num)
