@@ -237,7 +237,7 @@ lemma kcl_typical_all :
     3 * k ≤ ((range (ChowlaPoolTypeI.poolB ε H)).filter (fun j => ChowlaPoolTypeI.hitH ε H j v)).card
   let Q_b : ℕ → Prop := fun v => b = true → ¬ P_typ v
   -- Step 4: Exact gcd-split over ALL divisors g ∣ H
-  have hgcd_split := gcd_split_liouville_sum H (by omega) P_typ Q_b
+  have hgcd_split := ChowlaLiouvilleTop.gcd_split_liouville_sum H (by omega) P_typ Q_b
     (fun g hg v => typ_mul_of_dvd_H hg v)
     (fun g hg v => by dsimp only [Q_b]; exact imp_congr_right fun _ => not_congr (typ_mul_of_dvd_H hg v))
   have hgoal_eq :
