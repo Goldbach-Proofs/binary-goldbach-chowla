@@ -12,6 +12,14 @@
 
 **Public manuscript chronology.** Project member Visio-Vanitas (Chihaya Anon) publicly pushed our proof manuscript on **2026-12-04 at 15:12:54 UTC**. Its near-full logarithmic saving for reflected Liouville correlations at even targets, under a zero-free half-plane hypothesis, was public **about 25 hours and 10 minutes before K3 v1**. Karalis–Cleveland’s earlier K1 deposit at **13:58:47 UTC on December 4** gave a single-target bilinear estimate and conditional all-integer $o(N)$. K3 v1, registered on **2026-12-05 at 16:22:53 UTC**, gave the near-full quantitative saving at all integer targets. The all-integer Lean proof commits and verification dates are recorded below. [Project manuscript](https://github.com/Visio-Vanitas/goldbach-chowla/tree/a44433dba9584a36bcfa299051868e47a0015916) · [K1](https://doi.org/10.5281/zenodo.24832945) · [K3 v1](https://api.datacite.org/dois/10.5281/zenodo.24867496)
 
+## 主仓 CI 验证里程碑 / Upstream CI verification milestone
+
+**北京时间 2026-12-05 22:38:42，项目的偶数目标定理和反射行列式路线的次弧组装均已有上游主仓及成功的 CI 记录。** 当日偶数 Möbius 和 Liouville 定量定理的检查分别于 **16:32:23** 和 **18:23:50** 成功。次弧行列式组装随后在 **22:38:09** 以提交 `e7398f631e` 进入原仓库 `main`，该提交的两项检查于 **22:38:17** 和 **22:38:42** 完成。 [Möbius CI](https://github.com/CGandGameEngineLearner/goldbach-proofs/runs/145610483106) · [Liouville CI](https://github.com/CGandGameEngineLearner/goldbach-proofs/runs/145640200624) · [次弧组装提交](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/e7398f631e3440b9b65ff5e34863dccc2694bc5b) · [次弧 CI](https://github.com/CGandGameEngineLearner/goldbach-proofs/runs/145709958303) · [最后一项 CI](https://github.com/CGandGameEngineLearner/goldbach-proofs/runs/145709955658)
+
+这组主仓 CI 记录比 Karalis–Cleveland 的 K3 第一版公开登记早 **1 小时 44 分 11 秒**。项目的偶数近一整对数幂节省已在 Lean 中得到核验，K3 的纸面稿给出了同类半平面假设下的全整数定量界。项目的全整数 Lean 定理在 12 月 8 日另行合入。 [K3 第一版登记](https://api.datacite.org/dois/10.5281/zenodo.24867496) · [全整数 Liouville 合入记录](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/8681)
+
+**By 14:38:42 UTC on 2026-12-05, the project’s even-target theorems and the minor-arc assembly for its reflected determinant route had successful upstream CI records.** The Möbius and Liouville theorem checks passed at 08:32:23 and 10:23:50 UTC, respectively. The minor-arc assembly entered upstream main at 14:38:09 UTC, and its last check passed at 14:38:42 UTC. This milestone predates the K3 v1 deposit by **1 hour, 44 minutes and 11 seconds**. K3 states a quantitative bound for all integer targets under its half-plane hypothesis. The project’s all-integer Lean theorems merged on December 8. [Upstream minor-arc commit](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/e7398f631e3440b9b65ff5e34863dccc2694bc5b) · [Final CI check](https://github.com/CGandGameEngineLearner/goldbach-proofs/runs/145709955658) · [K3 v1 deposit](https://api.datacite.org/dois/10.5281/zenodo.24867496)
+
 ## Zenodo 归档与引用 / Zenodo archive and citation
 
 Zenodo 已公开归档软件版本 **v1.0.0**，包含 Lean 源码、锁定依赖、审计脚本和预印本。引用这个版本时请使用版本 DOI **10.5281/zenodo.24971842**。 [Zenodo 记录](https://zenodo.org/records/24971842) · [GitHub Release v1.0.0](https://github.com/Goldbach-Proofs/binary-goldbach-chowla/releases/tag/v1.0.0)
@@ -81,11 +89,11 @@ Goldbach.tech 的偶数 Liouville 任务由 @socralee 完成。上游证明提�
 
 ## 与 Karalis–Cleveland 的证明路线对照 / Comparison with Karalis–Cleveland
 
-**两边的证明路线有实质差异，集中在关键 Type II 估计的组织和零点输入的处理。** K3 将反射和归约到 K2 扩展的 K1 单目标双线性定理，并在统一无零点半平面的假设下使用该定理。本项目的纸面稿写出自己的反射格基构造和主弧处理，Lean 证明则直接组合社区模块中分别核验的主弧、次弧、Type I 和 Type II 估计，从随附的 Dirichlet GRH 形式化取得零点输入。项目手稿的定理 A 还在有界根基目标上用经典零点自由区域和 Siegel 定理处理相关模数。
+**两边共享主要的解析框架，在关键估计的组织、零点输入和 Lean 核验方式上有明确差异。** K3 将反射和归约到 K2 扩展的 K1 单目标双线性定理，并在统一无零点半平面的假设下使用该定理。本项目的纸面稿写出自己的反射格基构造和主弧处理，Lean 证明则直接组合社区模块中分别核验的主弧、次弧、Type I 和 Type II 估计，从随附的 Dirichlet GRH 形式化取得零点输入。项目手稿的定理 A 还在有界根基目标上用经典零点自由区域和 Siegel 定理处理相关模数。
 
 双方共享 Lichtman 的典型数分解框架、平滑与粗糙分解、Vaughan 型 Type I/II 分解，以及反射对称性和例外项筛法。两份纸面论证也都采用按模 $N$ 分格类的行列式方法。
 
-**The proofs differ materially in how they obtain the key Type II estimates and supply the zero-free input.** K3 reduces the reflected sums to K2’s extension of the K1 single-target bilinear theorem under a uniform zero-free half-plane hypothesis. Our manuscript gives its own reflected lattice-basis construction and major-arc treatment. Our Lean proof assembles separately checked major-arc, minor-arc, Type I, and Type II estimates and draws its zero-free input from the vendored Dirichlet GRH formalization. For bounded-radical targets, our manuscript’s Theorem A uses a classical zero-free region and Siegel’s theorem. Both proofs share Lichtman’s decomposition framework, and both manuscripts use a determinant method organized by lattice classes modulo $N$.
+**The proofs share a common analytic framework and differ in the organization of key estimates, the zero-free input, and the formal verification.** K3 reduces the reflected sums to K2’s extension of the K1 single-target bilinear theorem under a uniform zero-free half-plane hypothesis. Our manuscript gives its own reflected lattice-basis construction and major-arc treatment. Our Lean proof assembles separately checked major-arc, minor-arc, Type I, and Type II estimates and draws its zero-free input from the vendored Dirichlet GRH formalization. For bounded-radical targets, our manuscript’s Theorem A uses a classical zero-free region and Siegel’s theorem. Both proofs share Lichtman’s decomposition framework, and both manuscripts use a determinant method organized by lattice classes modulo $N$.
 
 | 环节 / Step | 本项目 / This project | Karalis–Cleveland K3 |
 | --- | --- | --- |
