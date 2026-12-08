@@ -1,5 +1,36 @@
 # Binary Goldbach–Chowla / Corrádi–Kátai (k = 2)
 
+## 证明了什么猜想 / What conjecture is proved?
+
+本仓库形式化了 **Corrádi–Kátai 猜想的二元 Liouville 情形**。当 $N$ 取遍正整数并趋于无穷时，反射相关和满足
+
+$$
+\lim_{N	o\infty}rac{1}{N}\left|\sum_{n=1}^{N-1}\lambda(n)\lambda(N-n)ight|=0.
+$$
+
+`KcTargetThm15TwoLiouvilleAllN` 给出上述结论，`KcTargetThm15TwoMoebiusAllN` 给出将 $\lambda$ 换成 Möbius 函数 $\mu$ 的对应结论。证明使用仓库内附的 Dirichlet $L$ 函数 GRH 形式化。[Krishnamoorthy，猜想 1（式 1.6）](https://arxiv.org/html/2608.13266v1#S1.SS2)
+
+The repository formalizes **the binary Liouville case of the Corrádi–Kátai conjecture**. The normalized absolute value of the reflected correlation above tends to zero as $N$ runs through all positive integers. `KcTargetThm15TwoLiouvilleAllN` establishes this limit, and `KcTargetThm15TwoMoebiusAllN` establishes its Möbius analogue. The proofs use the vendored GRH formalization for Dirichlet $L$-functions. [Krishnamoorthy, Conjecture 1 (equation 1.6)](https://arxiv.org/html/2608.13266v1#S1.SS2)
+
+## Goldbach.tech 提交者与时间 / Goldbach.tech contributors and times
+
+2026 年 12 月 8 日，@socralee 提交的 Liouville 全整数证明和 @saundersashley201 提交的 Möbius 全整数证明通过了 Goldbach.tech 核验。平台接受的两个命题都写有无零点半平面前提。独立仓库中的 `AllN` 版本移除了证明中未使用的这个前提。
+
+On December 8, 2026, Goldbach.tech accepted @socralee’s all-integer Liouville proof and @saundersashley201’s all-integer Möbius proof. Both accepted statements include a zero-free half-plane premise. The standalone `AllN` versions remove that unused premise.
+
+下表时间为平台核验后发布到上游仓库的证明提交时间，统一为北京时间（UTC+08:00），精确到分钟。提交者取自相应提交的 `Contributor` 字段。链接指向平台的 `ACCEPTED` 核验记录和对应 Git 提交。公开核验记录未提供原始上传时间。
+
+Times are the upstream Git commit times for the published, verified proofs, shown to the minute in Beijing time (UTC+08:00). Contributors are credited in the commits’ `Contributor` fields. The links identify the platform’s `ACCEPTED` records and the corresponding Git commits. The public verification records do not expose original upload times.
+
+| 平台验收结果 / Accepted result | 提交者 / Contributor | 提交时间 / Commit time (UTC+08:00) | 核验记录与提交 / Verification and commit |
+| --- | --- | --- | --- |
+| 偶数 Möbius / Even Möbius | @xilin3 | 2026-12-05 16:32 | [Goldbach.tech #1796458561432309](https://www.goldbach.tech/api/records?before=1796458561432309-9999&view=summary) · [`8bab4aa9e5`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/8bab4aa9e5) |
+| 偶数 Liouville / Even Liouville | @socralee | 2026-12-05 18:22 | [Goldbach.tech #1796465261590118](https://www.goldbach.tech/api/records?before=1796465261590118-9999&view=summary) · [`b0f517112f`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/b0f517112f) |
+| 小根基 Möbius / Small-radical Möbius | @furdust02 | 2026-12-08 10:54 | [Goldbach.tech #1796698445298452](https://www.goldbach.tech/api/records?before=1796698445298452-9999&view=summary) · [`cad59ee5b1`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/cad59ee5b1) |
+| 小根基 Liouville / Small-radical Liouville | @socralee | 2026-12-08 11:32 | [Goldbach.tech #1796700634299813](https://www.goldbach.tech/api/records?before=1796700634299813-9999&view=summary) · [`11732c90b1`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/11732c90b1) |
+| 全整数 Liouville / All-integer Liouville | @socralee | 2026-12-08 11:41 | [Goldbach.tech #1796701207632802](https://www.goldbach.tech/api/records?before=1796701207632802-9999&view=summary) · [`edfedd4e7e`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/edfedd4e7e) |
+| 全整数 Möbius / All-integer Möbius | @saundersashley201 | 2026-12-08 12:51 | [Goldbach.tech #1796705391539048](https://www.goldbach.tech/api/records?before=1796705391539048-9999&view=summary) · [`405c6b6aae`](https://github.com/CGandGameEngineLearner/goldbach-proofs/commit/405c6b6aae) |
+
 ## 数学陈述 / Mathematical statements
 
 令 $f$ 为 Liouville 函数 $\lambda$ 或 Möbius 函数 $\mu$，记 $S_f(N)=\sum_{0<n<N} f(n)f(N-n)$，$\operatorname{rad}(N)=\prod_{p\mid N}p$。Lean 的 KC 模块使用 `Finset.range N`，其 $n=0$ 项为零。
