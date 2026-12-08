@@ -53,7 +53,11 @@ Goldbach.tech 的偶数 Liouville 任务由 @socralee 完成。上游证明提�
 
 ## 与 Karalis–Cleveland 的证明路线对照 / Comparison with Karalis–Cleveland
 
-两边都沿用 Lichtman 的典型数分解思路。先按与目标整数的公因子分层，再用素数区间标记典型因子，按平滑部分和粗糙部分做 Vaughan 型分解，分别估计 Type I、Type II。最后用反射 $n$ ↦ $N-n$ 处理一边典型的项，用筛法控制两边都例外的项。主要差异在于关键估计的组织和零点输入。
+**两边的证明路线有实质差异，集中在关键 Type II 估计的组织和零点输入的处理。** K3 将反射和归约到 K2 扩展的 K1 单目标双线性定理，并在统一无零点半平面的假设下使用该定理。本项目的纸面稿写出自己的反射格基构造和主弧处理，Lean 证明则直接组合社区模块中分别核验的主弧、次弧、Type I 和 Type II 估计，从随附的 Dirichlet GRH 形式化取得零点输入。项目手稿的定理 A 还在有界根基目标上用经典零点自由区域和 Siegel 定理处理相关模数。
+
+双方共享 Lichtman 的典型数分解框架、平滑与粗糙分解、Vaughan 型 Type I/II 分解，以及反射对称性和例外项筛法。两份纸面论证也都采用按模 $N$ 分格类的行列式方法。
+
+**The proofs differ materially in how they obtain the key Type II estimates and supply the zero-free input.** K3 reduces the reflected sums to K2’s extension of the K1 single-target bilinear theorem under a uniform zero-free half-plane hypothesis. Our manuscript gives its own reflected lattice-basis construction and major-arc treatment. Our Lean proof assembles separately checked major-arc, minor-arc, Type I, and Type II estimates and draws its zero-free input from the vendored Dirichlet GRH formalization. For bounded-radical targets, our manuscript’s Theorem A uses a classical zero-free region and Siegel’s theorem. Both proofs share Lichtman’s decomposition framework, and both manuscripts use a determinant method organized by lattice classes modulo $N$.
 
 | 环节 / Step | 本项目 / This project | Karalis–Cleveland K3 |
 | --- | --- | --- |
