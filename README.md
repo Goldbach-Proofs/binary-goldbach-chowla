@@ -10,6 +10,16 @@
 
 **Public manuscript chronology.** Project member Visio-Vanitas (Chihaya Anon) publicly pushed our proof manuscript on **2026-12-04 at 15:12:54 UTC**. Its near-full logarithmic saving for reflected Liouville correlations at even targets, under a zero-free half-plane hypothesis, was public **about 25 hours and 10 minutes before K3 v1**. Karalis–Cleveland’s earlier K1 deposit at **13:58:47 UTC on December 4** gave a single-target bilinear estimate and conditional all-integer $o(N)$. K3 v1, registered on **2026-12-05 at 16:22:53 UTC**, gave the near-full quantitative saving at all integer targets. The all-integer Lean proof commits and verification dates are recorded below. [Project manuscript](https://github.com/Visio-Vanitas/goldbach-chowla/tree/a44433dba9584a36bcfa299051868e47a0015916) · [K1](https://doi.org/10.5281/zenodo.24832945) · [K3 v1](https://api.datacite.org/dois/10.5281/zenodo.24867496)
 
+## 论文 / Preprint
+
+**A Lean Formalization of the Binary Corrádi–Kátai Conjecture**
+
+Contributors from the Goldbach Open Conjecture Platform
+
+预印本给出全整数与偶数定理的精确陈述、反射分解和 Type I/II 证明路线、与 Karalis–Cleveland 手稿的关系，以及独立构建与公理审计的复现方法。英文 LaTeX 源码可单独编译。 [预印本 PDF](paper/main.pdf) · [LaTeX 源码](paper/main.tex)
+
+The preprint states the all-integer and even-target theorems, describes the reflected decomposition and Type I/II estimates, compares contemporaneous manuscripts, and records the reproducible Lean audit. [Preprint PDF](paper/main.pdf) · [Self-contained LaTeX source](paper/main.tex)
+
 ## 证明了什么猜想 / What conjecture is proved?
 
 本仓库形式化了 **Corrádi–Kátai 猜想的二元 Liouville 情形**。当 $N$ 取遍正整数并趋于无穷时，反射相关和满足

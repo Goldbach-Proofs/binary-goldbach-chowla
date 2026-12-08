@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage[margin=1.15in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\lean}[1]{\allowbreak\texttt{#1}\allowbreak}
+\setlength{\emergencystretch}{2em}
+\title{A Lean Formalization of the Binary Corr\'adi--K\'atai Conjecture}
+\author{Contributors from the Goldbach Open Conjecture Platform}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We describe a Lean~4 formalization of cancellation in the binary reflected Liouville correlation as the target ranges over all positive integers. This is the conjecture of Corr\'adi and K\'atai posed in 1969. The development also proves the M\"obius analogue and, for each fixed $0<\varepsilon<1$, bounds both correlations by $O_\varepsilon(N/(\log N)^{1-\varepsilon})$ at sufficiently large even targets. The formal proofs use a vendored Lean development of Dirichlet GRH. We describe the assembly from single-target estimates, the elimination of an unused zero-free-half-plane premise, and the reproducible build and axiom audit.
+\end{abstract}
+
+\section{Statements and scope}
+Let $\lambda(n)=(-1)^{\Omega(n)}$ be the Liouville function and let $\mu$ be the M\"obius function. For $f\in\{\lambda,\mu\}$ and a positive integer $N$, put
+\[
+S_f(N)=\sum_{1\le n<N}f(n)f(N-n).
+\]
+The conjecture of Corr\'adi and K\'atai asks whether $S_\lambda(N)=o(N)$ as $N\to\infty$ through the integers \cite{CK,Krish}. Its quantifier ranges over every sufficiently large target. For example, an upper bound for the number of exceptional targets of size at most $X$ gives a density statement, as in \cite[Theorem~2]{Krish}.
+
+\begin{theorem}[All integer targets]\label{thm:all}
+For each $f\in\{\lambda,\mu\}$ and every $\delta>0$, there is an integer $N_0$ such that
+\[
+ |S_f(N)|\le \delta N\qquad(N\ge N_0).
+\]
+\end{theorem}
+\begin{theorem}[Even targets]\label{thm:even}
+For each $f\in\{\lambda,\mu\}$ and $0<\varepsilon<1$ there exist $C>0$ and $H_0\ge4$ such that, for every even $H\ge H_0$,
+\[
+ |S_f(H)|\le C\frac{H}{(\log H)^{1-\varepsilon}}.
+\]
+\end{theorem}
+
+The formal statements of Theorem~\ref{thm:all} are
+\lean{KcTargetThm15TwoLiouvilleAllN} and \lean{KcTargetThm15TwoMoebiusAllN}
+in the namespace \lean{Conjectures.Goldbach}. They use \lean{Finset.range N}; with Mathlib's values at zero the extra summand vanishes. The even-target statements \lean{BinaryChowlaLiouville} and \lean{BinaryChowlaMoebius} sum over \lean{Finset.Ioo 0 H}. The repository also retains the two small-radical theorems. For fixed $A\ge1$, they give $S_f(N)=o(N)$ along $\rad(N)\le(\log N)^A$, where $\rad(N)=\prod_{p\mid N}p$ and each prime is counted once.
+
+\begin{corollary}
+For each pair $(s,t)\in\{-1,1\}^2$, the number of ordered positive decompositions $N=a+b$ with $\lambda(a)=s$ and $\lambda(b)=t$ is $N/4+o(N)$.
+\end{corollary}
+\begin{proof}
+Sum $(1+s\lambda(a))(1+t\lambda(N-a))/4$ over $1\le a<N$. The constant term contributes $(N-1)/4$. Each linear term is $o(N)$ by the prime number theorem in its Liouville form, and the quadratic term is $stS_\lambda(N)/4=o(N)$ by Theorem~\ref{thm:all}.
+\end{proof}
+
+\section{Proof architecture}
+We describe the reduction checked by the formal development. The analytic estimates cited here refer to Lean declarations in the accompanying artifact \cite{Repo}. The decomposition is related to the typical-number method and the smooth--rough Vaughan identity used for fixed shifts by Lichtman \cite{Lichtman}.
+
+\subsection{Reflection and the exceptional set}
+For a target $H$, a typicality predicate $T_H$ marks integers that hit sufficiently many of the selected $H$-coprime prime bands. Write $E_H=1-T_H$. For any weight $w(n)$ symmetric under $n\mapsto H-n$, partition the interval by the identity
+\[
+1=T_H(H-n)+T_H(n)E_H(H-n)+E_H(n)E_H(H-n).
+\]
+Reflection turns the second term into a typical sum with a mask on the other summand. The first two terms are thus covered by two variants of the typical cancellation estimate. For $w(n)=f(n)f(H-n)$, the last term has absolute value at most the number of reflected exceptional pairs, since $|f|\le1$. The file \lean{ChowlaReflectedExceptionalPairs.lean} provides the sieve estimate. Combining typical cancellation and the exceptional-pair estimate gives the even-target bound.
+
+\subsection{Analytic estimates for the typical sum}
+The all-integer Liouville proof uses \lean{ChowlaLiouvilleTop.kcl\_typical\_all\_allN}. Its estimate has arbitrary fixed logarithmic power saving on the typical part, including the masked variant. The proof first splits by $g=(n,H)$ and bounds the tail of large $g$. In a small-$g$ term the target becomes $H/g$. The proof separates smooth and rough factors and discards the large-smooth-part, small-rough-part, and nonsquarefree-rough contributions with explicit bounds. It partitions the remaining typicality condition into disjoint minimal patterns of hit prime bands.
+
+For each pattern a Vaughan-type splitting produces Type I and Type II terms. The Liouville development invokes, among other estimates, \lean{minor\_arc\_chowla\_bound}, \lean{major\_arc\_chowla\_bound}, \lean{typeI\_phiJ\_liouville\_bound}, and \lean{typeII\_total\_bound}. The parameter hierarchy is chosen before the bounds are combined. Summation over the patterns and over small divisors recovers the typical estimate. The M\"obius branch uses \lean{ChowlaTop.kc\_typical\_all} and its associated M\"obius estimates.
+
+\subsection{Odd targets and the zero-free input}
+In the exceptional-pair step the all-integer proof compares the exceptional set at $H$ with the set at the even target $2H$. The embedding used in the parity lemmas sends $n$ to $2n$ and preserves the reflected pair since $2(H-n)=2H-2n$. The proof adjusts the band and hit thresholds in the comparison and invokes the even-target exceptional-pair bound at $2H$. Typical cancellation is taken at $H$ itself. The final argument chooses the exponent parameter $1/2$: its quantitative bound is of order $N/(\log N)^{1/2}$, and the published \lean{AllN} statements express the resulting little-$o$ conclusion.
+
+The upstream \lean{KcTargetThm15Two} proofs were stated with a uniform zero-free-half-plane premise for Dirichlet $L$-functions. Their proof bodies obtain the needed analytic input from \lean{New.grh} and leave that premise unused. The standalone \lean{AllN} versions remove the premise and its unused binder. The Lean artifact includes the Dirichlet GRH development and its provenance \cite{GRH}. In particular, the theorem types and the treatment of the zero-free input can both be inspected in the distributed source.
+
+\section{Relation to contemporaneous manuscripts}
+The project manuscript released by Visio-Vanitas on December 4, 2026 states the near-full logarithmic saving for even targets under a zero-free-half-plane hypothesis (Theorem~B) and gives a bounded-radical argument using classical zero-free estimates (Theorem~A) \cite{VV}. The bounded-radical manuscript proof and the Lean small-radical declarations have separate statements and proof dependencies.
+
+Karalis and Cleveland's K1 manuscript gives a single-target bilinear estimate and conditional little-$o$ conclusions \cite{K1}. Their K3 Theorem~1.7, published on December 5, gives the near-full logarithmic bound at all targets under its half-plane hypothesis \cite{K3}. K3 uses the K2 extension of the K1 bilinear estimate \cite{K2}. The common ingredients include Vaughan-type decomposition and a determinant method organized by target-modulus lattice classes. The project manuscript constructs its own reflected lattice bases and treats the major arcs in that framework. The Lean development assembles the checked community estimates and takes the zero-free input from the vendored Dirichlet GRH development.
+
+The publicly recorded push of the project manuscript was at 15:12:54 UTC on December 4. K1 was registered that day at 13:58:47 UTC, and K3 v1 at 16:22:53 UTC on December 5. Thus the project manuscript was public about 25 hours and 10 minutes before K3 v1 for the overlapping even-target quantitative Liouville statement. These dates track the cited public records.
+
+\section{Reproducibility and provenance}
+The artifact uses Lean \lean{v4.36.0} and Mathlib commit
+\href{https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{\lean{fc4f59e577}}.
+In a standalone clone at revision \lean{b1954dd}, the build and audit completed successfully using the pinned Mathlib cache. To reproduce the checks with the public cache, run
+\begin{verbatim}
+lake exe cache get
+lake build
+lake env lean Audit.lean
+\end{verbatim}
+The audit checks the types and transitive axioms of eight correlation declarations and two GRH/RH declarations. Every axiom report lists \lean{propext}, \lean{Classical.choice}, and \lean{Quot.sound}. The build sources were also scanned for proof placeholders. The vendored Comparator challenge containing placeholder proofs is outside the build closure. The independent checker runs reported by the vendored project concern its GRH/RH development.
+
+The upper-level proof files preserve the corresponding declarations from the Goldbach Open Conjecture Platform. The all-integer Liouville proof was contributed by \lean{socralee} in upstream commit \lean{edfedd4e7e}, merged December 8, 2026 at 03:41:38 UTC. The M\"obius analogue was contributed by \lean{saundersashley201} in \lean{405c6b6aae}, merged at 04:52:04 UTC. The respective even-target proofs are credited to \lean{socralee} and \lean{xilin3}. The repository documents the individual contributors to the auxiliary estimates and preserves the license and attribution of the GRH development by Levent Alp\"oge and Claude. We thank the platform contributors who supplied and checked the constituent proofs.
+
+\begin{thebibliography}{10}
+\bibitem{CK} C. A. Corr\'adi and I. K\'atai, Some problems concerning the convolutions of number-theoretical functions, \emph{Arch. Math.} 20 (1969), 24--29. \href{https://doi.org/10.1007/BF01898987}{doi:10.1007/BF01898987}.
+\bibitem{Krish} K. Krishnamoorthy, On a conjecture of Corradi and Katai, 2026. \href{https://arxiv.org/abs/2608.13266v1}{arXiv:2608.13266v1}.
+\bibitem{Lichtman} J. D. Lichtman, Improved bounds for the binary Chowla conjecture, 2026. \href{https://arxiv.org/abs/2611.28392v1}{arXiv:2611.28392v1}.
+\bibitem{K1} C. Karalis and R. Cleveland, A bilinear estimate at a Goldbach target: two primes and a small multiplier, 2026. \href{https://doi.org/10.5281/zenodo.24832945}{doi:10.5281/zenodo.24832945}.
+\bibitem{K2} C. Karalis and R. Cleveland, One residue class for almost all moduli up to $x^{1-\varepsilon}$, and the prime factors of $N-p$, 2026. \href{https://doi.org/10.5281/zenodo.24866937}{doi:10.5281/zenodo.24866937}.
+\bibitem{K3} C. Karalis and R. Cleveland, The number of prime factors of $N-p$, version 1, 2026. \href{https://doi.org/10.5281/zenodo.24867496}{doi:10.5281/zenodo.24867496}.
+\bibitem{VV} Visio-Vanitas, Single-Point Binary Goldbach--Chowla Correlations, manuscript, 4 December 2026. \href{https://github.com/Visio-Vanitas/goldbach-chowla/tree/a44433dba9584a36bcfa299051868e47a0015916}{GitHub snapshot}.
+\bibitem{GRH} L. Alp\"oge and Claude, The Generalized Riemann Hypothesis for Dirichlet $L$-functions, Lean~4 research artifact, 2026. \href{https://github.com/Goldbach-Proofs/binary-goldbach-chowla/tree/b1954dd/Migrated/lsernau/grh-lean/grh_show_term}{Vendored source and verification notes}.
+\bibitem{Repo} Contributors from the Goldbach Open Conjecture Platform, Binary Goldbach--Chowla / Corr\'adi--K\'atai, Lean~4 artifact. \href{https://github.com/Goldbach-Proofs/binary-goldbach-chowla/tree/b1954dd}{Verified source revision}.
+\end{thebibliography}
+\end{document}
