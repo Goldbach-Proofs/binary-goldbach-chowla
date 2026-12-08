@@ -43,27 +43,27 @@ lemma kc_typical_all :
   let A_pos : ℝ := 2 * A_box + 2 * A_eff + 40
   let A_t : ℝ := A_eff + 15
   obtain ⟨k, hk1, A0, hA0_ge1, H₀_min, _, hMin_all⟩ :=
-    ChowlaMinor.minor_arc_chowla_bound (ε := ε) (A_pos := A_pos) (C_alpha := 1) (C_beta := C_beta)
+    ChowlaMinorMoebius.minor_arc_chowla_bound (ε := ε) (A_pos := A_pos) (C_alpha := 1) (C_beta := C_beta)
       hε0 hε1 (by dsimp [A_pos, A_box, C_beta]; linarith) zero_le_one (by dsimp [C_beta]; linarith)
   obtain ⟨H₀_maj, _, hMaj_all⟩ :=
-    ChowlaMajor.major_arc_chowla_bound hGRH (ε := ε) (A0 := A0) (C_beta := C_beta) (A_maj := A_pos)
+    ChowlaMajorMoebius.major_arc_chowla_bound hGRH (ε := ε) (A0 := A0) (C_beta := C_beta) (A_maj := A_pos)
       hε0 hε1 hA0_ge1 (by dsimp [C_beta]; linarith) (by dsimp [A_pos, A_box, C_beta]; linarith) hk1
   obtain ⟨H₀_tI, _, hTypeI_all⟩ :=
-    ChowlaPoolTypeI.typeI_phiJ_bound hGRH (ε := ε) (A_t := A_t) hε0 hε1 (by dsimp [A_t]; linarith) k
-  obtain ⟨H_m, _, hMertens_all⟩ := ChowlaPoolTypeI.poolH_mertens hGRH hε0
-  obtain ⟨L_e1, _, hLe1⟩ := ChowlaPoolTypeI.exp_rpow_beats_poly
+    ChowlaPoolTypeIMoebius.typeI_phiJ_bound hGRH (ε := ε) (A_t := A_t) hε0 hε1 (by dsimp [A_t]; linarith) k
+  obtain ⟨H_m, _, hMertens_all⟩ := ChowlaPoolTypeIMoebius.poolH_mertens hGRH hε0
+  obtain ⟨L_e1, _, hLe1⟩ := ChowlaPoolTypeIMoebius.exp_rpow_beats_poly
     (C := 10 ^ 6 * ((k : ℝ) + 1)) (α := A_box + C_beta + A_eff + 20) (c := 1) (β := ε / 8)
     (by positivity) zero_lt_one (by linarith)
-  obtain ⟨L_e2, _, hLe2⟩ := ChowlaPoolTypeI.exp_rpow_beats_poly
+  obtain ⟨L_e2, _, hLe2⟩ := ChowlaPoolTypeIMoebius.exp_rpow_beats_poly
     (C := 10 ^ 6) (α := A_box + C_beta + A_eff + 20) (c := 1 / 200) (β := 1)
     (by positivity) (by norm_num) zero_lt_one
-  obtain ⟨L_e3, _, hLe3⟩ := ChowlaPoolTypeI.exp_rpow_beats_poly
+  obtain ⟨L_e3, _, hLe3⟩ := ChowlaPoolTypeIMoebius.exp_rpow_beats_poly
     (C := 10 ^ 4) (α := A_eff + 10) (c := 1 / 8) (β := 1 / 2)
     (by positivity) (by norm_num) (by norm_num)
-  obtain ⟨L_e4, _, hLe4⟩ := ChowlaPoolTypeI.exp_rpow_beats_poly
+  obtain ⟨L_e4, _, hLe4⟩ := ChowlaPoolTypeIMoebius.exp_rpow_beats_poly
     (C := 10 ^ 4) (α := A_eff + 10) (c := 1 / 4) (β := 3 / 5)
     (by positivity) (by norm_num) (by norm_num)
-  obtain ⟨u_e5, _, hue5⟩ := ChowlaPoolTypeI.exp_rpow_beats_poly
+  obtain ⟨u_e5, _, hue5⟩ := ChowlaPoolTypeIMoebius.exp_rpow_beats_poly
     (C := (2 : ℝ) ^ (3 * k)) (α := (3 * k : ℝ)) (c := 1) (β := 1)
     (by positivity) zero_lt_one zero_lt_one
   let L_poly : ℝ := max (max (24 ^ 10 : ℝ) (10 ^ 6 * (3 : ℝ) ^ k))
@@ -127,9 +127,9 @@ lemma kc_typical_all :
     have := hLe2 L hL_e2; rwa [Real.rpow_one, one_div_mul_eq_div] at this
   have hE3 : 10 ^ 4 * L ^ (A_eff + 10) ≤ Real.exp ((1 / 8 : ℝ) * L ^ (1 / 2 : ℝ)) := hLe3 L hL_e3
   have hE4 : 10 ^ 4 * L ^ (A_eff + 10) ≤ Real.exp ((1 / 4 : ℝ) * L ^ (3 / 5 : ℝ)) := hLe4 L hL_e4
-  have hJ_card_le_L : (((range (ChowlaPoolTypeI.poolB ε H)).powersetCard (3 * k)).card : ℝ) ≤ L := by
-    have hB_le : (ChowlaPoolTypeI.poolB ε H : ℝ) ≤ 2 * Real.log L := by
-      unfold ChowlaPoolTypeI.poolB
+  have hJ_card_le_L : (((range (ChowlaPoolTypeIMoebius.poolB ε H)).powersetCard (3 * k)).card : ℝ) ≤ L := by
+    have hB_le : (ChowlaPoolTypeIMoebius.poolB ε H : ℝ) ≤ 2 * Real.log L := by
+      unfold ChowlaPoolTypeIMoebius.poolB
       have hlogL_nn : 0 ≤ Real.log L := Real.log_nonneg hL1
       have hlog2_ge : (1 / 2 : ℝ) ≤ Real.log 2 := by
         have hsq : Real.exp (1 / 2 : ℝ) ^ 2 ≤ 2 ^ 2 := by
@@ -145,8 +145,8 @@ lemma kc_typical_all :
       rw [div_le_iff₀ (by linarith)]
       have h1 : (1 / 2 - ε / 4) * Real.log L ≤ Real.log L := by nlinarith
       nlinarith
-    have hnat : ((range (ChowlaPoolTypeI.poolB ε H)).powersetCard (3 * k)).card ≤
-        (ChowlaPoolTypeI.poolB ε H) ^ (3 * k) := by
+    have hnat : ((range (ChowlaPoolTypeIMoebius.poolB ε H)).powersetCard (3 * k)).card ≤
+        (ChowlaPoolTypeIMoebius.poolB ε H) ^ (3 * k) := by
       rw [card_powersetCard, card_range]; exact Nat.choose_le_pow _ _
     have hu_ge : u_e5 ≤ Real.log L := by
       calc u_e5 = Real.log (Real.exp u_e5) := (Real.log_exp _).symm
@@ -154,8 +154,8 @@ lemma kc_typical_all :
     have h5 := hue5 (Real.log L) hu_ge
     rw [Real.rpow_one, one_mul, Real.exp_log hLpos,
       show (3 : ℝ) * (k : ℝ) = ((3 * k : ℕ) : ℝ) by push_cast; rfl, Real.rpow_natCast] at h5
-    calc (((range (ChowlaPoolTypeI.poolB ε H)).powersetCard (3 * k)).card : ℝ)
-        ≤ (ChowlaPoolTypeI.poolB ε H : ℝ) ^ (3 * k) := by exact_mod_cast hnat
+    calc (((range (ChowlaPoolTypeIMoebius.poolB ε H)).powersetCard (3 * k)).card : ℝ)
+        ≤ (ChowlaPoolTypeIMoebius.poolB ε H : ℝ) ^ (3 * k) := by exact_mod_cast hnat
       _ ≤ (2 * Real.log L) ^ (3 * k) := pow_le_pow_left₀ (Nat.cast_nonneg _) hB_le _
       _ = (2 : ℝ) ^ (3 * k) * (Real.log L) ^ (3 * k) := mul_pow _ _ _
       _ ≤ L := h5
@@ -182,9 +182,9 @@ lemma kc_typical_all :
       exact this.trans (hE1.trans (Real.exp_le_exp.mpr h1))
     have : (8 : ℝ) ≤ (z : ℝ) := by linarith
     exact_mod_cast this
-  have hpool_le_z : ∀ j < ChowlaPoolTypeI.poolB ε H, ∀ p ∈ ChowlaPoolTypeI.poolH ε H j, p ≤ z := by
+  have hpool_le_z : ∀ j < ChowlaPoolTypeIMoebius.poolB ε H, ∀ p ∈ ChowlaPoolTypeIMoebius.poolH ε H j, p ≤ z := by
     intro j hj p hp
-    have hb := ChowlaPoolTypeI.poolH_mem_bounds hε0 hε1 (by omega) hj hp
+    have hb := ChowlaPoolTypeIMoebius.poolH_mem_bounds hε0 hε1 (by omega) hj hp
     have hexp_le : L ^ (1 / 2 - ε / 8) ≤ L ^ (1 / 2 - ε / 16) :=
       Real.rpow_le_rpow_of_exponent_le hL1 (by linarith)
     exact Nat.le_floor (hb.2.2.2.trans (Real.exp_le_exp.mpr hexp_le))
@@ -225,9 +225,9 @@ lemma kc_typical_all :
   intro b
   rw [one_mul]
   let P_typ : ℕ → Prop := fun v =>
-    3 * k ≤ ((range (ChowlaPoolTypeI.poolB ε H)).filter (fun j => ChowlaPoolTypeI.hitH ε H j v)).card
+    3 * k ≤ ((range (ChowlaPoolTypeIMoebius.poolB ε H)).filter (fun j => ChowlaPoolTypeIMoebius.hitH ε H j v)).card
   let Q_b : ℕ → Prop := fun v => b = true → ¬ P_typ v
-  have hgcd_split := ChowlaCore.gcd_split_moebius_sum H (by omega) P_typ Q_b
+  have hgcd_split := ChowlaCoreMoebius.gcd_split_moebius_sum H (by omega) P_typ Q_b
     (fun g hg v => typ_mul_of_dvd_H hg v)
     (fun g hg v => by dsimp only [Q_b]; exact imp_congr_right fun _ => not_congr (typ_mul_of_dvd_H hg v))
   have hgoal_eq :
@@ -277,7 +277,7 @@ lemma kc_typical_all :
         _ ≤ ((H / g : ℕ) : ℝ) := by
             have hc : Sg.card ≤ H / g := (card_filter_le _ _).trans (by rw [Nat.card_Ioo]; exact Nat.sub_le _ 1)
             exact_mod_cast hc
-    refine htri.trans ((ChowlaCore.sum_gcd_tail_bound H G₀ (by omega) hG₀1).trans ?_)
+    refine htri.trans ((ChowlaCoreMoebius.sum_gcd_tail_bound H G₀ (by omega) hG₀1).trans ?_)
     have hsqrtG : Real.exp ((1 / 2 : ℝ) * L ^ (3 / 5 : ℝ)) / 2 ≤ Real.sqrt (G₀ : ℝ) := by
       have hsq : (Real.exp ((1 / 2 : ℝ) * L ^ (3 / 5 : ℝ)) / 2) ^ 2 ≤ (G₀ : ℝ) := by
         rw [div_pow, ← Real.exp_nat_mul]
@@ -439,7 +439,7 @@ lemma kc_typical_all :
       n'.Coprime h ∧ (∀ p ∈ g_sm, ¬ p ∣ n') ∧ (∀ p ∈ g_sm, ¬ p ∣ h - n') ∧ P_typ (h - n') ∧ Q_b n')
     set S_g_main := (Ioo 0 h).filter (fun n' =>
       n'.Coprime h ∧ (∀ p ∈ g_sm, ¬ p ∣ n') ∧ (∀ p ∈ g_sm, ¬ p ∣ h - n') ∧ P_typ (h - n') ∧ Q_b n' ∧
-      ChowlaCore.smoothPart z n' ≤ S₀ ∧ W < ChowlaCore.roughPart z n')
+      ChowlaCoreMoebius.smoothPart z n' ≤ S₀ ∧ W < ChowlaCoreMoebius.roughPart z n')
     have hSmain_sub : S_g_main ⊆ S_g := fun n' hn' => by
       rcases mem_filter.mp hn' with ⟨hI, h1, h2, h3, h4, h5, _, _⟩
       exact mem_filter.mpr ⟨hI, h1, h2, h3, h4, h5⟩
@@ -454,23 +454,23 @@ lemma kc_typical_all :
         linarith
       rw [hdiff]
       have hsub_u : S_g \ S_g_main ⊆
-          (Icc 1 h).filter (fun n' => S₀ ≤ ChowlaCore.smoothPart z n') ∪ Icc 1 (S₀ * W) := by
+          (Icc 1 h).filter (fun n' => S₀ ≤ ChowlaCoreMoebius.smoothPart z n') ∪ Icc 1 (S₀ * W) := by
         intro n' hn'
         rcases mem_sdiff.mp hn' with ⟨h1, hnot⟩
         rcases mem_filter.mp h1 with ⟨hI, c1, c2, c3, c4, c5⟩
         rcases mem_Ioo.mp hI with ⟨h0, hlt⟩
         rw [mem_union]
-        by_cases hS : S₀ ≤ ChowlaCore.smoothPart z n'
+        by_cases hS : S₀ ≤ ChowlaCoreMoebius.smoothPart z n'
         · left; exact mem_filter.mpr ⟨mem_Icc.mpr ⟨h0, hlt.le⟩, hS⟩
         · right
-          have hWle : ChowlaCore.roughPart z n' ≤ W := by
+          have hWle : ChowlaCoreMoebius.roughPart z n' ≤ W := by
             by_contra hWgt; push Not at hWgt
             exact hnot (mem_filter.mpr ⟨hI, c1, c2, c3, c4, c5, by omega, hWgt⟩)
-          have hmul := ChowlaCore.smoothPart_mul_roughPart z n' h0
-          have hSle : ChowlaCore.smoothPart z n' ≤ S₀ := by omega
+          have hmul := ChowlaCoreMoebius.smoothPart_mul_roughPart z n' h0
+          have hSle : ChowlaCoreMoebius.smoothPart z n' ≤ S₀ := by omega
           exact mem_Icc.mpr ⟨h0, by rw [← hmul]; exact Nat.mul_le_mul hSle hWle⟩
       have htri : |∑ n' ∈ S_g \ S_g_main, (moebius n' : ℝ) * (moebius (h - n') : ℝ)| ≤
-          (((Icc 1 h).filter (fun n' => S₀ ≤ ChowlaCore.smoothPart z n')).card : ℝ) + ((S₀ * W : ℕ) : ℝ) := by
+          (((Icc 1 h).filter (fun n' => S₀ ≤ ChowlaCoreMoebius.smoothPart z n')).card : ℝ) + ((S₀ * W : ℕ) : ℝ) := by
         calc _ ≤ ∑ n' ∈ S_g \ S_g_main, |(moebius n' : ℝ) * (moebius (h - n') : ℝ)| := abs_sum_le_sum_abs _ _
           _ ≤ ∑ _n' ∈ S_g \ S_g_main, (1 : ℝ) := sum_le_sum fun n' _ => by
               rw [abs_mul]
@@ -478,13 +478,13 @@ lemma kc_typical_all :
               have a2 : |(moebius (h - n') : ℝ)| ≤ 1 := by exact_mod_cast ArithmeticFunction.abs_moebius_le_one (n := h - n')
               nlinarith only [a1, a2, abs_nonneg (moebius n' : ℝ), abs_nonneg (moebius (h - n') : ℝ)]
           _ = ((S_g \ S_g_main).card : ℝ) := by simp
-          _ ≤ ((((Icc 1 h).filter (fun n' => S₀ ≤ ChowlaCore.smoothPart z n')).card + (Icc 1 (S₀ * W)).card : ℕ) : ℝ) := by
+          _ ≤ ((((Icc 1 h).filter (fun n' => S₀ ≤ ChowlaCoreMoebius.smoothPart z n')).card + (Icc 1 (S₀ * W)).card : ℕ) : ℝ) := by
               exact_mod_cast (card_le_card hsub_u).trans (card_union_le _ _)
           _ = _ := by simp [Nat.card_Icc]
       have hsm_tail :
-          (((Icc 1 h).filter (fun n' => S₀ ≤ ChowlaCore.smoothPart z n')).card : ℝ) ≤
+          (((Icc 1 h).filter (fun n' => S₀ ≤ ChowlaCoreMoebius.smoothPart z n')).card : ℝ) ≤
           (h : ℝ) / L ^ (A_eff + 4) := by
-        refine (ChowlaCore.card_large_smoothPart_le z S₀ h hz8 hS₀1).trans ?_
+        refine (ChowlaCoreMoebius.card_large_smoothPart_le z S₀ h hz8 hS₀1).trans ?_
         have hlogz_pos : 0 < Real.log (z : ℝ) := Real.log_pos (by exact_mod_cast (by omega : 1 < z))
         have hlogz_le : Real.log (z : ℝ) ≤ L ^ (1 / 2 - ε / 16) := by
           have h1 : (z : ℝ) ≤ Real.exp (L ^ (1 / 2 - ε / 16)) := Nat.floor_le (Real.exp_nonneg _)
@@ -570,52 +570,52 @@ lemma kc_typical_all :
       exact htri.trans ((add_le_add hsm_tail hrg_tail).trans_eq (by ring))
     have hpart_J :
         (∑ n' ∈ S_g_main, (moebius n' : ℝ) * (moebius (h - n') : ℝ)) =
-        ∑ J ∈ (range (ChowlaPoolTypeI.poolB ε H)).powersetCard (3 * k),
+        ∑ J ∈ (range (ChowlaPoolTypeIMoebius.poolB ε H)).powersetCard (3 * k),
           ∑ n' ∈ (Ioo 0 h).filter (fun n' =>
-              n'.Coprime h ∧ (∀ p ∈ g_sm, ¬ p ∣ n') ∧ Q_b (ChowlaCore.smoothPart z n') ∧
-              ChowlaCore.smoothPart z n' ≤ S₀ ∧ W < ChowlaCore.roughPart z n'),
+              n'.Coprime h ∧ (∀ p ∈ g_sm, ¬ p ∣ n') ∧ Q_b (ChowlaCoreMoebius.smoothPart z n') ∧
+              ChowlaCoreMoebius.smoothPart z n' ≤ S₀ ∧ W < ChowlaCoreMoebius.roughPart z n'),
             (moebius n' : ℝ) *
-              (if (∀ p ∈ g_sm, ¬ p ∣ h - n') ∧ ChowlaCore.phiJ (ChowlaPoolTypeI.hitH ε H) J (h - n')
+              (if (∀ p ∈ g_sm, ¬ p ∣ h - n') ∧ ChowlaCoreMoebius.phiJ (ChowlaPoolTypeIMoebius.hitH ε H) J (h - n')
                then (moebius (h - n') : ℝ) else 0) := by
-      have hQb_inv : ∀ n' ∈ Ioo 0 h, Q_b n' ↔ Q_b (ChowlaCore.smoothPart z n') := fun n' hn' => by
+      have hQb_inv : ∀ n' ∈ Ioo 0 h, Q_b n' ↔ Q_b (ChowlaCoreMoebius.smoothPart z n') := fun n' hn' => by
         have hn1 : 1 ≤ n' := (mem_Ioo.mp hn').1
-        have hmul := ChowlaCore.smoothPart_mul_roughPart z n' hn1
+        have hmul := ChowlaCoreMoebius.smoothPart_mul_roughPart z n' hn1
         dsimp only [Q_b, P_typ]
         refine imp_congr_right fun _ => not_congr ?_
         conv_lhs => rw [← hmul]
-        exact typ_smooth_rough_iff hpool_le_z (ChowlaCore.roughPart_isRough z n')
+        exact typ_smooth_rough_iff hpool_le_z (ChowlaCoreMoebius.roughPart_isRough z n')
       rw [Finset.sum_comm]
       have hinner : ∀ n' ∈ (Ioo 0 h).filter (fun n' =>
-          n'.Coprime h ∧ (∀ p ∈ g_sm, ¬ p ∣ n') ∧ Q_b (ChowlaCore.smoothPart z n') ∧
-          ChowlaCore.smoothPart z n' ≤ S₀ ∧ W < ChowlaCore.roughPart z n'),
-          (∑ J ∈ (range (ChowlaPoolTypeI.poolB ε H)).powersetCard (3 * k),
+          n'.Coprime h ∧ (∀ p ∈ g_sm, ¬ p ∣ n') ∧ Q_b (ChowlaCoreMoebius.smoothPart z n') ∧
+          ChowlaCoreMoebius.smoothPart z n' ≤ S₀ ∧ W < ChowlaCoreMoebius.roughPart z n'),
+          (∑ J ∈ (range (ChowlaPoolTypeIMoebius.poolB ε H)).powersetCard (3 * k),
             (moebius n' : ℝ) *
-              (if (∀ p ∈ g_sm, ¬ p ∣ h - n') ∧ ChowlaCore.phiJ (ChowlaPoolTypeI.hitH ε H) J (h - n')
+              (if (∀ p ∈ g_sm, ¬ p ∣ h - n') ∧ ChowlaCoreMoebius.phiJ (ChowlaPoolTypeIMoebius.hitH ε H) J (h - n')
                then (moebius (h - n') : ℝ) else 0)) =
           if (∀ p ∈ g_sm, ¬ p ∣ h - n') ∧ P_typ (h - n') then
             (moebius n' : ℝ) * (moebius (h - n') : ℝ)
           else 0 := by
         intro n' _
         by_cases hg_sub : ∀ p ∈ g_sm, ¬ p ∣ h - n'
-        · have hphi := ChowlaCore.typ_eq_sum_phiJ (ChowlaPoolTypeI.poolB ε H) (3 * k) (by omega)
-            (ChowlaPoolTypeI.hitH ε H) (h - n')
+        · have hphi := ChowlaCoreMoebius.typ_eq_sum_phiJ (ChowlaPoolTypeIMoebius.poolB ε H) (3 * k) (by omega)
+            (ChowlaPoolTypeIMoebius.hitH ε H) (h - n')
           have hrhs :
-              (∑ J ∈ (range (ChowlaPoolTypeI.poolB ε H)).powersetCard (3 * k),
+              (∑ J ∈ (range (ChowlaPoolTypeIMoebius.poolB ε H)).powersetCard (3 * k),
                 (moebius n' : ℝ) *
-                  (if (∀ p ∈ g_sm, ¬ p ∣ h - n') ∧ ChowlaCore.phiJ (ChowlaPoolTypeI.hitH ε H) J (h - n')
+                  (if (∀ p ∈ g_sm, ¬ p ∣ h - n') ∧ ChowlaCoreMoebius.phiJ (ChowlaPoolTypeIMoebius.hitH ε H) J (h - n')
                    then (moebius (h - n') : ℝ) else 0)) =
               ((moebius n' : ℝ) * (moebius (h - n') : ℝ)) *
-                ∑ J ∈ (range (ChowlaPoolTypeI.poolB ε H)).powersetCard (3 * k),
-                  if ChowlaCore.phiJ (ChowlaPoolTypeI.hitH ε H) J (h - n') then (1 : ℝ) else 0 := by
+                ∑ J ∈ (range (ChowlaPoolTypeIMoebius.poolB ε H)).powersetCard (3 * k),
+                  if ChowlaCoreMoebius.phiJ (ChowlaPoolTypeIMoebius.hitH ε H) J (h - n') then (1 : ℝ) else 0 := by
             rw [Finset.mul_sum]
             refine sum_congr rfl fun J _ => ?_
-            by_cases hJ : ChowlaCore.phiJ (ChowlaPoolTypeI.hitH ε H) J (h - n')
+            by_cases hJ : ChowlaCoreMoebius.phiJ (ChowlaPoolTypeIMoebius.hitH ε H) J (h - n')
             · rw [if_pos ⟨hg_sub, hJ⟩, if_pos hJ]; ring
             · rw [if_neg (fun hc => hJ hc.2), if_neg hJ]; ring
           have hphi' :
               (if P_typ (h - n') then (1 : ℝ) else 0) =
-              ∑ J ∈ (range (ChowlaPoolTypeI.poolB ε H)).powersetCard (3 * k),
-                if ChowlaCore.phiJ (ChowlaPoolTypeI.hitH ε H) J (h - n') then (1 : ℝ) else 0 := hphi
+              ∑ J ∈ (range (ChowlaPoolTypeIMoebius.poolB ε H)).powersetCard (3 * k),
+                if ChowlaCoreMoebius.phiJ (ChowlaPoolTypeIMoebius.hitH ε H) J (h - n') then (1 : ℝ) else 0 := hphi
           rw [hrhs, ← hphi']
           by_cases hP : P_typ (h - n')
           · rw [if_pos hP, if_pos ⟨hg_sub, hP⟩, mul_one]
@@ -631,12 +631,12 @@ lemma kc_typical_all :
         exact ⟨⟨hI, c1, c2, (hQb_inv n' hI).mp c5, c6, c7⟩, c3, c4⟩
       · rintro ⟨⟨hI, c1, c2, c5, c6, c7⟩, c3, c4⟩
         exact ⟨hI, c1, c2, c3, c4, (hQb_inv n' hI).mpr c5, c6, c7⟩
-    have hper_J : ∀ J ∈ (range (ChowlaPoolTypeI.poolB ε H)).powersetCard (3 * k),
+    have hper_J : ∀ J ∈ (range (ChowlaPoolTypeIMoebius.poolB ε H)).powersetCard (3 * k),
         |∑ n' ∈ (Ioo 0 h).filter (fun n' =>
-            n'.Coprime h ∧ (∀ p ∈ g_sm, ¬ p ∣ n') ∧ Q_b (ChowlaCore.smoothPart z n') ∧
-            ChowlaCore.smoothPart z n' ≤ S₀ ∧ W < ChowlaCore.roughPart z n'),
+            n'.Coprime h ∧ (∀ p ∈ g_sm, ¬ p ∣ n') ∧ Q_b (ChowlaCoreMoebius.smoothPart z n') ∧
+            ChowlaCoreMoebius.smoothPart z n' ≤ S₀ ∧ W < ChowlaCoreMoebius.roughPart z n'),
           (moebius n' : ℝ) *
-            (if (∀ p ∈ g_sm, ¬ p ∣ h - n') ∧ ChowlaCore.phiJ (ChowlaPoolTypeI.hitH ε H) J (h - n')
+            (if (∀ p ∈ g_sm, ¬ p ∣ h - n') ∧ ChowlaCoreMoebius.phiJ (ChowlaPoolTypeIMoebius.hitH ε H) J (h - n')
              then (moebius (h - n') : ℝ) else 0)| ≤
         (h : ℝ) / L ^ (A_eff + 5) := by
       intro J hJ
@@ -644,16 +644,16 @@ lemma kc_typical_all :
       have hJne : J.Nonempty := card_pos.mp (by omega)
       set m_max := J.max' hJne
       set Avoid : Finset ℕ := (range m_max) \ J
-      have hAvoid_sub : Avoid ⊆ range (ChowlaPoolTypeI.poolB ε H) := fun j hj => by
+      have hAvoid_sub : Avoid ⊆ range (ChowlaPoolTypeIMoebius.poolB ε H) := fun j hj => by
         have hlt : j < m_max := mem_range.mp (mem_sdiff.mp hj).1
-        have hmB : m_max < ChowlaPoolTypeI.poolB ε H := mem_range.mp (hJsub (Finset.max'_mem J hJne))
+        have hmB : m_max < ChowlaPoolTypeIMoebius.poolB ε H := mem_range.mp (hJsub (Finset.max'_mem J hJne))
         exact mem_range.mpr (by omega)
       have hDisj : Disjoint J Avoid := Finset.disjoint_sdiff
       have hphi_iff : ∀ v : ℕ,
-          ChowlaCore.phiJ (ChowlaPoolTypeI.hitH ε H) J v ↔
-          ((∀ j ∈ J, ChowlaPoolTypeI.hitH ε H j v) ∧
-           (∀ j ∈ Avoid, ¬ ChowlaPoolTypeI.hitH ε H j v)) := fun v => by
-        unfold ChowlaCore.phiJ; constructor
+          ChowlaCoreMoebius.phiJ (ChowlaPoolTypeIMoebius.hitH ε H) J v ↔
+          ((∀ j ∈ J, ChowlaPoolTypeIMoebius.hitH ε H j v) ∧
+           (∀ j ∈ Avoid, ¬ ChowlaPoolTypeIMoebius.hitH ε H j v)) := fun v => by
+        unfold ChowlaCoreMoebius.phiJ; constructor
         · rintro ⟨h1, h2⟩
           refine ⟨h1, fun j hj => ?_⟩
           rcases mem_sdiff.mp hj with ⟨hjr, hjnot⟩
@@ -663,18 +663,18 @@ lemma kc_typical_all :
           have hle : m ≤ m_max := Finset.le_max' J m hm
           exact h2 j (mem_sdiff.mpr ⟨mem_range.mpr (by omega), hjnot⟩)
       let F_J_R : ℕ → ℝ := fun v =>
-        if (∀ p ∈ g_sm, ¬ p ∣ v) ∧ ((∀ j ∈ J, ChowlaPoolTypeI.hitH ε H j v) ∧
-          (∀ j ∈ Avoid, ¬ ChowlaPoolTypeI.hitH ε H j v)) then (moebius v : ℝ) else 0
+        if (∀ p ∈ g_sm, ¬ p ∣ v) ∧ ((∀ j ∈ J, ChowlaPoolTypeIMoebius.hitH ε H j v) ∧
+          (∀ j ∈ Avoid, ¬ ChowlaPoolTypeIMoebius.hitH ε H j v)) then (moebius v : ℝ) else 0
       have hcongr_F :
           (∑ n' ∈ (Ioo 0 h).filter (fun n' =>
-              n'.Coprime h ∧ (∀ p ∈ g_sm, ¬ p ∣ n') ∧ Q_b (ChowlaCore.smoothPart z n') ∧
-              ChowlaCore.smoothPart z n' ≤ S₀ ∧ W < ChowlaCore.roughPart z n'),
+              n'.Coprime h ∧ (∀ p ∈ g_sm, ¬ p ∣ n') ∧ Q_b (ChowlaCoreMoebius.smoothPart z n') ∧
+              ChowlaCoreMoebius.smoothPart z n' ≤ S₀ ∧ W < ChowlaCoreMoebius.roughPart z n'),
             (moebius n' : ℝ) *
-              (if (∀ p ∈ g_sm, ¬ p ∣ h - n') ∧ ChowlaCore.phiJ (ChowlaPoolTypeI.hitH ε H) J (h - n')
+              (if (∀ p ∈ g_sm, ¬ p ∣ h - n') ∧ ChowlaCoreMoebius.phiJ (ChowlaPoolTypeIMoebius.hitH ε H) J (h - n')
                then (moebius (h - n') : ℝ) else 0)) =
           ∑ n' ∈ (Ioo 0 h).filter (fun n' =>
-              n'.Coprime h ∧ (∀ p ∈ g_sm, ¬ p ∣ n') ∧ Q_b (ChowlaCore.smoothPart z n') ∧
-              ChowlaCore.smoothPart z n' ≤ S₀ ∧ W < ChowlaCore.roughPart z n'),
+              n'.Coprime h ∧ (∀ p ∈ g_sm, ¬ p ∣ n') ∧ Q_b (ChowlaCoreMoebius.smoothPart z n') ∧
+              ChowlaCoreMoebius.smoothPart z n' ≤ S₀ ∧ W < ChowlaCoreMoebius.roughPart z n'),
             (moebius n' : ℝ) * F_J_R (h - n') :=
         sum_congr rfl fun n' _ => by dsimp only [F_J_R]; simp only [hphi_iff]
       rw [hcongr_F]
@@ -692,8 +692,8 @@ lemma kc_typical_all :
       have hFac := hFac_all g_sm hg_sm_H Avoid hDisj
       dsimp only at hFac
       let F_q : ℕ → ℂ := fun q =>
-        if (∀ p ∈ g_sm, ¬ p ∣ q) ∧ ((∀ j ∈ J \ J_ram, ChowlaPoolTypeI.hitH ε H j q) ∧
-          (∀ j ∈ Avoid, ¬ ChowlaPoolTypeI.hitH ε H j q)) then ((-1 : ℂ) ^ k) * ((moebius q : ℤ) : ℂ) else 0
+        if (∀ p ∈ g_sm, ¬ p ∣ q) ∧ ((∀ j ∈ J \ J_ram, ChowlaPoolTypeIMoebius.hitH ε H j q) ∧
+          (∀ j ∈ Avoid, ¬ ChowlaPoolTypeIMoebius.hitH ε H j q)) then ((-1 : ℂ) ^ k) * ((moebius q : ℤ) : ℂ) else 0
       have hp2_le_W : ∀ i : Fin k, ∀ p ∈ P.pool i, p ^ 2 ≤ W := fun i p hp => by
         have hpb := hpool i p hp
         have h1 : 2 * L ^ (1 / 2 - ε / 8) ≤ L / 100 := by
@@ -711,7 +711,7 @@ lemma kc_typical_all :
             _ ≤ Real.exp (L / 100) := Real.exp_le_exp.mpr h1
             _ ≤ (W : ℝ) := hh_rpow_50.trans hW_ge
         exact_mod_cast h2
-      have ha_lt : ∀ a ∈ ChowlaMinor.prodSet P, a < 2 ^ (⌊2 * L⌋₊ + 1) := fun a ha => by
+      have ha_lt : ∀ a ∈ ChowlaMinorMoebius.prodSet P, a < 2 ^ (⌊2 * L⌋₊ + 1) := fun a ha => by
         rcases mem_image.mp ha with ⟨tup, htup, rfl⟩
         have hmem := Fintype.mem_piFinset.mp htup
         have hprod_R : ((∏ i : Fin k, tup i : ℕ) : ℝ) ≤ Real.exp (L / 2) := by
@@ -1046,23 +1046,23 @@ lemma kc_typical_all :
         linarith
       have htri_vaugh :
           |-(∑ s ∈ (Icc 1 S₀).filter (fun s =>
-              ChowlaCore.isSmooth z s ∧ s ≤ S₀ ∧ s.Coprime h ∧ (∀ p ∈ g_sm, ¬ p ∣ s) ∧ Q_b s),
-            ∑ d₁ ∈ (Icc 1 W).filter (fun d => d.Coprime h ∧ ChowlaCore.isRough z d),
-            ∑ d₂ ∈ (Icc 1 W).filter (fun d => d.Coprime h ∧ ChowlaCore.isRough z d),
+              ChowlaCoreMoebius.isSmooth z s ∧ s ≤ S₀ ∧ s.Coprime h ∧ (∀ p ∈ g_sm, ¬ p ∣ s) ∧ Q_b s),
+            ∑ d₁ ∈ (Icc 1 W).filter (fun d => d.Coprime h ∧ ChowlaCoreMoebius.isRough z d),
+            ∑ d₂ ∈ (Icc 1 W).filter (fun d => d.Coprime h ∧ ChowlaCoreMoebius.isRough z d),
               (moebius s : ℝ) * (moebius d₁ : ℝ) * (moebius d₂ : ℝ) *
                 ∑ m ∈ Ioc 0 ((h - 1) / (s * d₁ * d₂)),
                   if m.Coprime h ∧ (∀ p ∈ (Icc 1 z).filter (fun p => p.Prime ∧ p.Coprime h), ¬ p ∣ m) ∧ W < d₁ * d₂ * m
                   then F_J_R (h - (s * d₁ * d₂) * m) else 0) +
            (∑ m ∈ Ioc W h, ∑ n ∈ Ioc W h,
               if m * n < h then
-                (if m.Coprime h ∧ ChowlaCore.isRough z m then (moebius m : ℝ) else 0) *
+                (if m.Coprime h ∧ ChowlaCoreMoebius.isRough z m then (moebius m : ℝ) else 0) *
                 (if n.Coprime h ∧
-                    (ChowlaCore.isSmooth z (ChowlaCore.smoothPart z n) ∧
-                     ChowlaCore.smoothPart z n ≤ S₀ ∧ (ChowlaCore.smoothPart z n).Coprime h ∧
-                     (∀ p ∈ g_sm, ¬ p ∣ ChowlaCore.smoothPart z n) ∧ Q_b (ChowlaCore.smoothPart z n)) ∧
-                    W < ChowlaCore.roughPart z n
-                  then (moebius (ChowlaCore.smoothPart z n) : ℝ) *
-                    (-(∑ d ∈ (ChowlaCore.roughPart z n).divisors, if d ≤ W then (moebius d : ℝ) else 0))
+                    (ChowlaCoreMoebius.isSmooth z (ChowlaCoreMoebius.smoothPart z n) ∧
+                     ChowlaCoreMoebius.smoothPart z n ≤ S₀ ∧ (ChowlaCoreMoebius.smoothPart z n).Coprime h ∧
+                     (∀ p ∈ g_sm, ¬ p ∣ ChowlaCoreMoebius.smoothPart z n) ∧ Q_b (ChowlaCoreMoebius.smoothPart z n)) ∧
+                    W < ChowlaCoreMoebius.roughPart z n
+                  then (moebius (ChowlaCoreMoebius.smoothPart z n) : ℝ) *
+                    (-(∑ d ∈ (ChowlaCoreMoebius.roughPart z n).divisors, if d ≤ W then (moebius d : ℝ) else 0))
                   else 0) * F_J_R (h - m * n) else 0)| ≤
           (h : ℝ) * (1 + L) ^ 3 / L ^ A_t + (h : ℝ) ^ (91 / 100 : ℝ) +
           (4 * (h : ℝ) * (1 + L) ^ 7 / L ^ C_beta +
@@ -1112,16 +1112,16 @@ lemma kc_typical_all :
     have hmain_bound :
         |∑ n' ∈ S_g_main, (moebius n' : ℝ) * (moebius (h - n') : ℝ)| ≤ (h : ℝ) / L ^ (A_eff + 4) := by
       rw [hpart_J]
-      calc _ ≤ ∑ J ∈ (range (ChowlaPoolTypeI.poolB ε H)).powersetCard (3 * k),
+      calc _ ≤ ∑ J ∈ (range (ChowlaPoolTypeIMoebius.poolB ε H)).powersetCard (3 * k),
               |∑ n' ∈ (Ioo 0 h).filter (fun n' =>
-                  n'.Coprime h ∧ (∀ p ∈ g_sm, ¬ p ∣ n') ∧ Q_b (ChowlaCore.smoothPart z n') ∧
-                  ChowlaCore.smoothPart z n' ≤ S₀ ∧ W < ChowlaCore.roughPart z n'),
+                  n'.Coprime h ∧ (∀ p ∈ g_sm, ¬ p ∣ n') ∧ Q_b (ChowlaCoreMoebius.smoothPart z n') ∧
+                  ChowlaCoreMoebius.smoothPart z n' ≤ S₀ ∧ W < ChowlaCoreMoebius.roughPart z n'),
                 (moebius n' : ℝ) *
-                  (if (∀ p ∈ g_sm, ¬ p ∣ h - n') ∧ ChowlaCore.phiJ (ChowlaPoolTypeI.hitH ε H) J (h - n')
+                  (if (∀ p ∈ g_sm, ¬ p ∣ h - n') ∧ ChowlaCoreMoebius.phiJ (ChowlaPoolTypeIMoebius.hitH ε H) J (h - n')
                    then (moebius (h - n') : ℝ) else 0)| := abs_sum_le_sum_abs _ _
-        _ ≤ ∑ _J ∈ (range (ChowlaPoolTypeI.poolB ε H)).powersetCard (3 * k), ((h : ℝ) / L ^ (A_eff + 5)) :=
+        _ ≤ ∑ _J ∈ (range (ChowlaPoolTypeIMoebius.poolB ε H)).powersetCard (3 * k), ((h : ℝ) / L ^ (A_eff + 5)) :=
             sum_le_sum hper_J
-        _ = (((range (ChowlaPoolTypeI.poolB ε H)).powersetCard (3 * k)).card : ℝ) * ((h : ℝ) / L ^ (A_eff + 5)) := by simp
+        _ = (((range (ChowlaPoolTypeIMoebius.poolB ε H)).powersetCard (3 * k)).card : ℝ) * ((h : ℝ) / L ^ (A_eff + 5)) := by simp
         _ ≤ L * ((h : ℝ) / L ^ (A_eff + 5)) := mul_le_mul_of_nonneg_right hJ_card_le_L (by positivity)
         _ = (h : ℝ) / L ^ (A_eff + 4) := by
             have heq : L ^ (A_eff + 5) = L * L ^ (A_eff + 4) := by
@@ -1171,9 +1171,9 @@ lemma kc_typical_all :
           (moebius n' : ℝ) * (moebius (H / g - n') : ℝ)| ≤
       (1 / 2 : ℝ) * (H : ℝ) / L ^ A := by
     have hinv := sum_squarefree_divisors_inv_le H (by omega)
-      (ChowlaCore.card_primeFactors_le_two_log H (by omega))
-      (ChowlaCore.squarefree_divisors_eq_image_powerset H (by omega))
-      (ChowlaCore.injOn_prod_primes H.primeFactors fun p hp => Nat.prime_of_mem_primeFactors hp)
+      (ChowlaCoreMoebius.card_primeFactors_le_two_log H (by omega))
+      (ChowlaCoreMoebius.squarefree_divisors_eq_image_powerset H (by omega))
+      (ChowlaCoreMoebius.injOn_prod_primes H.primeFactors fun p hp => Nat.prime_of_mem_primeFactors hp)
     have hsum1 :
         |∑ g ∈ (H.divisors.filter Squarefree).filter (fun g => g ≤ G₀),
           ∑ n' ∈ (Ioo 0 (H / g)).filter (fun n' =>
