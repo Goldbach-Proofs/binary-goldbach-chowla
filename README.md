@@ -149,7 +149,7 @@ Let $f$ be the Liouville function $\lambda$ or the Möbius function $\mu$. Write
 | Lean 源码 / Lean proof sources | `Results.lean` 同时导入六个上游定理、两个 `AllN` 定理及其依赖。运行 `lake build` 时，Lean 检查证明项并生成本地 `.olean` 模块。 |
 | 独立构建 / Standalone build | 在独立克隆中验证源码提交 `b1954dd`，使用 Lean `v4.36.0` 和锁定的 Mathlib。Lake 输出 `Build completed successfully (19888 jobs).`，包括 `Results` 汇总模块。 |
 | 命题与公理审计 / Statement and axiom audit | `lake env lean Audit.lean` 对八个相关和定理及 `New.grh`、`riemannHypothesis` 运行 `#check` 和 `#print axioms`。十项输出均为 `[propext, Classical.choice, Quot.sound]`，其中没有 `sorryAx` 或项目自设公理。 |
-| 占位证明扫描 / Placeholder scan | 扫描构建与审计所用的 Lean 源码，未发现 `sorry`。上游 `Challenge.lean` 的占位证明只用于 Comparator 的挑战题面，位于本仓库构建闭包之外。 |
+| 占位证明扫描 / Placeholder scan | 扫描构建与审计所用的 Lean 源码，未发现 `sorry`。正式构建范围之外的 Comparator 题面和配套配置已从当前源码树移除，可在 [v1.0.0](https://github.com/Goldbach-Proofs/binary-goldbach-chowla/tree/v1.0.0/Migrated/lsernau/grh-lean/grh_show_term) 查阅。 |
 
 [独立构建所用提交](https://github.com/Goldbach-Proofs/binary-goldbach-chowla/commit/b1954ddadc876eddcee2767309a0db4ad2ae832c)
 
@@ -172,9 +172,9 @@ lake env lean Audit.lean
 rg -n '\bsorry\b' Results.lean Audit.lean Conjectures Migrated/lsernau/grh-lean/grh_show_term/src
 ```
 
-核验时，每个 `#print axioms` 应只列出 `propext`、`Classical.choice`、`Quot.sound`。源码扫描应无匹配。上游的 `Challenge.lean` 是 Comparator 使用的带占位证明的输入，位于构建源码目录之外。Windows 内存紧张时可先在 PowerShell 设置 `$env:LEAN_NUM_THREADS = '3'`。
+核验时，每个 `#print axioms` 应只列出 `propext`、`Classical.choice`、`Quot.sound`。源码扫描应无匹配。Windows 内存紧张时可先在 PowerShell 设置 `$env:LEAN_NUM_THREADS = '3'`。
 
-Each `#print axioms` should list only `propext`, `Classical.choice`, and `Quot.sound`. The source scan should find no matches. Upstream's `Challenge.lean` contains placeholders for Comparator and lives outside the build source directory. On Windows, set `$env:LEAN_NUM_THREADS = '3'` in PowerShell if memory is limited.
+Each `#print axioms` should list only `propext`, `Classical.choice`, and `Quot.sound`. The source scan should find no matches. On Windows, set `$env:LEAN_NUM_THREADS = '3'` in PowerShell if memory is limited.
 
 ## Credits / 署名
 
