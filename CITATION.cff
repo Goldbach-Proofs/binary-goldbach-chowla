@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the archived v1.0.0 software using its version DOI. See the README for individual contributor credits."
+title: "A Lean Formalization of the Binary Corrádi–Kátai Conjecture"
+type: software
+authors:
+  - name: goldbach-proofs
+version: v1.0.0
+date-released: "2026-12-08"
+doi: 10.5281/zenodo.24971842
+url: https://zenodo.org/records/24971842
+repository-code: https://github.com/Goldbach-Proofs/binary-goldbach-chowla
+abstract: "Lean 4 formalization of all-integer cancellation in the reflected Liouville correlation, with a Möbius analogue and quantitative bounds. The proofs use a vendored Dirichlet GRH formalization that has passed independent machine checks and remains under mathematical review."
+keywords:
+  - Corrádi–Kátai conjecture
+  - Lean 4
+  - analytic number theory
+  - Liouville function
+  - Möbius function
+  - formal verification
