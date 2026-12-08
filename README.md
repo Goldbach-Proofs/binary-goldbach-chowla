@@ -12,6 +12,18 @@ $$
 
 The repository formalizes **the binary Liouville case of the Corrádi–Kátai conjecture**. The normalized absolute value of the reflected correlation above tends to zero as $N$ runs through all positive integers. `KcTargetThm15TwoLiouvilleAllN` establishes this limit, and `KcTargetThm15TwoMoebiusAllN` establishes its Möbius analogue. The proofs use the vendored GRH formalization for Dirichlet $L$-functions. [Krishnamoorthy, Conjecture 1 (equation 1.6)](https://arxiv.org/html/2608.13266v1#S1.SS2)
 
+## 比原猜想强在哪里 / How the results go beyond the original conjecture
+
+- **全整数的定量抵消。** 原猜想要求 Liouville 反射和除以 $N$ 后趋于零。全整数证明中的估计给出 $O(N/(\log N)^{1/2})$ 的相关和上界，从而指定了趋零的速率。`AllN` 定理在 Lean 中陈述的是由该估计推出的 $o(N)$。
+- **偶数上的更快抵消。** 对任意固定的 $0<\varepsilon<1$，两个偶数版 Lean 定理直接陈述了 $O_\varepsilon(N/(\log N)^{1-\varepsilon})$，对每个充分大的偶数成立。取 $\varepsilon<1/2$ 时，这比上述全整数估计有更快的对数衰减。
+- **Möbius 对应结果。** 原猜想讨论 Liouville 函数 $\lambda$。本仓库还给出了 Möbius 函数 $\mu$ 的全整数 $o(N)$ 和偶数定量界。以上 Lean 证明使用随附的 Dirichlet GRH 形式化。
+- **有界根基偶数上的无条件定量界。** 手稿定理 A 对有界根基的偶数（包括 $N=2^k$）为两种函数给出同样的近一整对数幂节省。手稿采用针对这些模数的零点自由区域及 Siegel 定理。[手稿定理 A](https://github.com/Visio-Vanitas/goldbach-chowla/tree/a44433dba9584a36bcfa299051868e47a0015916)
+
+- **An explicit decay rate at all integer targets.** The original conjecture asks for Liouville cancellation of $o(N)$. The all-integer proof estimates give a bound of $O(N/(\log N)^{1/2})$. The Lean `AllN` statements record the resulting $o(N)$ limit.
+- **Faster decay at even targets.** For every fixed $0<\varepsilon<1$, the even-target Lean theorems state $O_\varepsilon(N/(\log N)^{1-\varepsilon})$ for every sufficiently large even $N$. Taking $\varepsilon<1/2$ gives faster logarithmic decay than the all-integer estimate above.
+- **A Möbius analogue.** The repository also gives all-integer $o(N)$ and the even-target quantitative bound for $\mu$. These Lean proofs use the vendored Dirichlet GRH formalization.
+- **An unconditional quantitative bound at even targets of bounded radical.** Manuscript Theorem A gives the same near-full logarithmic saving for both functions at these targets, including $N=2^k$, using a zero-free region for the relevant moduli and Siegel’s theorem. [Manuscript Theorem A](https://github.com/Visio-Vanitas/goldbach-chowla/tree/a44433dba9584a36bcfa299051868e47a0015916)
+
 ## 首次公开记录与证明范围 / Public chronology and scope
 
 - **手稿定理 A（有界根基的偶数）**。@Visio-Vanitas 的手稿对每个固定的 $R_0$ 和 $0<\varepsilon<1$，在偶数 $H$ 满足 $\mathrm{rad}(H)\le R_0$ 时，对 Liouville 与 Möbius 两个反射相关和分别给出 $O_{R_0,\varepsilon}(H/(\log H)^{1-\varepsilon})$。它用 Iwaniec 针对这类模数的零点自由区域和 Siegel 定理，覆盖 $H=2^k$。GitHub 公共仓库创建于 **2026-12-04 23:11:43 北京时间（15:11:43 UTC）**，目前可查到含手稿的推送事件发生于 **23:12:54（15:12:54 UTC）**。在本次核对的公开来源中，这是最早找到的、同时覆盖两种函数且达到该速率的有界根基定理。[手稿定理 A](https://github.com/Visio-Vanitas/goldbach-chowla/tree/a44433dba9584a36bcfa299051868e47a0015916) · [GitHub 推送记录](https://api.github.com/repos/Visio-Vanitas/goldbach-chowla/events)
