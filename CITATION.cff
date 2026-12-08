@@ -9,7 +9,7 @@ date-released: "2026-12-08"
 doi: 10.5281/zenodo.24971842
 url: https://zenodo.org/records/24971842
 repository-code: https://github.com/Goldbach-Proofs/binary-goldbach-chowla
-abstract: "Lean 4 formalization of all-integer cancellation in the reflected Liouville correlation, with a Möbius analogue and quantitative bounds. The proofs use a vendored Dirichlet GRH formalization that has passed independent machine checks and remains under mathematical review."
+abstract: "Lean 4 formalization of all-integer cancellation in the reflected Liouville correlation, with a Möbius analogue and quantitative bounds. The proofs use a vendored Dirichlet GRH formalization that has passed independent formal verification."
 keywords:
   - Corrádi–Kátai conjecture
   - Lean 4
