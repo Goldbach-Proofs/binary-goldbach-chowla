@@ -5,7 +5,7 @@
 本仓库形式化了 **Corrádi–Kátai 猜想的二元 Liouville 情形**。当 $N$ 取遍正整数并趋于无穷时，反射相关和满足
 
 $$
-\lim_{N	o\infty}rac{1}{N}\left|\sum_{n=1}^{N-1}\lambda(n)\lambda(N-n)ight|=0.
+\lim_{N\to\infty}\frac{1}{N}\left|\sum_{n=1}^{N-1}\lambda(n)\lambda(N-n)\right|=0.
 $$
 
 `KcTargetThm15TwoLiouvilleAllN` 给出上述结论，`KcTargetThm15TwoMoebiusAllN` 给出将 $\lambda$ 换成 Möbius 函数 $\mu$ 的对应结论。证明使用仓库内附的 Dirichlet $L$ 函数 GRH 形式化。[Krishnamoorthy，猜想 1（式 1.6）](https://arxiv.org/html/2608.13266v1#S1.SS2)
@@ -33,14 +33,14 @@ Times are the upstream Git commit times for the published, verified proofs, show
 
 ## 数学陈述 / Mathematical statements
 
-令 $f$ 为 Liouville 函数 $\lambda$ 或 Möbius 函数 $\mu$，记 $S_f(N)=\sum_{0<n<N} f(n)f(N-n)$，$\operatorname{rad}(N)=\prod_{p\mid N}p$。Lean 的 KC 模块使用 `Finset.range N`，其 $n=0$ 项为零。
+令 $f$ 为 Liouville 函数 $\lambda$ 或 Möbius 函数 $\mu$，记 $S_f(N)=\sum_{0<n<N} f(n)f(N-n)$，$\mathrm{rad}(N)=\prod_{p\mid N}p$。Lean 的 KC 模块使用 `Finset.range N`，其 $n=0$ 项为零。
 
-Let $f$ be the Liouville function $\lambda$ or the Möbius function $\mu$. Write $S_f(N)=\sum_{0<n<N} f(n)f(N-n)$ and $\operatorname{rad}(N)=\prod_{p\mid N}p$. The Lean KC modules use `Finset.range N`, whose $n=0$ term vanishes.
+Let $f$ be the Liouville function $\lambda$ or the Möbius function $\mu$. Write $S_f(N)=\sum_{0<n<N} f(n)f(N-n)$ and $\mathrm{rad}(N)=\prod_{p\mid N}p$. The Lean KC modules use `Finset.range N`, whose $n=0$ term vanishes.
 
 | Lean 声明 / Lean declarations (namespace `Conjectures.Goldbach`) | 公式 / Formula |
 | --- | --- |
 | `BinaryChowlaLiouville`, `BinaryChowlaMoebius` | 对每个 / For every $0<\varepsilon<1$, $\lvert S_f(H)\rvert\le C_\varepsilon H/(\log H)^{1-\varepsilon}$（充分大的偶数 / sufficiently large even $H$） |
-| `KcRadicalChowlaLiouville`, `KcRadicalChowlaMoebius` | 对每个固定 / For each fixed $A\ge1$, $S_f(N)=o(N)$（沿 / along $\operatorname{rad}(N)\le (\log N)^A$） |
+| `KcRadicalChowlaLiouville`, `KcRadicalChowlaMoebius` | 对每个固定 / For each fixed $A\ge1$, $S_f(N)=o(N)$（沿 / along $\mathrm{rad}(N)\le (\log N)^A$） |
 | `KcTargetThm15TwoLiouville`, `KcTargetThm15TwoMoebius` | 统一的 Dirichlet $L$ 函数无零点半平面前提 / Uniform zero-free half-plane premise $\Rightarrow S_f(N)=o(N)$ |
 | `KcTargetThm15TwoLiouvilleAllN`, `KcTargetThm15TwoMoebiusAllN` | $S_f(N)=o(N)$（所有正整数趋于无穷 / along all positive integers） |
 
