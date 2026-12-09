@@ -2,7 +2,7 @@
 
 This repository contains a Lean 4 formalized proof of the binary **Corrádi–Kátai conjecture**. The reflected Liouville correlation is $o(N)$ as $N$ runs through all positive integers, including odd and even targets. The development also proves the Möbius analogue and quantitative bounds for both correlations. The proofs use `New.grh`, a theorem from the accompanying Dirichlet $L$-function GRH formalization. The upstream Dirichlet GRH proof has passed independent formal verification. [Verification records](https://math.mit.edu/~drew/shortgrh/)
 
-[Preprint](paper/main.pdf) · [Lean statements](Results.lean) · [Independent Linux reproduction](https://github.com/Goldbach-Proofs/binary-goldbach-chowla/discussions/3) · [Zenodo v1.0.0](https://doi.org/10.5281/zenodo.24971842)
+[Paper PDF / 论文 PDF](paper/main.pdf) · [LaTeX source / 论文源码](paper/main.tex) · [Lean statements](Results.lean) · [Independent Linux reproduction](https://github.com/Goldbach-Proofs/binary-goldbach-chowla/discussions/3) · [Zenodo v1.0.0](https://doi.org/10.5281/zenodo.24971842)
 
 Alternative spellings include **Corradi-Katai conjecture** and **Corradi and Katai conjecture**. [Original statement in modern notation, equation (1.6)](https://arxiv.org/html/2608.13266v1#S1.SS2)
 
