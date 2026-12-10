@@ -1,133 +1,758 @@
-\documentclass[11pt]{article}
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb,amsthm}
-\usepackage[hidelinks]{hyperref}
-\usepackage{url}
-\usepackage[margin=1.15in]{geometry}
-\newtheorem{theorem}{Theorem}
+\usepackage[utf8]{inputenc}       % compile with pdfLaTeX
+\usepackage{listings}
+\lstdefinelanguage{lean}{
+  morekeywords={theorem,lemma,def,import,open,namespace,end,by,have,exact,intro,fun,let,in},
+  sensitive=true, morecomment=[l]{--}, morecomment=[s]{/-}{-/}}
+\lstset{language=lean,basicstyle=\ttfamily\small,columns=fullflexible,
+  keepspaces=true,breaklines=true,frame=single,extendedchars=true,
+  literate={∃}{{$\exists$}}1 {∀}{{$\forall$}}1 {ℝ}{{$\mathbb{R}$}}1 {ℕ}{{$\mathbb{N}$}}1
+           {ℂ}{{$\mathbb{C}$}}1 {ℤ}{{$\mathbb{Z}$}}1 {β}{{$\beta$}}1 {χ}{{$\chi$}}1
+           {δ}{{$\delta$}}1 {ε}{{$\varepsilon$}}1 {₀}{{$_0$}}1 {∧}{{$\wedge$}}1
+           {→}{{$\to$}}2 {≠}{{$\neq$}}1 {≤}{{$\le$}}1 {∑}{{$\sum$}}1 {∈}{{$\in$}}1}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage[capitalize,nameinlink]{cleveref}
+\usepackage{enumitem}
+
+% Set to \typicalappendixfalse to leave out the appendix on typical pairs (file typical.tex).
+\newif\iftypicalappendix
+\typicalappendixtrue
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
-\newcommand{\src}[2]{\href{https://github.com/Goldbach-Proofs/binary-goldbach-chowla/blob/1ebcaf9077dd99c473017f87f9d7f3e6be8d13e3/Conjectures/Goldbach/#1.lean}{\lean{#2}}}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\crefname{hypothesis}{Hypothesis}{Hypotheses}
+\crefname{conjecture}{Conjecture}{Conjectures}
+
+\newcommand{\lam}{\lambda}
+% Notation of the appendix on typical pairs (typical.tex).
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\F}{\mathbb{F}}
+\providecommand{\T}{\mathbb{T}}
+\providecommand{\PP}{\mathbb{P}}
+\providecommand{\ind}{\mathbf{1}}
+\providecommand{\eps}{\varepsilon}
+\providecommand{\cL}{\mathcal{L}}
+\providecommand{\cP}{\mathcal{P}}
+\providecommand{\cA}{\mathcal{A}}
+\providecommand{\cI}{\mathcal{I}}
+\providecommand{\cX}{\mathcal{X}}
+\providecommand{\fM}{\mathfrak{M}}
+\providecommand{\fm}{\mathfrak{m}}
+\providecommand{\sv}{\mathsf{v}}
+\providecommand{\sw}{\mathsf{w}}
+\providecommand{\sx}{\mathsf{x}}
+\providecommand{\sy}{\mathsf{y}}
+\providecommand{\sT}{\mathsf{T}}
+\providecommand{\sA}{\mathsf{A}}
+\providecommand{\sG}{\mathsf{G}}
+\providecommand{\sE}{\mathsf{E}}
 \newcommand{\rad}{\operatorname{rad}}
-\newcommand{\lean}[1]{\allowbreak\texttt{#1}\allowbreak}
-\setlength{\emergencystretch}{2em}
-\title{A Lean Formalization of the Binary Corr\'adi--K\'atai Conjecture}
-\author{Contributors from the Goldbach Open Conjecture Platform}
-\date{December 2026}
+\newcommand{\Exc}{\mathcal{E}}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+% The organization's preprint (Zenodo, doi:10.5281/zenodo.24971842, v1.0.0) uses the collective
+% byline "Contributors from the Goldbach Open Conjecture Platform".
+% The organization of this paper follows D. Loeffler and M. Stoll, "Formalizing zeta and
+% L-functions in Lean", Ann. Formaliz. Math. 1 (2025): same sections, same length (about 4800
+% words); proofs and tables that do not fit this frame are in the appendices.
+\title[Formalizing the Corr\'adi--K\'atai conjecture]{A formal proof of the
+Corr\'adi--K\'atai conjecture under the generalized Riemann hypothesis}
+
+\author{Yongkang Li}
+\address{Paul G. Allen School of Computer Science and Engineering, University of Washington,
+Seattle, WA 98195, USA}
+\email{yongkang@cs.washington.edu}
+
+\author{Yuchang Liu}
+\address{Department of Mathematics, College of Sciences, Northeastern University,
+Shenyang, Liaoning 110819, P.R. China}
+\email{liuyuchang0923@gmail.com}
+
+\author{Zhengwang Luo}
+\address{Sichuan University, P.R. China}
+\email{luozhengwang@stu.scu.edu.cn}
+
+\thanks{The results reported here were obtained collectively with the Contributors from the
+Goldbach Open Conjecture Platform, the Zhihu AI4S Community; the individual contributions are
+listed in the table of Lean modules.}
+
+\subjclass[2020]{Primary 11N37; Secondary 11P32, 11N36, 11M26, 68V20}
+\keywords{Corr\'adi--K\'atai conjecture, Chowla conjecture, Liouville function, M\"obius
+function, Brun's sieve, circle method, generalized Riemann hypothesis, formal verification, Lean}
+\date{\today}
+
 \begin{document}
-\maketitle
+
 \begin{abstract}
-We describe a Lean~4 formalization of cancellation in the binary reflected Liouville correlation as the target ranges over all positive integers: the sum of $\lambda(a)\lambda(b)$ over ordered positive pairs $a+b=N$ is $o(N)$. This is the conjecture of Corr\'adi and K\'atai posed in 1969. The development also proves the M\"obius analogue and, for each fixed $0<\varepsilon<1$, bounds both correlations by $O_\varepsilon(N/(\log N)^{1-\varepsilon})$ at sufficiently large even targets. The formal proofs use a vendored Lean development of Dirichlet GRH. We describe the assembly from single-target estimates, the elimination of an unused zero-free-half-plane premise, and the reproducible build and axiom audit.
+For the Liouville function $\lam$, Corr\'adi and K\'atai conjectured in 1969 that
+$\sum_{0<n<N}\lam(n)\lam(N-n)=o(N)$ as $N\to\infty$, a Goldbach-type analogue of Chowla's
+conjecture. We report on a collaborative project that formalized, in Lean~4 with Mathlib, a
+proof of this conjecture and of the quantitative bound $O_\varepsilon(N/(\log N)^{1-\varepsilon})$,
+also for the M\"obius function, assuming the generalized Riemann hypothesis for Dirichlet
+$L$-functions. To our knowledge this is the first proof of the conjecture to have been
+formally verified. In the formal development this hypothesis is supplied by a vendored
+formalization due to Alp\"oge, whose mathematical review is ongoing; we explain where it
+enters and what the formal statements do and do not say.
 \end{abstract}
 
-\section{Statements and scope}
-Let $\lambda(n)=(-1)^{\Omega(n)}$ be the Liouville function and let $\mu$ be the M\"obius function. For $f\in\{\lambda,\mu\}$ and a positive integer $N$, put
-\[
-S_f(N)=\sum_{1\le n<N}f(n)f(N-n).
-\]
-The conjecture of Corr\'adi and K\'atai asks whether $S_\lambda(N)=o(N)$ as $N\to\infty$ through the integers \cite{CK,Krish}. Its quantifier ranges over every sufficiently large target. For example, an upper bound for the number of exceptional targets of size at most $X$ gives a density statement, as in \cite[Theorem~2]{Krish}.
+\maketitle
 
-\begin{theorem}[All integer targets]\label{thm:all}
-For each $f\in\{\lambda,\mu\}$ and every $\delta>0$, there is a natural number $N_0=N_0(f,\delta)$ such that
-\[
- |S_f(N)|\le \delta N\qquad(N\ge N_0).
-\]
-\end{theorem}
-\begin{theorem}[Even targets]\label{thm:even}
-For each $f\in\{\lambda,\mu\}$ and $0<\varepsilon<1$ there exist $C>0$ and $H_0\ge4$ such that, for every even $H\ge H_0$,
-\[
- |S_f(H)|\le C\frac{H}{(\log H)^{1-\varepsilon}}.
-\]
-\end{theorem}
+%======================================================================
+\section{Introduction}\label{sec:intro}
 
-The following pairs of declarations, in the namespace \lean{Conjectures.Goldbach}, give the correspondence with the source.
+\subsection{Mathematical background}\label{sec:background}
+
+The Liouville function is the completely multiplicative function $\lam(n)=(-1)^{\Omega(n)}$,
+where $\Omega(n)$ is the number of prime factors of $n$ counted with multiplicity. Its values
+are expected to behave like independent random signs. For additive patterns this expectation
+is expressed by Chowla's conjecture, whose simplest case asserts that
+$\sum_{n\le x}\lam(n)\lam(n+h)=o(x)$ for every fixed $h\ge1$.
+
+In 1969 Corr\'adi and K\'atai \cite{CK1969} proposed the analogous statement in which the
+shift is replaced by a reflection. With
+\begin{equation}\label{eq:G2}
+  G_2(N)=\sum_{0<n<N}\lam(n)\,\lam(N-n),
+\end{equation}
+they conjectured that $G_2(N)=o(N)$ as $N\to\infty$. This is to Chowla's conjecture what the
+binary Goldbach problem is to the twin prime problem: the two arguments $n$ and $N-n$ are
+coupled through a single large target $N$, and the statement concerns every large $N$ rather
+than an average.
+
+Until 2026 little was known. De Koninck, Germ\'an and K\'atai \cite{DGK2015} obtained the
+conjecture in certain ranges of $N$ under the assumption that Siegel zeros exist. Mangerel
+\cite{Mangerel2024} proved that $|G_2(N)|<N-1$ for every $N$ outside $\{2,3,5,10\}$, that is,
+some saving over the trivial bound. Krishnamoorthy \cite{Krishnamoorthy2026} showed that
+$G_2(N)=o(N)$ for almost all $N$, with a quantitative bound for the exceptional set. The
+situation changed in the autumn of 2026, when L\"u, Wang and Wu \cite{LWW2026} and Lichtman
+\cite{Lichtman2026} proved bounds for the fixed-shift sums with nearly a full logarithmic
+saving. Within weeks several authors adapted these methods to the reflected sums, under
+hypotheses on zeros of Dirichlet $L$-functions; their manuscripts are described in
+\cref{sec:related}. The work reported here belongs to this development.
+
+The reflection creates a difficulty that is absent for fixed shifts. If $q\mid N$ then
+$N-n\equiv-n\pmod q$, so a real character $\chi$ modulo $q$ which $\lam$ resembles on most
+integers would force $\lam(n)\lam(N-n)\approx\chi(-1)$, and $G_2(N)$ would have size $N$; see
+\cite[Theorem~D]{VV2026}. Such characters are excluded only by information on zeros of
+Dirichlet $L$-functions close to $1$, for moduli as large as $N$, which is beyond what is known
+unconditionally. For this reason all results for every $N$, including ours, assume a
+hypothesis on these zeros.
+
+\subsection{Results formalized in this project}\label{sec:results}
+
+The aim of this paper is to report on a project, carried out by contributors of the Goldbach
+Open Conjecture Platform, to formalize a proof of the conjecture of Corr\'adi and K\'atai in
+the Lean theorem prover. The theorems obtained include the following\footnote{The names are
+declarations in the namespace \texttt{Conjectures.Goldbach}; the sources are in the artifact
+\cite{Repo} and in the repository of the platform.}; here $f$
+denotes either $\lam$ or the M\"obius function $\mu$, and $S_f(N)=\sum_{0<n<N}f(n)f(N-n)$.
 \begin{itemize}
-\item The all-target declarations for Theorem~\ref{thm:all} are\par
-\src{KcTargetThm15TwoLiouvilleAllN}{KcTargetThm15TwoLiouvilleAllN} and
-\par\noindent\src{KcTargetThm15TwoMoebiusAllN}{KcTargetThm15TwoMoebiusAllN}.
-Both sum over \lean{Finset.range N}, i.e., $0\le n<N$.
-The $n=0$ term vanishes because both arithmetic functions take value zero there.
-For $N\ge2$ there are $N-1$ ordered positive decompositions. Since
-$N/(N-1)\to1$, normalizing their sum by $N-1$ gives the same zero limit.
-\item Theorem~\ref{thm:even} is
-\src{BinaryChowlaLiouville}{BinaryChowlaLiouville} and
-\src{BinaryChowlaMoebius}{BinaryChowlaMoebius}.
-Their interval \lean{Finset.Ioo 0 H} is exactly $1\le n<H$.
-Both $C$ and $H_0$ may depend on $f$ and $\varepsilon$.
-\item The separate declarations
-\src{KcRadicalChowlaLiouville}{KcRadicalChowlaLiouville} and
-\src{KcRadicalChowlaMoebius}{KcRadicalChowlaMoebius}
-say that for each real $A\ge1$ and $\delta>0$ there exists $N_0\ge3$
-such that $|S_f(N)|\le\delta N$ whenever $N\ge N_0$ and
-$\rad(N)\le(\log N)^A$. Here $\rad(N)=\prod_{p\mid N}p$ over distinct primes.
+  \item \texttt{KcTargetThm15TwoLiouvilleAllN}, \texttt{KcTargetThm15TwoMoebiusAllN}:
+  for every $\delta>0$ there is $N_0$ such that $|S_f(N)|\le\delta N$ for all $N\ge N_0$.
+  For $f=\lam$ this is the conjecture.
+  \item \texttt{BinaryChowlaLiouville}, \texttt{BinaryChowlaMoebius}: for every
+  $\varepsilon\in(0,1)$ there are $C$ and $H_0$ such that
+  $|S_f(H)|\le CH/(\log H)^{1-\varepsilon}$ for all even $H\ge H_0$.
+  \item \texttt{KcOmegaTargetMobiusPair}: for every $\varepsilon>0$ there is $C$ such that
+  $|S_f(N)|\le CN/(\log N)^{1-\varepsilon}$ for all $N\ge3$ and both choices of $f$.
+\end{itemize}
+All of these are proved with one deep input, the generalized Riemann hypothesis (GRH) for
+Dirichlet $L$-functions. In Lean it is available as a theorem, \texttt{New.grh}, of a
+formalization due to Alp\"oge \cite{GRHLean} that is distributed with the artifact. Thus, as
+mathematics, the content of this paper is that GRH implies the bounds above; as Lean theorems,
+the declarations carry no hypothesis. For $\mu$ the implication is a theorem of Lin, and statements for all $N$ were announced by
+others while the project was under way (\cref{sec:related}). What the project adds is the
+bound for $\lam$ at even targets, first obtained in a manuscript of the third author
+\cite{VV2026}, and the formal proof of all of these statements. To our knowledge, no other
+proof of the conjecture or of these bounds has been formally verified.
+
+\subsection{Related work}\label{sec:related}
+\begin{itemize}
+  \item Proofs on paper for every $N$ appeared shortly before this project, in manuscripts that
+  had not been refereed at the time of writing. Under GRH, Lin \cite{Lin2026a,Lin2026b} proved
+  $S_\mu(N)=o(N)$ and then $S_\mu(N)\ll_\varepsilon N/(\log N)^{1-\varepsilon}$ for all $N\ge3$.
+  Karalis and Cleveland proved $S_\mu(N)=o(N)$ and $S_\lam(N)=o(N)$ under the weaker hypothesis
+  of a zero-free half-plane $\operatorname{Re}s>\beta_0$ with $\beta_0<1$
+  \cite[Theorem~1.5]{KC1}, and then the bound $N/(\log N)^{1-\varepsilon}$ for both functions
+  \cite[Theorem~1.7]{KC3}. According to \cite{KC1}, the conjecture itself had been obtained
+  earlier by Guo \cite{Guo2026}, with a saving $(\log N)^{-c}$, $c=10^{-200}$, from a zero-free
+  half-plane $\operatorname{Re}s>\tfrac78$ announced in \cite{OpenAIQRH}; and Pouly
+  \cite{Pouly2026} reduces it to an estimate for which he gives a candidate proof. Hence, for $\mu$, the
+  quantitative implication from GRH stated in \cref{sec:results} is the theorem of Lin, and for
+  all $N$ and both functions it is contained in \cite[Theorem~1.7]{KC3}. The statements for all
+  $N$ that were posed as tasks on the platform are those of
+  \cite[Theorems~1.4 and~1.5]{KC1}. None of these manuscripts comes with a formal proof, and we
+  have not examined their arguments.
+  \item The route that was formalized is different. It is due to the third author, whose
+  manuscript \cite{VV2026}, released under the name Visio-Vanitas on 4 December 2026, treats
+  even targets under a zero-free half-plane hypothesis by adapting \cite{Lichtman2026}, and
+  obtains the bound $H/(\log H)^{1-\varepsilon}$ for both $\mu$ and $\lam$. It became public
+  about an hour after \cite{KC1} and one day before \cite{KC3}, and the formal proofs for even
+  targets were accepted on the platform a few hours before \cite{KC3} was deposited. The
+  manuscript also contains an unconditional argument for targets of bounded radical, and the
+  obstruction mentioned in \cref{sec:background}; these are not part of the formalization.
+  It does not mention the conjecture of Corr\'adi and K\'atai.
+  \item The proof of GRH was announced by Alp\"oge on 20 November 2026 \cite{Alpoge2026} and
+  is presented only as a Lean development. Sutherland \cite{SutherlandGRH} reports that the
+  published development compiles, depends only on the three standard axioms, and is accepted
+  by two independently written kernels. A shorter rewriting was published afterwards
+  \cite{GRHLean}; the platform and our artifact use its readable edition, of about 300\,000
+  lines, which has also served as an input for Li and Shen \cite{LiShen2026}. The review of
+  the proof by the mathematical community is ongoing, and we have not examined it beyond its
+  statements and its axioms (\cref{sec:pitfalls}).
+  \item Our statements are phrased with Mathlib's definitions of Dirichlet $L$-functions and
+  of the Riemann hypothesis, which were contributed by Loeffler and Stoll
+  \cite{LoefflerStoll2025}. The organization of the present paper follows theirs.
+  \item A shorter description of the artifact, with a chronology of the contributions,
+  accompanies its archived version \cite{Repo}.
 \end{itemize}
 
-The following consequence also uses the classical prime number theorem. We give its deduction here separately from the declarations in the Lean audit.
-\begin{corollary}[Sign pairs]
-For each pair $(s,t)\in\{-1,1\}^2$, the number of ordered positive decompositions $N=a+b$ with $\lambda(a)=s$ and $\lambda(b)=t$ is $N/4+o(N)$.
-\end{corollary}
+%======================================================================
+\section{Stating the conjecture in Lean}\label{sec:statement}
+
+The statement of the conjecture needs nothing beyond Mathlib's arithmetic functions and finite
+sums. The declaration \texttt{KcTargetThm15TwoLiouvilleAllN} reads:
+\begin{lstlisting}
+∀ δ : ℝ, 0 < δ → ∃ N₀ : ℕ, ∀ N : ℕ, N₀ ≤ N →
+  |∑ n ∈ Finset.range N,
+      (ArithmeticFunction.liouville n : ℝ) * (ArithmeticFunction.liouville (N - n) : ℝ)|
+    ≤ δ * (N : ℝ)
+\end{lstlisting}
+Three features of this statement deserve comment, because each of them is a place where a
+formal statement can silently differ from the intended one.
+
+First, the sum runs over \texttt{Finset.range N}, that is over $0\le n<N$, whereas
+\eqref{eq:G2} starts at $n=1$. Arithmetic functions in Mathlib are functions on the natural
+numbers that vanish at $0$, so the term $n=0$ contributes nothing. Second, \texttt{N - n} is
+subtraction of natural numbers, which Lean truncates at zero; since $n<N$ throughout the
+range, no truncation occurs. Third, the values of \texttt{liouville} are integers, and the
+statement casts them to real numbers before multiplying, which is harmless. With these
+remarks, the displayed proposition says exactly that for every $\delta>0$ one has
+$|G_2(N)|\le\delta N$ for all sufficiently large $N$.
+
+The statement that was posed on the platform, and proved first, carries an additional
+antecedent: it assumes that there is $\beta_0<1$ such that no Dirichlet $L$-function has a zero
+with real part greater than $\beta_0$. The proof does not use this assumption
+(\cref{sec:pitfalls}), and the artifact contains both versions.
+
+GRH enters the development in the following form. For a real number $\Theta$, the development
+defines a proposition \texttt{q7f}~$\Theta$: for every primitive Dirichlet character $\chi$ and
+every $z$ with $0<\operatorname{Re}z<1$ and $L(z,\chi)=0$, one has $\operatorname{Re}z\le\Theta$.
+The proof of the central estimate begins by deriving \texttt{q7f (1/2)} from \texttt{New.grh},
+and then passes it as an explicit argument to the lemmas that need it. Thus the internal
+lemmas are honest implications from GRH, and only the final declarations are free of
+hypotheses.
+
+The quantitative statement \texttt{KcOmegaTargetMobiusPair}, displayed in \cref{app:lean}, is
+phrased in the same way; its bound uses the real power function, and the restriction $N\ge3$
+guarantees that $\log N>1$.
+
+The file containing \texttt{KcTargetThm15TwoLiouvilleAllN} has about 1600 lines. About 1300
+of them are a copy of the final assembly of the typical-pair estimate (\cref{sec:typ}) in which
+a parity hypothesis has been deleted (\cref{sec:odd}).
+
+%======================================================================
+\section{From sieve bounds to cancellation}\label{sec:route}
+
+\subsection{Bands and the three-way decomposition}\label{sec:bands}
+
+Fix $\varepsilon\in(0,1)$ and a target $H\ge4$, and write $L=\log H$. The proof distinguishes
+integers according to their prime factors in a sequence of bands. Put
+\begin{equation}\label{eq:bands}
+  s(H)=L^{\varepsilon/8},\qquad
+  B(H)=\Bigl\lfloor\Bigl(\frac12-\frac{\varepsilon}{4}\Bigr)\frac{\log L}{\log 2}\Bigr\rfloor,\qquad
+  I_j(H)=\bigl(\exp(2^{j}s(H)),\ \exp(2^{j+1}s(H))\bigr]\quad(j\ge0).
+\end{equation}
+An index $j<B(H)$ is a \emph{hit} for a positive integer $n$ if some prime $p\in I_j(H)$ with
+$p\nmid H$ divides $n$; we write $J_H(n)$ for the set of hits. For an integer $k\ge1$ we call
+$n$ \emph{$k$-typical} with respect to $H$ if $|J_H(n)|\ge3k$. The bands cover the primes
+between $\exp(L^{\varepsilon/8})$ and $\exp(L^{1/2-\varepsilon/8})$, each band carries a mass
+$\sum1/p$ close to $\log2$, and an integer taken at random is typical with probability close to
+$1$. Excluding the primes that divide $H$ is essential: for these primes the residue classes of
+$n$ and of $H-n$ are not independent.
+
+The interval $0<n<H$ is the disjoint union of three sets: the $n$ with $H-n$ typical; those
+with $n$ typical and $H-n$ not; and the \emph{exceptional set} $\Exc_k(H)$ of those $n$ for
+which neither $n$ nor $H-n$ is typical. Since $f(n)f(H-n)$ is invariant under $n\mapsto H-n$,
+the sum over the second set equals the sum over the $n$ with $H-n$ typical and $n$ not typical.
+Hence $|S_f(H)|$ is at most the sum of three terms: the absolute values of two sums over $n$
+with $H-n$ typical, one of them with the additional restriction that $n$ is not typical, and
+the cardinality of $\Exc_k(H)$ (\cref{lem:threeway}). The first two are small because of
+cancellation, the third because the set is sparse.
+
+These definitions are used verbatim in the formal statements, in which the two estimates are
+separate theorems that could be, and were, proved by different contributors. The decomposition
+is the lemma \texttt{three\_way\_reflected\_bound}.
+
+\subsection{Exceptional pairs}\label{sec:exc}
+
+The count of exceptional pairs is the theorem \texttt{ChowlaReflectedExceptionalPairs}: for
+every $\varepsilon\in(0,1)$ and $k\ge1$ there are $C$ and $H_0$ such that
+$|\Exc_k(H)|\le CH/L^{1-\varepsilon}$ for all even $H\ge H_0$. It is unconditional. Its proof
+is a classical sieve argument, which we give in full in \cref{app:proofs} and summarize here.
+
+If $n\in\Exc_k(H)$, then $n$ and $H-n$ together have hits in at most $6k-2$ bands, so there is
+a set $S$ of at least $B(H)-6k+2$ bands none of whose primes divides $n(H-n)$. For a prime
+$p\nmid H$, the condition $p\mid n(H-n)$ singles out the two distinct residue classes $0$ and
+$H$ modulo $p$. Brun's pure sieve therefore bounds the number of such $n$ by
+$H\prod_p(1-2/p)$, up to admissible errors, where the product is over the primes of the bands
+in $S$ that do not divide $H$. By Mertens' theorem the product is $\ll L^{-(1-\varepsilon/2)}$.
+The primes dividing $H$ that were removed from the bands do not matter, because $H$ has at
+most $L^{1-\varepsilon/8}$ prime factors exceeding $\exp(L^{\varepsilon/8})$. Finally the
+number of possible sets $S$ is at most $(\log L)^{6k}$, which is less than $L^{\varepsilon/2}$.
+
+This term is the bottleneck of the whole argument: it is responsible for the exponent
+$1-\varepsilon$ in the final bounds, exactly as for fixed shifts \cite{Lichtman2026}.
+The formal proof imports only Mathlib and has about 2400 lines.
+
+\subsection{Typical pairs}\label{sec:typ}
+
+The cancellation on typical pairs is the theorem \texttt{ChowlaTypicalLiouvilleCancellation},
+which has an analogue for $\mu$: for every $\varepsilon\in(0,1)$ and $A>0$ there are $k$, $C$
+and $H_0$ such that both sums over $n$ with $H-n$ $k$-typical described in \cref{sec:bands} are
+at most $CH/L^{A}$ in absolute value, for all even $H\ge H_0$. This is by far the largest part
+of the development, about 20\,000 lines for $\lam$. A written proof, under a
+weaker hypothesis on zeros, is given in \cref{app:typical}; it follows the manuscript
+\cite{VV2026}, on which the formal proof is modelled. Here we describe its structure.
+
+The indicator of typical integers is written as a sum over disjoint patterns, each prescribing
+$k$ active bands. For each pattern, a variant of Vaughan's identity due to Lichtman
+\cite{Lichtman2026} splits the sum into Type~I and Type~II sums. In a Type~II sum the
+summation variable factors as $mn$, and Ramar\'e's identity extracts from $H-mn$ a product $a$
+of primes from the active bands. After an application of the Cauchy--Schwarz inequality one
+has to count, with oscillating weights, the solutions of the determinant equation
+\begin{equation}\label{eq:det}
+  bmn-ars=H(b-a),
+\end{equation}
+which replaces the equation $bmn-ars=a-b$ of the fixed-shift problem. The condition
+\eqref{eq:det} is detected by a Fourier integral that keeps the divisibility $H\mid bmn-ars$
+explicit, and the range of integration is divided into major and minor arcs.
+
+On the minor arcs, the solutions of \eqref{eq:det} are organized according to the $H$ lattices
+$\{(x,y)\in\mathbb{Z}^2:y\equiv\alpha x \pmod H\}$. In a suitable basis of such a lattice, of
+determinant $-H$, the problem no longer depends on $H$, and the moment method of
+\cite{LWW2026,Lichtman2026} applies. This part needs no hypothesis.
+
+On the major arcs, the divisibility by $H$ leads to mean values over Dirichlet characters
+whose modulus is a multiple of a large divisor of $H$, hence possibly as large as $H$ itself.
+Two estimates for such characters $\chi$ are needed: a power saving in sums of a non-principal
+$\chi$ over intervals whose length is a small power of $H$, and cancellation in
+$\sum_{k\le U}\mu(k)\chi(k)k^{i\tau}$. For moduli of this size neither is known
+unconditionally, and both follow from a zero-free half-plane. This is where the manuscript
+uses its hypothesis, and it corresponds to the obstruction described in \cref{sec:background}.
+
+In the formal proof the four estimates are the lemmas
+\texttt{typeI\_phiJ\_liouville\_bound}, \texttt{major\_arc\_chowla\_bound},
+\texttt{minor\_arc\_chowla\_bound} and \texttt{typeII\_total\_bound}. The first two take the
+hypothesis \texttt{q7f (1/2)} of \cref{sec:statement} as an argument; the minor-arc bound does
+not. In \cite{VV2026} the Type~I sums are treated unconditionally, by a theorem of
+Bombieri--Vinogradov type; the formal proof uses GRH there as well.
+
+%======================================================================
+\section{Odd targets}\label{sec:odd}
+
+The manuscript \cite{VV2026} and the first formal theorems concern even targets, whereas the
+conjecture concerns all $N$. The passage to odd targets required two observations. Neither is
+deep, but together they are the part of the project that is not contained in \cite{VV2026}.
+
+The first is that the proof of the typical-pair estimate never uses the parity of $H$. In Lean
+this was visible in an unusually direct way: in the proof of the main lemma, the hypothesis
+\texttt{Even H} is bound to an unused variable. Deleting the hypothesis from the statement, and
+the corresponding binder from the proof, yields a proof for all $H$ without further changes.
+
+The second concerns the exceptional pairs, whose count is available as a theorem about even
+$H$ with private auxiliary lemmas. Instead of modifying that proof, the formal development
+reduces odd targets to even ones: for every $H\ge4$ and $k\ge1$, the map $n\mapsto2n$ is an
+injection of $\Exc_k(H)$ into $\Exc_{2k+2}(2H)$. Indeed, a prime that produces a hit of $2n$
+with respect to $2H$ is odd, divides $n$ and does not divide $H$; and since
+$\log 2H\le2\log H$, the band of index $j$ for $2H$ is contained in the union of the bands of
+index $j$ and $j+1$ for $H$. Thus $2n$ has at most $2|J_H(n)|+2$ hits with respect to $2H$,
+which explains the parameter $2k+2$. The details are in \cref{app:odd}. This reduction first
+appeared in the module \texttt{KcRadicalChowlaMoebius}, and was then reused for $\lam$ and for
+the quantitative statement.
+
+In fact the detour is not necessary: the sieve argument of \cref{sec:exc} uses only that the
+sieving primes do not divide $H$, and it proves the bound for all $H$ (\cref{app:proofs}). The
+doubling argument has the practical advantage of using the existing theorem as a black box,
+which is how independent contributions are most easily combined in a project of this kind.
+
+%======================================================================
+\section{Pitfalls: vacuous hypotheses}\label{sec:pitfalls}
+
+The statements posed on the platform for all $N$ have the following form: if the Dirichlet
+$L$-functions have no zeros in some half-plane $\operatorname{Re}s>\beta_0$ with $\beta_0<1$,
+then $S_f(N)=o(N)$. A reader who sees such a theorem, and sees that Lean has accepted its
+proof, will conclude that the bound has been derived from the stated hypothesis. This is not
+what happened. The proof begins with
+\begin{lstlisting}
+  intro _ δ hδ
+\end{lstlisting}
+which introduces the hypothesis without giving it a name: it is never used. The proof obtains
+what it needs from \texttt{New.grh} instead. Nothing is incorrect here, since a proof of $Q$ is
+also a proof of $P\to Q$. But the theorem that was proved is not the theorem that a
+mathematician reads off the statement: the dependence on zeros of $L$-functions has moved from
+the statement, where it is visible, into the list of imported files, where it is not; and the
+hypothesis that is actually used, GRH, is stronger than the one displayed.
+
+We draw two conclusions. The first concerns presentation. In this paper the results are stated
+as implications from GRH, because this is what the internal lemmas prove (\cref{sec:statement})
+and because in this form a reader can assess them independently of the status of
+\cite{GRHLean}. The statement under a zero-free half-plane, which is the hypothesis of
+\cite{VV2026} and of the original tasks, has not been formalized.
+
+The second concerns trust. For a formal proof the question whether it is correct is replaced
+by the questions what exactly it says and on what it rests. For the declarations of
+\cref{sec:results} we have checked the following. The command \texttt{\#print axioms} reports
+only the three standard axioms \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}, also for \texttt{New.grh}; the artifact has a file that performs this
+check for its exported theorems, and we repeated it independently for
+\texttt{KcTargetThm15TwoLiouvilleAllN}. The statements are faithful to the informal ones in
+the sense of \cref{sec:statement}. The statement of \texttt{New.grh}, and that of the
+accompanying theorem \texttt{riemannHypothesis}, are phrased with Mathlib's
+\texttt{DirichletCharacter.LFunction}, \texttt{riemannZeta} and \texttt{RiemannHypothesis}.
+What we have not done is to examine the proof of GRH itself, which consists of about 800
+files. Its mathematical review is ongoing, and until it is complete our results should be read
+as conditional on GRH.
+
+Loeffler and Stoll \cite{LoefflerStoll2025} describe how the value that Mathlib assigns to
+$\zeta$ at $s=1$ nearly made their first formal statement of the Riemann hypothesis trivially
+false, and they warn that automated proof search may exploit such oversights. Our experience
+confirms this from the other side. The proofs in this project were found by AI agents working
+on statements written by others, and an agent uses whatever the environment offers: a
+hypothesis that is not needed is ignored, and a theorem that is available is used, whether or
+not the author of the statement had it in mind. The antecedent discussed above is a harmless
+instance. The kernel was right; what failed was the correspondence between the formal statement
+and the intended one, and this correspondence can only be checked by reading the statement.
+
+%======================================================================
+\section{Consequences}\label{sec:conseq}
+
+Combining the two estimates of \cref{sec:route} through the three-way decomposition, with
+$A=1$ in the typical-pair estimate, gives $|S_f(H)|\le 2CH/L+C'H/L^{1-\varepsilon}$ for large
+even $H$, and by \cref{sec:odd} the same holds for odd $H$. This is the content of
+\texttt{KcOmegaTargetMobiusPair}: assuming GRH, for every $\varepsilon>0$ there is a constant
+$C_\varepsilon$ such that for all $N\ge3$
+\begin{equation}\label{eq:main}
+  \Bigl|\sum_{0<n<N}\lam(n)\lam(N-n)\Bigr|\le\frac{C_\varepsilon N}{(\log N)^{1-\varepsilon}}
+  \qquad\text{and}\qquad
+  \Bigl|\sum_{0<n<N}\mu(n)\mu(N-n)\Bigr|\le\frac{C_\varepsilon N}{(\log N)^{1-\varepsilon}} .
+\end{equation}
+The conjecture of Corr\'adi and K\'atai follows; the declaration
+\texttt{KcTargetThm15TwoLiouvilleAllN} derives it from the case $\varepsilon=\tfrac12$.
+
+A consequence of \eqref{eq:main}, noted in \cite{KC1,Repo}, is that the four sign patterns of
+the pair $(\lam(n),\lam(N-n))$ are asymptotically equally frequent: for $s,t\in\{-1,1\}$ the
+number of $n$ with $0<n<N$, $\lam(n)=s$ and $\lam(N-n)=t$ is $N/4+o(N)$. To see this, one sums
+$\tfrac14(1+s\lam(n))(1+t\lam(N-n))$ over $n$; the linear terms are $o(N)$ by the prime number
+theorem in the form $\sum_{n\le x}\lam(n)=o(x)$. This deduction has not been formalized.
+
+The artifact also contains the statement that $S_f(N)=o(N)$ along the integers $N$ with
+$\rad(N)\le(\log N)^A$, where $\rad(N)$ is the product of the primes dividing $N$
+(\texttt{KcRadicalChowlaLiouville}, \texttt{KcRadicalChowlaMoebius}). It was posed separately
+because for such $N$ a proof without hypothesis is possible on paper
+\cite[Theorem~A]{VV2026}; see also \cite{KCsr}. The formal proofs, however, go through the general argument, and
+therefore through GRH.
+
+Small targets illustrate the obstruction of \cref{sec:background}. One finds
+$G_2(326)/326\approx-0.39$, where $326=2\cdot163$ and the quadratic character attached to
+$\mathbb{Q}(\sqrt{-163})$ agrees with $\lam$ at every prime up to $37$, whereas
+$G_2(10^5)/10^5\approx-0.005$.
+
+Outside the development of GRH, the artifact consists of fourteen Lean files with about
+106\,000 lines, of which the two typical-pair estimates account for about 39\,000. It is built
+with Lean \texttt{v4.36.0} \cite{Lean4} and a fixed revision of Mathlib \cite{Mathlib}, and it
+can be rebuilt and audited with three commands \cite{Repo}. The modules and their contributors
+are listed in \cref{app:lean}.
+
+%======================================================================
+\section{Acknowledgements}
+
+The authors gratefully acknowledge the Contributors from the Goldbach Open Conjecture Platform,
+the Zhihu AI4S Community (\url{https://www.goldbach.tech/}), who contributed the formal proofs
+described here (\cref{app:lean}) and who develop and maintain the collaborative verification
+infrastructure on which this work rests. We also thank the authors of Mathlib and of the formal
+proof of GRH.
+
+The Lean proofs were produced by large language models operating as coding agents under human
+supervision, and were accepted only after verification by the Lean kernel on the platform.
+This text was drafted with AI assistance; the authors have checked its statements against the
+formal development and take responsibility for it.
+
+%======================================================================
+\appendix
+
+\section{The decomposition and the exceptional pairs}\label{app:proofs}
+
+We use the notation of \cref{sec:bands}. The two estimates of \cref{sec:route} are the
+following; the formal statements are for even $H$.
+
+\begin{proposition}[Typical pairs]\label{prop:typical}
+Assume GRH. For every $\varepsilon\in(0,1)$ and $A>0$ there are $k\ge1$, $C>0$ and
+$H_0$ such that for every $H\ge H_0$,
+\begin{align*}
+  \Bigl|\sum_{\substack{0<n<H\\ H-n\ \text{$k$-typical}}}\lam(n)\lam(H-n)\Bigr|&\le\frac{CH}{L^{A}},\\
+  \Bigl|\sum_{\substack{0<n<H\\ H-n\ \text{$k$-typical},\ n\ \text{not $k$-typical}}}\lam(n)\lam(H-n)\Bigr|&\le\frac{CH}{L^{A}} .
+\end{align*}
+The same holds with $\mu$ in place of $\lam$.
+\end{proposition}
+
+\begin{proposition}[Exceptional pairs]\label{prop:exceptional}
+For every $\varepsilon\in(0,1)$ and $k\ge1$ there are $C>0$ and $H_0$ such that for every
+integer $H\ge H_0$,
+\[
+  |\Exc_k(H)|\le\frac{CH}{L^{1-\varepsilon}} .
+\]
+\end{proposition}
+
+\begin{lemma}[Three-way decomposition]\label{lem:threeway}
+Let $f:\mathbb{N}\to[-1,1]$, let $H\ge1$ and let $T\subseteq\mathbb{N}$. Then
+\begin{align*}
+  \Bigl|\sum_{0<n<H}f(n)f(H-n)\Bigr|
+  \le{}& \Bigl|\sum_{\substack{0<n<H\\ H-n\in T}}f(n)f(H-n)\Bigr|
+  +\Bigl|\sum_{\substack{0<n<H\\ H-n\in T,\ n\notin T}}f(n)f(H-n)\Bigr|\\
+  &+\#\{0<n<H:\ n\notin T,\ H-n\notin T\}.
+\end{align*}
+\end{lemma}
+
 \begin{proof}
-Sum $(1+s\lambda(a))(1+t\lambda(N-a))/4$ over $1\le a<N$. The constant term contributes $(N-1)/4$. Each linear term is $o(N)$ by the prime number theorem in its Liouville form, and the quadratic term is $stS_\lambda(N)/4=o(N)$ by Theorem~\ref{thm:all}.
+The interval $0<n<H$ is the disjoint union of the three sets defined by the conditions
+$H-n\in T$; $H-n\notin T$ and $n\in T$; $n\notin T$ and $H-n\notin T$.
+The summand $f(n)f(H-n)$ is invariant under the involution $n\mapsto H-n$ of the interval, which
+maps the second set onto $\{n:\ H-n\in T,\ n\notin T\}$. The sum over the third set is bounded
+trivially.
 \end{proof}
 
-\section{Proof architecture}
-We describe the reduction checked by the formal development. The analytic estimates cited here refer to Lean declarations in the accompanying artifact \cite{Repo}. The decomposition is related to the typical-number method and the smooth--rough Vaughan identity used for fixed shifts by Lichtman \cite{Lichtman}.
-
-\subsection{Reflection and the exceptional set}
-For a target $H$ and parameters $0<\varepsilon<1$ and $k\ge1$, put $L=\log H$ and $B=\lfloor(1/2-\varepsilon/4)\log L/\log 2\rfloor$. An integer $m$ hits index $0\le j<B$ if it has a prime divisor $p\nmid H$ with $e^{u_j}<p\le e^{2u_j}$, where $u_j=2^jL^{\varepsilon/8}$. Let $T_H(m)$ be the indicator that $m$ hits at least $3k$ distinct indices. Write $E_H=1-T_H$. For any weight $w(n)$ symmetric under $n\mapsto H-n$, partition the interval by the identity
+We prove \cref{prop:exceptional} by Brun's pure sieve. No hypothesis on zeros
+is used. Throughout, $\varepsilon\in(0,1)$ and $k\ge1$ are fixed, $H$ is large in terms of
+$\varepsilon$ and $k$, and $s=s(H)$, $B=B(H)$ and $I_j=I_j(H)$ are as in \cref{sec:bands}.
+For a set $S\subseteq\{0,\dots,B-1\}$ of bands we write
 \[
-1=T_H(H-n)+T_H(n)E_H(H-n)+E_H(n)E_H(H-n).
+  \mathcal{Q}(S)=\{\,p\ \text{prime}:\ p\nmid H\ \text{and}\ p\in I_j\ \text{for some}\ j\in S\,\}.
 \]
-Reflection turns the second term into a typical sum with a mask on the other summand. The first two terms are thus covered by two variants of the typical cancellation estimate. For $w(n)=f(n)f(H-n)$, the last term has absolute value at most the number of reflected exceptional pairs, since $|f|\le1$. The file \lean{ChowlaReflectedExceptionalPairs.lean} provides the sieve estimate. Combining typical cancellation and the exceptional-pair estimate gives the even-target bound.
 
-\subsection{Analytic estimates for the typical sum}
-The all-integer Liouville proof uses \lean{ChowlaLiouvilleTop.kcl\_typical\_all\_allN}. Its estimate has arbitrary fixed logarithmic power saving on the typical part, including the masked variant. The proof first splits by $g=(n,H)$ and bounds the tail of large $g$. In a small-$g$ term the target becomes $H/g$. The proof separates smooth and rough factors and discards the large-smooth-part, small-rough-part, and nonsquarefree-rough contributions with explicit bounds. It partitions the remaining typicality condition into disjoint minimal patterns of hit prime bands.
-
-For each pattern a Vaughan-type splitting produces Type I and Type II terms. The Liouville development invokes, among other estimates, \lean{minor\_arc\_chowla\_bound}, \lean{major\_arc\_chowla\_bound}, \lean{typeI\_phiJ\_liouville\_bound}, and \lean{typeII\_total\_bound}. The parameter hierarchy is chosen before the bounds are combined. Summation over the patterns and over small divisors recovers the typical estimate. The M\"obius branch uses \lean{ChowlaTop.kc\_typical\_all} and its associated M\"obius estimates.
-
-\subsection{Odd targets and the zero-free input}
-In the exceptional-pair step the all-integer proof compares the exceptional set at $H$ with the set at the even target $2H$. The embedding used in the parity lemmas sends $n$ to $2n$ and preserves the reflected pair since $2(H-n)=2H-2n$. The proof adjusts the band and hit thresholds in the comparison and invokes the even-target exceptional-pair bound at $2H$. Typical cancellation is taken at $H$ itself. For either function, take $\varepsilon=1/2$ in the band parameters and $A=1/2$ in the typical estimate. Each of the two typical sums is bounded by $CH/\sqrt{\log H}$ for $H\ge H_1$. Writing $\mathcal E(H,k)$ for the set of indices with both entries exceptional, the code uses
+\begin{lemma}[Mertens]\label{lem:mertens}
+There is an absolute constant $c_0$ such that
+$\bigl|\sum_{p\le y}1/p-\log\log y\bigr|\le c_0$ for all $y\ge3$. Consequently, if
+$\exp(s)\ge3$, then for every $j\ge0$
 \[
- \#\mathcal E(H,k)\le\#\mathcal E(2H,2k+2)
- \le \frac{2DH}{\sqrt{\log(2H)}}\le\frac{2DH}{\sqrt{\log H}}
- \qquad (H\ge\max(H_1,H_2)).
+  \Bigl|\sum_{p\in I_j}\frac1p-\log 2\Bigr|\le 2c_0
+  \qquad\text{and}\qquad
+  \Bigl|\sum_{j=0}^{B-1}\sum_{p\in I_j}\frac1p-B\log 2\Bigr|\le 2c_0 .
 \]
-Thus the three contributions give $|S_f(H)|\le EH/\sqrt{\log H}$ with $E=2C+2D$. These constants are chosen independently of $\delta$. Taking
+\end{lemma}
+
+\begin{proof}
+The first assertion is Mertens' second theorem. The interval $I_j$ has the endpoints
+$\exp(2^js)$ and $\exp(2^{j+1}s)$, and $\log\log\exp(2^{j+1}s)-\log\log\exp(2^{j}s)=\log2$.
+The union of the intervals $I_j$ with $j<B$ is $(\exp(s),\exp(2^{B}s)]$, and
+$\log\log\exp(2^{B}s)-\log\log\exp(s)=B\log2$.
+\end{proof}
+
+\begin{lemma}[Primes dividing the target]\label{lem:excised}
+For every $H\ge4$,
 \[
- N_0=\max\bigl\{H_1,H_2,\lceil\exp((E/\delta)^2)\rceil\bigr\}
+  \sum_{\substack{p\mid H\\ p>\exp(s)}}\frac1p\le L^{1-\varepsilon/8}\exp\bigl(-L^{\varepsilon/8}\bigr).
 \]
-gives $E/\sqrt{\log H}\le\delta$ whenever $H\ge N_0$, proving Theorem~\ref{thm:all}. The square-root logarithmic bound occurs inside both proof bodies. The all-target declarations export the final $\delta H$ inequality. The larger exponent $1-\varepsilon$ in Theorem~\ref{thm:even} has an explicit evenness hypothesis.
+\end{lemma}
 
-The upstream \lean{KcTargetThm15Two} proofs were stated with a uniform zero-free-half-plane premise for Dirichlet $L$-functions. Their proof bodies obtain the needed analytic input from \lean{New.grh} and leave that premise unused. The standalone \lean{AllN} versions remove the premise and its unused binder. The supplied theorem \lean{New.grh} gives $L(s,\chi)\ne0$ for every character modulo $q\ge1$ when $\Re(s)>1/2$ and $(\chi,s)\ne(1,1)$. In the Liouville typical estimate, \lean{New.zeros\_on\_line} supplies the critical-strip zero bound used in the major-arc and Type~I estimates \cite{GRH}. In particular, the theorem types and the treatment of the zero-free input can both be inspected in the distributed source.
+\begin{proof}
+Each prime $p\mid H$ with $p>\exp(s)$ contributes more than $s=L^{\varepsilon/8}$ to
+$\log H=L$. Hence there are at most $L^{1-\varepsilon/8}$ such primes, and each of them has
+reciprocal less than $\exp(-L^{\varepsilon/8})$.
+\end{proof}
 
-\section{Relation to contemporaneous manuscripts}
-The project manuscript released by Visio-Vanitas on December 4, 2026 states the near-full logarithmic saving for even targets under a zero-free-half-plane hypothesis (Theorem~B) and gives a bounded-radical argument using classical zero-free estimates (Theorem~A) \cite{VV}. The bounded-radical manuscript proof and the Lean small-radical declarations have separate statements and proof dependencies.
+\begin{lemma}[Brun's pure sieve for reflected pairs]\label{lem:brun}
+Let $H\ge1$, let $\mathcal{Q}$ be a finite set of primes not dividing $H$, put
+$X=2\sum_{p\in\mathcal{Q}}1/p$, and let $m\ge0$ be an integer. Then
+\[
+  \#\{\,0<n<H:\ p\nmid n(H-n)\ \text{for all}\ p\in\mathcal{Q}\,\}
+  \le H\prod_{p\in\mathcal{Q}}\Bigl(1-\frac2p\Bigr)+H\,\frac{X^{2m+1}}{(2m+1)!}
+  +\bigl(2|\mathcal{Q}|+1\bigr)^{2m}.
+\]
+\end{lemma}
 
-Karalis and Cleveland's K1 manuscript gives a single-target bilinear estimate and conditional little-$o$ conclusions \cite{K1}. Their K3 Theorem~1.7, published on December 5, gives the near-full logarithmic bound at all targets under its half-plane hypothesis \cite{K3}. K3 uses the K2 extension of the K1 bilinear estimate \cite{K2}. The common ingredients include Vaughan-type decomposition and a determinant method organized by target-modulus lattice classes. The project manuscript constructs its own reflected lattice bases and treats the major arcs in that framework. The Lean development assembles the checked community estimates and takes the zero-free input from the vendored Dirichlet GRH development.
+\begin{proof}
+For $p\in\mathcal{Q}$ the condition $p\mid n(H-n)$ means that $n\equiv0$ or $n\equiv H\pmod p$,
+and these two residue classes are distinct because $p\nmid H$. Hence, for a squarefree integer
+$d$ composed of primes of $\mathcal{Q}$, the integers $n$ with $p\mid n(H-n)$ for all $p\mid d$
+form $2^{\omega(d)}$ residue classes modulo $d$, and their number $A_d$ in the interval $0<n<H$
+satisfies $|A_d-2^{\omega(d)}H/d|\le2^{\omega(d)}$. By the Bonferroni inequality at the even
+level $2m$, the left-hand side of the lemma is at most
+\[
+  \sum_{\substack{d\mid\prod_{p\in\mathcal{Q}}p\\ \omega(d)\le2m}}\mu(d)A_d
+  \le H\sum_{r=0}^{2m}(-1)^re_r+\sum_{r=0}^{2m}\binom{|\mathcal{Q}|}{r}2^r,
+\]
+where $e_r$ denotes the $r$-th elementary symmetric polynomial in the numbers $x_p=2/p$,
+$p\in\mathcal{Q}$. The last sum is at most
+$\sum_{r=0}^{2m}(2|\mathcal{Q}|)^r\le(2|\mathcal{Q}|+1)^{2m}$.
+Since $0<x_p\le1$, the Bonferroni inequalities for independent events of probabilities $x_p$
+give
+\[
+  \sum_{r=0}^{2m+1}(-1)^re_r\le\prod_{p\in\mathcal{Q}}(1-x_p)\le\sum_{r=0}^{2m}(-1)^re_r ,
+\]
+so that $\sum_{r=0}^{2m}(-1)^re_r\le\prod_{p\in\mathcal{Q}}(1-x_p)+e_{2m+1}$. Finally
+$e_{2m+1}\le X^{2m+1}/(2m+1)!$, because $X=\sum_{p\in\mathcal{Q}}x_p$.
+\end{proof}
 
-The publicly recorded push of the project manuscript was at 15:12:54 UTC on December 4. K1 was registered that day at 13:58:47 UTC, and K3 v1 at 16:22:53 UTC on December 5. Thus the project manuscript was public about 25 hours and 10 minutes before K3 v1 for the overlapping even-target quantitative Liouville statement. These dates track the cited public records.
+\begin{proof}[Proof of \cref{prop:exceptional}]
+Let $n\in\Exc_k(H)$ and put $T=J_H(n)\cup J_H(H-n)$, so that $|T|\le6k-2$. With
+$S=\{0,\dots,B-1\}\setminus T$, no prime of $\mathcal{Q}(S)$ divides $n(H-n)$. Hence
+\begin{equation}\label{eq:exc-union}
+  |\Exc_k(H)|\le\sum_{\substack{T\subseteq\{0,\dots,B-1\}\\ |T|\le6k-2}}
+  \#\{\,0<n<H:\ p\nmid n(H-n)\ \text{for all}\ p\in\mathcal{Q}(S)\,\}.
+\end{equation}
+Fix $T$. By the definition of $B$ we have
+$(\tfrac12-\tfrac\varepsilon4)\log L-\log2\le B\log2\le(\tfrac12-\tfrac\varepsilon4)\log L$,
+so \cref{lem:mertens,lem:excised} give
+\[
+  \Bigl(\frac12-\frac\varepsilon4\Bigr)\log L-c_1\le\sum_{p\in\mathcal{Q}(S)}\frac1p
+  \le\Bigl(\frac12-\frac\varepsilon4\Bigr)\log L+2c_0
+\]
+with a constant $c_1$ depending only on $k$. Therefore
+\[
+  \prod_{p\in\mathcal{Q}(S)}\Bigl(1-\frac2p\Bigr)\le\exp\Bigl(-2\sum_{p\in\mathcal{Q}(S)}\frac1p\Bigr)
+  \le e^{2c_1}L^{-(1-\varepsilon/2)},
+\]
+and $X=2\sum_{p\in\mathcal{Q}(S)}1/p\le2\log L$ once $H$ is large. We apply \cref{lem:brun}
+with $m=\lceil10\log L\rceil$. Since $(2m+1)!\ge((2m+1)/e)^{2m+1}$ and $2m+1\ge20\log L$,
+\[
+  \frac{X^{2m+1}}{(2m+1)!}\le\Bigl(\frac{eX}{2m+1}\Bigr)^{2m+1}
+  \le\Bigl(\frac e{10}\Bigr)^{20\log L}\le L^{-2}.
+\]
+Every prime of $\mathcal{Q}(S)$ is at most $\exp(2^Bs)\le\exp(L^{1/2-\varepsilon/8})$, because
+$2^B\le L^{1/2-\varepsilon/4}$. In particular $|\mathcal{Q}(S)|\le\exp(L^{1/2-\varepsilon/8})$ and
+\[
+  \bigl(2|\mathcal{Q}(S)|+1\bigr)^{2m}\le\exp\bigl(2m\,(L^{1/2-\varepsilon/8}+2)\bigr)\le\frac{H}{L^{2}}
+\]
+for large $H$, since $H=e^{L}$. Thus each term of \eqref{eq:exc-union} is at most
+$(e^{2c_1}+2)H/L^{1-\varepsilon/2}$. The number of sets $T$ is at most
+$(B+1)^{6k-2}\le(\log L)^{6k}\le L^{\varepsilon/2}$ for large $H$, and the proposition follows.
+\end{proof}
 
-\section{Reproducibility and provenance}
-The artifact uses Lean \lean{v4.36.0} and Mathlib commit
-\href{https://github.com/leanprover-community/mathlib4/commit/fc4f59e577feb1a4956671bc04ac18aaaf8cd842}{\lean{fc4f59e577}}.
-In a standalone clone at revision \lean{1ebcaf9}, the build and audit completed successfully using the pinned Mathlib cache. To reproduce the checks with the public cache, run
-\begin{verbatim}
-lake exe cache get
-lake build
-lake env lean Audit.lean
-\end{verbatim}
-The audit checks the types and transitive axioms of eight correlation declarations and two GRH/RH declarations. Every axiom report lists \lean{propext}, \lean{Classical.choice}, and \lean{Quot.sound}. The source revision cited here omits the historical Comparator challenge. A separate \href{https://github.com/Goldbach-Proofs/binary-goldbach-chowla/discussions/3}{Linux reproduction report} records a source build of the repository modules and the same ten axiom lists at commit \lean{618956e}, using the pinned Mathlib cache.
+The proof does not use the parity of $H$: the only property of the sieving primes that enters
+is $p\nmid H$.
 
-The upper-level proof files preserve the corresponding declarations from the Goldbach Open Conjecture Platform. The all-integer Liouville proof was contributed by \lean{socralee} in upstream commit \lean{edfedd4e7e}, merged December 8, 2026 at 03:41:38 UTC. The M\"obius analogue was contributed by \lean{saundersashley201} in \lean{405c6b6aae}, merged at 04:52:04 UTC. The respective even-target proofs are credited to \lean{socralee} and \lean{xilin3}. The repository documents the individual contributors to the auxiliary estimates and preserves the license and attribution of the GRH development by Levent Alp\"oge and Claude. We thank the platform contributors who supplied and checked the constituent proofs.
+\iftypicalappendix
+\input{typical}
+\fi
 
-\begin{thebibliography}{10}
-\bibitem{CK} C. A. Corr\'adi and I. K\'atai, Some problems concerning the convolutions of number-theoretical functions, \emph{Arch. Math.} 20 (1969), 24--29. \href{https://doi.org/10.1007/BF01898987}{doi:10.1007/BF01898987}.
-\bibitem{Krish} K. Krishnamoorthy, On a conjecture of Corradi and Katai, 2026. \href{https://arxiv.org/abs/2608.13266v1}{arXiv:2608.13266v1}.
-\bibitem{Lichtman} J. D. Lichtman, Improved bounds for the binary Chowla conjecture, 2026. \href{https://arxiv.org/abs/2611.28392v1}{arXiv:2611.28392v1}.
-\bibitem{K1} C. Karalis and R. Cleveland, A bilinear estimate at a Goldbach target: two primes and a small multiplier, 2026. \href{https://doi.org/10.5281/zenodo.24832945}{doi:10.5281/zenodo.24832945}.
-\bibitem{K2} C. Karalis and R. Cleveland, One residue class for almost all moduli up to $x^{1-\varepsilon}$, and the prime factors of $N-p$, 2026. \href{https://doi.org/10.5281/zenodo.24866937}{doi:10.5281/zenodo.24866937}.
-\bibitem{K3} C. Karalis and R. Cleveland, The number of prime factors of $N-p$, version 1, 2026. \href{https://doi.org/10.5281/zenodo.24867496}{doi:10.5281/zenodo.24867496}.
-\bibitem{VV} Visio-Vanitas, Single-Point Binary Goldbach--Chowla Correlations, manuscript, 4 December 2026. \href{https://github.com/Visio-Vanitas/goldbach-chowla/tree/a44433dba9584a36bcfa299051868e47a0015916}{GitHub snapshot}.
-\bibitem{GRH} L. Alp\"oge and Claude, The Generalized Riemann Hypothesis for Dirichlet $L$-functions, Lean~4 research artifact, 2026. \href{https://github.com/Goldbach-Proofs/binary-goldbach-chowla/tree/1ebcaf9/Migrated/lsernau/grh-lean/grh_show_term}{Vendored source and verification notes}.
-\bibitem{Repo} Contributors from the Goldbach Open Conjecture Platform, Binary Goldbach--Chowla / Corr\'adi--K\'atai, Lean~4 artifact. \href{https://github.com/Goldbach-Proofs/binary-goldbach-chowla/tree/1ebcaf9}{Verified source revision}.
-\end{thebibliography}
+%======================================================================
+\section{The doubling reduction}\label{app:odd}
+
+We prove the assertions of \cref{sec:odd}, which derive the case of odd $H$ of
+\cref{prop:exceptional} from the case of even $H$.
+
+\begin{lemma}\label{lem:scale}
+For $H\ge4$ we have $s(H)\le s(2H)\le 2s(H)$ and $B(2H)\le B(H)+1$.
+\end{lemma}
+
+\begin{proof}
+Since $\log H\le\log 2H\le 2\log H$ and $0<\varepsilon/8<1$, we get
+$s(H)\le s(2H)\le 2^{\varepsilon/8}s(H)\le2s(H)$. Moreover
+$\log\log 2H\le\log 2+\log\log H$, so the quantity inside the floor in the definition of $B$
+increases by at most $\tfrac12-\tfrac\varepsilon4<1$ when $H$ is replaced by $2H$.
+\end{proof}
+
+\begin{lemma}\label{lem:hits}
+Let $H\ge4$, $n\ge1$ and $0\le j<B(2H)$. If $j$ is a hit for $2n$ with respect to $2H$, then
+there is a prime $p$ with $p\nmid H$, $p\mid n$ and $p\in I_j(H)\cup I_{j+1}(H)$.
+Consequently
+\[
+  |J_{2H}(2n)|\le 2\,|J_H(n)|+2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $p\in I_j(2H)$ be a prime with $p\nmid 2H$ and $p\mid 2n$. Then $p$ is odd, so $p\nmid H$ and
+$p\mid n$. By \cref{lem:scale},
+\[
+  \exp(2^{j}s(H))\le\exp(2^{j}s(2H))<p\le\exp(2^{j+1}s(2H))\le\exp(2^{j+2}s(H)),
+\]
+so $p\in I_j(H)\cup I_{j+1}(H)$. This proves the first claim. If moreover $j+1<B(H)$, it
+follows that $j\in J_H(n)$ or $j+1\in J_H(n)$. Since $j<B(2H)\le B(H)+1$, the only other
+possibilities are $j=B(H)-1$ and $j=B(H)$. Therefore
+\[
+  J_{2H}(2n)\subseteq J_H(n)\cup\{\,i-1:\ i\in J_H(n)\,\}\cup\{B(H)-1,\,B(H)\},
+\]
+and the bound on the cardinality follows.
+\end{proof}
+
+\begin{lemma}[Doubling]\label{lem:doubling}
+For $H\ge4$ and $k\ge1$, the map $n\mapsto2n$ is an injection of $\Exc_k(H)$ into
+$\Exc_{2k+2}(2H)$. In particular $|\Exc_k(H)|\le|\Exc_{2k+2}(2H)|$.
+\end{lemma}
+
+\begin{proof}
+If $2n$ is $(2k+2)$-typical with respect to $2H$, then $|J_{2H}(2n)|\ge 6k+6$, and
+\cref{lem:hits} gives $|J_H(n)|\ge 3k+2\ge 3k$, so $n$ is $k$-typical with respect to $H$.
+Applying the contrapositive to $n$ and to $H-n$, and noting $2H-2n=2(H-n)$, we see that
+$n\in\Exc_k(H)$ implies $2n\in\Exc_{2k+2}(2H)$.
+\end{proof}
+
+By \cref{lem:doubling} and the even case of \cref{prop:exceptional}, applied to $2H$ with
+$2k+2$ in place of $k$, we get
+$|\Exc_k(H)|\le C\cdot2H/(\log 2H)^{1-\varepsilon}\le2CH/L^{1-\varepsilon}$ for every large $H$.
+The injection is used only for counting; no relation between the sums $S_f(H)$ and $S_f(2H)$
+is claimed or needed.
+
+%======================================================================
+\section{Formal statements and modules}\label{app:lean}
+
+The quantitative theorem \texttt{KcOmegaTargetMobiusPair} of \cref{sec:results} reads as
+follows; its antecedent is not used in the proof (\cref{sec:pitfalls}).
+\begin{lstlisting}
+(∃ β₀ : ℝ, β₀ < 1 ∧ ∀ (d : ℕ) [NeZero d] (χ : DirichletCharacter ℂ d) (s : ℂ),
+    0 < s.re → s.re < 1 → DirichletCharacter.LFunction χ s = 0 → s.re ≤ β₀) →
+∀ ε : ℝ, 0 < ε → ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 3 ≤ N →
+  |∑ n ∈ Finset.range N, (ArithmeticFunction.moebius n : ℤ)
+      * (ArithmeticFunction.moebius (N - n) : ℤ)|
+    ≤ C * (N:ℝ) / (Real.log (N:ℝ))^(1 - ε) ∧
+  |∑ n ∈ Finset.range N, (ArithmeticFunction.liouville n : ℤ)
+      * (ArithmeticFunction.liouville (N - n) : ℤ)|
+    ≤ C * (N:ℝ) / (Real.log (N:ℝ))^(1 - ε)
+\end{lstlisting}
+
+\Cref{tab:modules} lists the modules on which the theorems of \cref{sec:results} rest, in the
+order in which they were accepted on the platform (3--8 December 2026), with the user names of
+their contributors.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\begin{tabular}{@{}llrl@{}}
+Module (\texttt{Conjectures.Goldbach.*}) & Content & Lines & Contributor\\\hline
+\texttt{MoebiusGoldbachComplement} & auxiliary estimates under GRH & 17627 & \texttt{wlwlw}\\
+\texttt{ChowlaReflectedExceptionalPairs} & exceptional pairs, even $H$ & 2391 & \texttt{l1ssandra}\\
+\texttt{BinaryChowlaMoebius} & $\mu$, even $H$, with rate & 18569 & \texttt{xilin3}\\
+\texttt{ChowlaTypicalLiouvilleCancellation} & typical pairs for $\lam$ & 20375 & \texttt{xilin3}\\
+\texttt{BinaryChowlaLiouville} & $\lam$, even $H$, with rate & 218 & \texttt{socralee}\\
+\texttt{KcRadicalChowlaMoebius} & $\mu$, small radical; doubling & 1549 & \texttt{furdust02}\\
+\texttt{KcRadicalChowlaLiouville} & $\lam$, small radical & 1611 & \texttt{socralee}\\
+\texttt{KcTargetThm15TwoLiouville} & $\lam$, all $N$ & 1606 & \texttt{socralee}\\
+\texttt{KcTargetThm15TwoMoebius} & $\mu$, all $N$ & 194 & \texttt{saundersashley201}\\
+\texttt{KcOmegaTargetMobiusPair} & $\mu$ and $\lam$, all $N\ge3$, with rate & 454+6358 & \texttt{orangentle}\\
+\end{tabular}
+\caption{Lean modules and contributors. A second number in the column of line counts refers
+to helper files.}
+\label{tab:modules}
+\end{table}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
 \end{document}
