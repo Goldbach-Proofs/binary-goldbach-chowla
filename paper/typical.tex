@@ -1,0 +1,601 @@
+%======================================================================
+\section{Typical pairs: a written proof}\label{app:typical}
+
+This appendix contains a written proof of the estimate for typical pairs
+(\cref{prop:typical}), under a hypothesis weaker than GRH and for targets of either parity.
+It is taken from the manuscript \cite{VV2026} of the third author, which is stated for even
+targets; no step uses the parity of the target, and that restriction has been removed. The
+argument adapts the proof of Lichtman \cite{Lichtman2026} for fixed shifts and is not
+self-contained: results of \cite{Lichtman2026} and \cite{LWW2026} are quoted where they apply
+without change, and the points at which the reflection $n\mapsto H-n$ requires a new argument
+are treated in full. These points are the determinant identity (\cref{T:lem:shared-H}), the
+major arcs (\cref{T:sec:major}) and the lattices that organize the minor arcs
+(\cref{T:sec:lattice,T:sec:equidist}). The formal proof is modeled on the same route, with
+GRH in place of \cref{T:hyp:qrh}.
+
+\begin{hypothesis}\label{T:hyp:qrh}
+There is $\theta_0\in(0,\tfrac12]$ such that $L(s,\chi)\ne0$ for every primitive Dirichlet
+character $\chi$ and every $s$ with $\operatorname{Re}s>1-\theta_0$.
+\end{hypothesis}
+
+GRH is the case $\theta_0=\tfrac12$.
+
+\begin{proposition}\label{T:prop:typ-qrh}
+Assume \cref{T:hyp:qrh}. Then the conclusion of \cref{prop:typical} holds for $\mu$ and for
+$\lam$, with constants that may depend on $\theta_0$.
+\end{proposition}
+
+\emph{Notation.} In this appendix we write $\cL$ for $\log H$, which is $L$ in the body of
+the paper, and $\alpha=\varepsilon/8$. The sets $\cP_j^{(H)}$, $1\le j\le B$, defined below
+consist of the primes $p\nmid H$ in the bands $I_{j-1}(H)$ of \eqref{eq:bands}, so that
+typical integers are those of \cref{sec:bands}. The exceptional pairs are treated in
+\cref{app:proofs}. The letters $m,n,r,s$, $A$, $B$, $C$, $X$, $Y$ are used as in
+\cite{Lichtman2026}; in particular $A$ and $B$ denote several different quantities, as there.
+
+\subsection{Parameters and prime intervals} \label{T:sec:setup}
+
+Let $H$ be a large integer and put $\cL := \log H$. We fix $0 < \eps < 1$ and choose the parameters of~\cite[(3.1)]{Lichtman2026} as follows:
+\begin{equation} \label{T:eq:params}
+  \alpha = \frac{\eps}{8}, \qquad
+  \beta = \frac{1}{2} - \frac{\eps}{8}, \qquad
+  \jmath = \frac{\eps}{32}, \qquad
+  \varrho = \frac{1}{2}, \qquad
+  \zeta = \frac{1 + \beta}{2}, \qquad
+  \gamma = \beta - \alpha = \frac{1}{2} - \frac{\eps}{4},
+\end{equation}
+so that $2\gamma = 1 - \eps/2$, $\beta + \jmath < \varrho < 1 - \beta - \jmath$, and $z := \exp(\cL^\zeta)$ satisfies $Y \ll \exp(O_k(\cL^\beta)) = o(z)$.
+
+\subsubsection{Boundary truncation and coprime ambient prime intervals}
+
+Because the target bound is $H \cL^{-1+\eps}$, we immediately discard the boundary intervals $n \le H \cL^{-2}$ and $n \ge H - H \cL^{-2}$ at trivial cost $O(H \cL^{-2})$. We cover the remaining interior $[H \cL^{-2}, H - H \cL^{-2}]$ by $O(\log \cL)$ subintervals $I = (u_1, u_2]$ of two types:
+\begin{itemize}
+  \item \emph{Lower half $[H\cL^{-2}, H/2]$:} $\frac{5}{4}$-adic intervals $I = (x, \frac{5}{4}x]$ with $H\cL^{-2} \le x \le H/2$ (clipping the top endpoint at $H/2$ if needed), so that $|I| \ge \frac{1}{4} H\cL^{-2}$ and $H - n \ge H/2$ on $I$.
+  \item \emph{Upper half $[H/2, H - H\cL^{-2}]$:} reflected dyadic intervals $I_r = (H - 2y, H - y]$ with $y$ running over powers of $2$ in $[H\cL^{-2}, H/4]$, so that $|I_r| = y \ge H\cL^{-2}$ and $H - n \in [y, 2y) \subseteq [H\cL^{-2}, H/2]$ on $I_r$.
+\end{itemize}
+In both halves, every interval $I = (u_1, u_2]$ satisfies
+\begin{equation} \label{T:eq:dyadic-range}
+  H \cL^{-2} \le u_1 < u_2 \le H - H\cL^{-2}, \qquad
+  |I| = u_2 - u_1 \ge \frac{1}{4} H \cL^{-2}, \qquad
+  \log u_1 = \cL + O(\log \cL).
+\end{equation}
+
+To maintain uniformity over arbitrary $H$---including primorials $H = \prod_{p \le \cL} p$---we exclude all prime divisors of $H$ from the ambient prime intervals. Set
+\[
+  B := \left\lfloor \frac{\gamma \log \cL}{\log 2} \right\rfloor,
+  \qquad
+  \lambda_j := 2^{j-1}\cL^\alpha \quad (1 \le j \le B),
+\]
+and define the $H$-coprime prime intervals
+\begin{equation} \label{T:eq:H-coprime-intervals}
+  \cP_j^{(H)} := \bigl\{ p \in \PP : e^{\lambda_j} < p \le e^{2\lambda_j},\; p \nmid H \bigr\},
+  \qquad
+  V_j^{(H)} := \sum_{p \in \cP_j^{(H)}} \frac{1}{p}.
+\end{equation}
+Since $H$ has at most $\cL / \lambda_j \le \cL^{1-\alpha}$ distinct prime divisors exceeding $e^{\lambda_j}$, the excluded reciprocal mass satisfies
+\begin{equation} \label{T:eq:H-excluded-mass}
+  0 \le \sum_{\substack{e^{\lambda_j} < p \le e^{2\lambda_j} \\ p \mid H}} \frac{1}{p}
+  \le \cL^{1-\alpha} e^{-\cL^\alpha} \ll_A \cL^{-A}
+\end{equation}
+uniformly for all $H$ and $1 \le j \le B$. Therefore $V_j^{(H)} = \log 2 + o(1)$ uniformly in $H$, and every product $a \in \cA^{(H)} := \{p_1 \cdots p_k : p_i \in \cP_{j_i}^{(H)}\}$ satisfies $\gcd(a, H) = 1$.
+\subsection{Patterns, Type~I sums and the smooth cutoff} \label{T:sec:typeI}
+
+Define $\omega_j^{(H)}(n) := \sum_{p \in \cP_j^{(H)}} \ind_{p \mid n}$, $u_j^{(H)}(n) := \ind_{\omega_j^{(H)}(n) \ge 1}$, and call $n$ \emph{typical} ($T(n) = 1$) if $\sum_{j=1}^B u_j^{(H)}(n) \ge 3k$, and \emph{exceptional} ($E(n) = 1$) otherwise. As in~\cite[Section~4]{Lichtman2026}, $T(n) = \sum_{J \in \cI_{3k}} \phi_J(n)$ is a disjoint partition into $B^{3k}$ patterns $\phi_J = \phi_J^+ \phi_J^-$, where $\phi_J^+$ is the product of $u_j^{(H)}$ over the $k$ active indices $J^+ = \{j_{3i} : 0 \le i < k\}$ (satisfying $\lambda_{j_{3i+3}}/\lambda_{j_{3i}} \ge 8 > 19/3$) and the passive factor $\phi_J^-$ is invariant under multiplication by active primes.
+
+
+Splitting $\mu(n)\mu(H - n) = \mu_T(n)\mu(H - n) + \mu_E(n)\mu_T(H - n) + \mu_E(n)\mu_E(H - n)$ and using the involution $n \mapsto H - n$ on the first term, \cref{T:prop:typ-qrh} for $\mu$ reduces to proving that for every fixed $A > 0$, sufficiently large fixed $k$, every pattern $\phi_J$, every interval $I = (x, 2x] \subseteq [H\cL^{-2}, H - H\cL^{-2}]$, and every $z$-smooth weight $|\mathcal{U}(s_n)| \le 1$,
+\begin{equation} \label{T:eq:pattern-goal}
+  \sum_{n \in I} \mu(n)\,\mathcal{U}(s_n)\,\mu(H - n)\,\phi_J(H - n) \ll_A H \cL^{-A}.
+\end{equation}
+
+Applying the smooth--rough Vaughan identity~\cite[Proposition~5.2]{Lichtman2026} with cutoff $W = x^{1/100}$ decomposes the left-hand side of \eqref{T:eq:pattern-goal} into $-S_{\rm I} + S_{\rm II} + O_A(H\cL^{-A})$, where
+\begin{align*}
+  S_{\rm I} &= \sum_{q \le W^5} A_q \sum_{qh \in I} R_z(h)\,\mu(H - qh)\,\phi_J(H - qh), \\
+  S_{\rm II} &= \sum_{\substack{m, n > W^2 \\ mn \in I}} \mu(m)R_z(m)\mathcal{B}(n)\,\mu(H - mn)\,\phi_J(H - mn),
+\end{align*}
+with $|A_q| \le \tau(q)$, $A_q = 0$ for $q > x^{1/20}$, $|\mathcal{B}(n)| \le \tau(n)$, and $R_z(m) = \ind_{P^-(m) > z}$.
+
+\begin{proposition}[Unconditional Type~I cancellation for $H - qh$] \label{T:prop:typeI}
+Uniformly for all large $H$, every $I \subseteq [H\cL^{-2}, H - H\cL^{-2}]$, and every pattern $\phi_J$, one has unconditionally
+\[
+  S_{\rm I} \ll_A H \cL^{-A}.
+\]
+\end{proposition}
+\begin{proof}
+Expand $R_z(h)$ by finite inclusion--exclusion with $R_1 = \lceil C_0 \log \cL \rceil$ (divisors $r \le z^{R_1+1} = H^{o(1)}$) and $\phi_J$ by Brun's finite expansion (squarefree divisors $d \le D_{R_1} = H^{o(1)}$ supported on $\cP_0^{(H)}$). The truncation errors are $O_A(H\cL^{-A})$ as in the proof of~\cite[Proposition~5.5]{Lichtman2026}.
+
+For the main term, put $h = r\ell$ and $v := H - qr\ell \in H - I \subseteq [1, H]$. If $d \mid v = H - qr\ell$, then any prime $p \mid \gcd(d, qr)$ divides $H$; since $d$ is supported on $\cP_0^{(H)}$ we have $\gcd(d, H) = 1$, forcing $\gcd(d, qr) = 1$ automatically. By the Chinese remainder theorem, $v \equiv H \pmod{qr}$ and $v \equiv 0 \pmod d$ combine into a single residue class $v \equiv a_{q,r,d} \pmod{qrd}$. Grouping by $m = qrd \le x^{1/20} z^{R_1} D_{R_1} = H^{1/20 + o(1)} \ll H^{1/2}(\log H)^{-B(A)}$, the weighted Bombieri--Vinogradov theorem for $\mu$ \cite[Lemma~5.4]{Lichtman2026}, which goes back to \cite{MurVat18} (it is needed here uniformly over \emph{all} residue classes $a \pmod m$, coprime or not) gives
+\[
+  \sum_{m \le H^{1/20+o(1)}} \tau_4(m)\,E_\mu(H; m) \ll_A H \cL^{-A}. \qedhere
+\]
+\end{proof}
+
+\subsubsection{Positivity-preserving $(1+\kappa)$-boxes, smooth cutoff, and Type~II reduction}
+
+Truncating $|\mathcal{B}(n)| \le \cL^C$ ($C = A + 15$) costs $O(H \cL^{4-C})$ by~\cite[Lemma~5.3]{Lichtman2026}. A subtle feature of $H - mn$ (absent for $mn + 1$) is that decoupling $mn \in I = (u_1, u_2]$ inside a naive $2$-adic box $(M, 2M] \times (N_0, 2N_0]$ could produce pairs with $mn \ge H$, making $H - mn \le 0$. We prevent this by covering $\{(m, n) : m, n > W^2,\; mn \in I\}$ with $(1 + \kappa)$-adic boxes $(M, (1 + \kappa)M] \times (N_0, (1 + \kappa)N_0]$ intersecting $mn \in I$, where:
+\begin{itemize}
+  \item on a lower-half interval $I = (x, \frac{5}{4}x] \subseteq [H\cL^{-2}, H/2]$, we set $\kappa := \frac{1}{4}$ ($O(\cL^2)$ boxes); since every intersecting box satisfies $M N_0 \le \frac{5}{8} H$, every $(m, n)$ in the box obeys $mn \le \frac{25}{16} M N_0 \le \frac{125}{128} H$, hence $H - mn \ge \frac{3}{128} H > 0$;
+  \item on an upper-half interval $I_r = (H - 2y, H - y]$ ($y \in [H\cL^{-2}, H/4]$), we set $\kappa := \frac{y}{8H} \in [\frac{1}{8}\cL^{-2}, \frac{1}{32}]$; there are $O(\kappa^{-1} \cL) = O(\cL^3)$ scales $M$ and $O(y / (\kappa H)) = O(1)$ scales $N_0$ per $M$ ($O(\cL^3)$ boxes total), and since $M N_0 \le H - y$ and $(1 + \kappa)^2 < 1 + 3\kappa$, every $(m, n)$ in the box obeys
+  \[
+    mn \le (1 + 3\kappa)(H - y) \le H - y + 3\kappa H = H - \frac{5}{8} y,
+  \]
+  hence $H - mn \ge \frac{5}{8} y \ge \frac{5}{8} H\cL^{-2} > 0$.
+\end{itemize}
+In every box of both halves, $X := M N_0 \in [\frac{1}{2} H\cL^{-2}, H]$, $M, N_0 \ge H^\delta$ ($\delta = 1/100$), $(M, (1+\kappa)M] \subseteq (M, 2M]$, $(N_0, (1+\kappa)N_0] \subseteq (N_0, 2N_0]$, and $H - mn > 0$ holds \emph{everywhere} in the box.
+
+\begin{lemma}[Smooth Mellin separation with logarithmic frequency cap] \label{T:lem:smooth-mellin}
+Let $A > 0$ be fixed and let $I = (u_1, u_2]$ be any interval of \eqref{T:eq:dyadic-range} ($|I| \ge \frac{1}{4} H\cL^{-2}$). Set $\Delta_I := \cL^{-A-15} |I|$ (so $u_2/\Delta_I \le 4\cL^{A+17}$) and choose $W_I \in C_c^\infty(\R_{>0})$ satisfying $0 \le W_I \le 1$, $W_I(u) = 1$ on $[u_1 + \Delta_I, u_2 - \Delta_I]$, $\operatorname{supp}(W_I) \subseteq [u_1, u_2]$, and $|(u\partial_u)^j W_I(u)| \ll_j (u_2/\Delta_I)^j \ll_j \cL^{j(A+17)}$ for all $j \ge 1$. Then replacing $\ind_{mn \in I}$ by $W_I(mn)$ in $S_{\rm II}$ incurs error $O_A(H\cL^{-A-1})$, and
+\[
+  W_I(mn) = \frac{1}{2\pi} \int_{|v| \le \cL^{A+20}} \widetilde{W}_I(iv)\,(mn)^{-iv}\,dv + O_A(H^{-10}),
+\]
+with $\int_{|v| \le \cL^{A+20}} |\widetilde{W}_I(iv)|\,dv \ll \cL$.
+\end{lemma}
+\begin{proof}
+The transition zone $[u_1, u_1 + \Delta_I] \cup [u_2 - \Delta_I, u_2]$ contains $O(\Delta_I)$ integers, contributing $O(\Delta_I \cL^{C+2}) \ll_A H\cL^{-A-1}$ by divisor bounds. Integration by parts in $\widetilde{W}_I(iv) := \int_0^\infty W_I(u) u^{iv-1}\,du$ gives $|\widetilde{W}_I(iv)| \ll_j \cL^{j(A+17)}(1 + |v|)^{-j}$ for every $j \ge 1$; taking $j = \lceil 20/\eps \rceil$ makes the tail $|v| > \cL^{A+20}$ at most $O_A(H^{-10})$, while $|\widetilde{W}_I(iv)| \ll \min(1, 1/|v|)$ gives the $L^1$ bound $O(\log(\cL^{A+20})) \ll \cL$.
+\end{proof}
+
+Thus the parameter $|v|$ is at most $\cL^{A+20}$, whereas a sharp cutoff as in~\cite[Section~7]{Lichtman2026} would require $|v|$ up to a power of $x$.
+
+Finally, in any $(1+\kappa)$-box $(M, (1+\kappa)M] \times (N_0, (1+\kappa)N_0]$, since $R_z(m) = 1$ implies $P^-(m) > z$ and $H$ has at most $\cL^{1-\zeta}$ prime divisors exceeding $z$, the contribution of $m$ with $\gcd(m, H) > 1$ is bounded by
+\begin{equation} \label{T:eq:m-coprime-H}
+  \sum_{\substack{p \mid H \\ p > z}} \sum_{\substack{m \sim M \\ p \mid m}} \sum_{n \sim N_0} \cL^C
+  \ll \cL^{1-\zeta} \frac{X}{z} \cL^C \ll_A H \cL^{-A-10}.
+\end{equation}
+Embedding the $(1+\kappa)$-box into the ambient dyadic box $(M, 2M] \times (N_0, 2N_0]$, we define
+\[
+  \alpha_m := \mu(m) R_z(m) \ind_{\gcd(m,H)=1} \ind_{M < m \le (1+\kappa)M}\, m^{-iv},
+  \qquad
+  \beta_n := \mathcal{B}(n) \ind_{N_0 < n \le (1+\kappa)N_0}\, n^{-iv}
+\]
+(so $|\beta_n| \le \cL^C$, without restricting $\gcd(n, H)$, and $H - mn > 0$ everywhere on $\operatorname{supp}(\alpha) \times \operatorname{supp}(\beta)$). Summing over the $O(\cL^3)$ boxes with precision $A + 10$ reduces \eqref{T:eq:pattern-goal} to bounding $T(\alpha, \beta)$ below by $O_A(H\cL^{-A-10})$.
+
+\subsection{Ramar\'e's identity and the major and minor arcs} \label{T:sec:ramare}
+
+Fix a box $M, N_0 \ge H^\delta$, $X = M N_0 \in [\frac{1}{2}H\cL^{-2}, H]$ with $\alpha_m, \beta_n$ supported on $(M, (1+\kappa)M] \times (N_0, (1+\kappa)N_0]$ (so $H - mn > 0$ throughout), and consider the Type~II sum
+\[
+  T(\alpha, \beta) := \sum_{m \sim M} \sum_{n \sim N_0} \alpha_m \beta_n\,\mu(H - mn)\,\phi(H - mn),
+\]
+where $\phi = \phi^+ \phi^-$ comes from $k$ active prime intervals $\cP_1, \dots, \cP_k \subset \cP_0^{(H)}$ with $V = \prod_{i=1}^k V_i^{(H)}$.
+
+For any $p \in \cP_0^{(H)}$ and $m \in \operatorname{supp}(\alpha)$, we have $p \nmid m$ (as $p < z < P^-(m)$), so $p^2 \mid H - mn$ fixes $n \equiv H\overline{m} \pmod{p^2}$, contributing $O(X \cL^{2C} e^{-\cL^\alpha}) \ll_A X \cL^{-A}$. Applying Ramar\'e's identity~\cite[Lemma~6.1]{Lichtman2026}, inserting the smooth dyadic partition $\sum_{Y \in 2^\Z} \eta_Y(a) = 1$ ($\operatorname{supp}(\eta) \subseteq [1, 4]$), and applying Cauchy--Schwarz in the cofactor $q = (H - mn)/a \le H/Y$ gives
+\[
+  |T(\alpha,\beta)| \ll_k \sum_Y \left(\frac{H}{Y}\,Q_Y\right)^{1/2} + O_A(H\cL^{-A}),
+\]
+where $Q_Y := V^{-2} S_Y$ and
+\[
+  S_Y := \sum_{\substack{a,b \in \cA^{(H)},\; m,n,r,s \\ (H - mn)/a = (H - rs)/b \in \N}} \eta_Y(a)\eta_Y(b)\,\alpha_m\overline{\alpha_r}\beta_n\overline{\beta_s}.
+\]
+
+\begin{lemma}[Shared active primes and reflected determinant identity] \label{T:lem:shared-H}
+\begin{enumerate}[label=(\roman*)]
+  \item The total absolute contribution to $S_Y$ of pairs $(a,b)$ with $\gcd(a,b) > 1$ is $O_{A,k}(XY\cL^{-A})$.
+  \item For $\gcd(a,b) = 1$ and $a,b \in \cA^{(H)}$, the cofactor equality $(H - mn)/a = (H - rs)/b \in \N$ is equivalent to the determinant equation
+  \begin{equation} \label{T:eq:det-H}
+    b m n - a r s = H(b - a),
+  \end{equation}
+  together with $mn < H$ and $rs < H$. Moreover, \eqref{T:eq:det-H} with $\gcd(a,b) = 1$ automatically implies $\gcd(b,s) = \gcd(a,n) = 1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) For any $\ell \in \cA^{(H)}$ and $d \mid H - \ell q$, any prime $p \mid \gcd(d, \ell)$ would divide $H$, contradicting $\gcd(\ell, H) = 1$. Hence $\gcd(d, \ell) = 1$, so $q \equiv H \overline{\ell} \pmod d$, and the argument of~\cite[Lemma~6.2]{Lichtman2026} applies and yields $O_{A,k}(XY\cL^{-A})$.
+(ii) Rearranging $b(H - mn) = a(H - rs)$ gives $bmn - ars = H(b - a)$. Since $\gcd(a,b) = 1$, $a \mid b(H - mn)$ forces $a \mid H - mn$ and $b \mid H - rs$. If a prime $p \mid \gcd(b,s)$, then \eqref{T:eq:det-H} implies $p \mid Ha$; since $p \in \cP_0^{(H)}$ we have $p \nmid H$, forcing $p \mid a$, contradicting $\gcd(a,b) = 1$. By symmetry $\gcd(a,n) = 1$.
+\end{proof}
+
+\subsubsection{The fiber-locked major/minor arc split}
+
+Set $t := bmn - ars$. Because $a,b \in [Y, 4Y]$, any solution of \eqref{T:eq:det-H} satisfies both $H \mid t$ and $|t/H| = |b - a| \le 3Y$. Choose an even real function $\psi_1 \in C_c^\infty(\R)$ equal to $1$ on $[-4, 4]$ and supported on $[-C_\psi, C_\psi]$. Fix $A_0 > 0$ and define the major and minor arcs in the \emph{scaled} frequency $\theta \in \T$:
+\begin{equation} \label{T:eq:arcs-theta}
+  \fM_\theta := \bigcup_{\substack{1 \le q \le \cL^{A_0} \\ (j,q) = 1}} \left\{ \theta \in \T : \left\|\theta - \frac{j}{q}\right\| \le \frac{2\cL^{A_0}}{Y} \right\},
+  \qquad
+  \fm_\theta := \T \setminus \fM_\theta.
+\end{equation}
+We define the \emph{fiber-locked} major and minor arc kernels by
+\begin{align}
+  \widetilde{H}^{\rm maj}(t; a, b) &:= \ind_{H \mid t}\,\psi_1\!\left(\frac{t}{HY}\right) \int_{\fM_\theta} e\!\left(\theta\left(\frac{t}{H} - b + a\right)\right) d\theta, \label{T:eq:Hmaj-opt2} \\
+  \widetilde{H}^{\rm min}(t; a, b) &:= \ind_{H \mid t}\,\psi_1\!\left(\frac{t}{HY}\right) \int_{\fm_\theta} e\!\left(\theta\left(\frac{t}{H} - b + a\right)\right) d\theta. \label{T:eq:Hmin-opt2}
+\end{align}
+On the support of $\eta_Y(a)\eta_Y(b)$, Fourier orthogonality gives the exact partition
+\[
+  \ind_{t = H(b - a)} = \widetilde{H}^{\rm maj}(t; a, b) + \widetilde{H}^{\rm min}(t; a, b),
+\]
+and we define $\widetilde{Q}_Y^{\rm maj}$ by substituting $\widetilde{H}^{\rm maj}$ into $Q_Y$, and $\widetilde{Q}_Y^{\rm min} := Q_Y - \widetilde{Q}_Y^{\rm maj}$.
+
+\begin{remark}[Why fiber-locking is essential]
+Had we omitted $\ind_{H \mid t}$ from $\widetilde{H}^{\rm maj}$ and placed major arcs around small rationals $j/q$ in the unscaled circle variable $\alpha = \theta/H$, then $\widetilde{H}^{\rm min} = \ind_{t = H(b-a)} - H_\alpha^{\rm maj}$ would have been supported on $t$ with $H \nmid t$, introducing cross-fiber edges between distinct $H$-adic lattices $\Lambda_\alpha$. By locking $\ind_{H \mid t}$ into \emph{both} kernels \eqref{T:eq:Hmaj-opt2}--\eqref{T:eq:Hmin-opt2}:
+\begin{enumerate}[label=(\roman*)]
+  \item Every transition in $\widetilde{Q}_Y^{\rm min}$ preserves the exact $H$-adic fiber, and on $t = H\widetilde{t}$ the minor-arc kernel $\widetilde{H}^{\rm min}(H\widetilde{t}; a, b)$ coincides with the fixed-shift kernel $H^{\rm min}(\widetilde{t}; b, a)$ of~\cite[Section~6]{Lichtman2026}.
+  \item On $\widetilde{Q}_Y^{\rm maj}$, the divisibility indicator $\ind_{H \mid t}$ converts the major arcs into a character-aspect mean square modulo $qH$, which isolates the zero-free input that is needed.
+\end{enumerate}
+\end{remark}
+
+\begin{lemma}[Exceptional major-arc endpoints and absolute bounds] \label{T:lem:maj-abs}
+\begin{enumerate}[label=(\roman*)]
+  \item The total contribution to $\widetilde{Q}_Y^{\rm maj}$ with $\gcd(a,b) = 1$ and either $\gcd(b,s) > 1$ or $\gcd(a,n) > 1$ (which includes $bmn = ars$) is $O_{A,k}(XY\cL^{-A})$.
+  \item The termwise absolute sums satisfy $\widetilde{Q}_Y^{\rm raw, abs} \ll_k XY\cL^{4C+3}$ and $\widetilde{Q}_Y^{\rm maj, abs} \ll_k XY\cL^{4C+3+3A_0}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We have $|\widetilde{H}^{\rm maj}(t;a,b)| \ll \ind_{H \mid t}\,\cL^{3A_0}/Y$. Fix $a, b \in \cA^{(H)} \cap [Y, 4Y]$ and set $k_0 = mn, l_0 = rs \in [X, 4X]$ with $X \le 3H$. Because $\gcd(a, H) = \gcd(b, H) = 1$, the congruence $a l_0 \equiv b k_0 \pmod H$ pins $l_0$ to a unique residue class modulo $H$ once $k_0$ is fixed; since $l_0 \le 12H$, there are at most $12 = O(1)$ choices of $l_0$ per $k_0$ (and symmetrically $O(1)$ choices of $k_0$ per $l_0$). Thus for any $p \mid b$,
+\[
+  \sum_{\substack{k_0, l_0 \le 4X \\ b k_0 \equiv a l_0 \pmod H,\; p \mid l_0}} \tau(k_0)\tau(l_0)
+  \ll \left(\sum_{k_0 \le 4X} \tau(k_0)^2\right)^{1/2} \left(\sum_{u \le 4X/p} \tau(pu)^2\right)^{1/2}
+  \ll X p^{-1/2} \cL^3.
+\]
+Summing over $O(Y^2)$ pairs $(a,b)$ and $k$ choices of $p \mid b$ yields $O_k(XY \cL^{4C+3+3A_0} p_{\min}^{-1/2}) \ll_{A,k} XY\cL^{-A}$. Dropping $p \mid l_0$ gives $\widetilde{Q}_Y^{\rm maj, abs} \ll_k XY\cL^{4C+3+3A_0}$.
+\end{proof}
+
+\subsection{Major arcs}\label{T:sec:major}
+
+In this section we prove the major-arc estimate
+\begin{equation} \label{T:eq:maj-goal}
+  \bigl|\widetilde{Q}_Y^{\rm maj}\bigr| \ll_A XY \cL^{-A}
+\end{equation}
+for all $H$ under \cref{T:hyp:qrh}.
+
+\subsubsection{Exact reduction via Parseval modulo $H$ and orthogonal $g = \gcd(n, qH)$ splitting}
+
+Write $\psi_1(u) = \int_\R \widehat{\psi}_1(\xi)\,e(\xi u)\,d\xi$ with $|\widehat{\psi}_1(\xi)| \ll_K (1 + |\xi|)^{-K}$. Expand $\ind_{H \mid (bmn - ars)} = \frac{1}{H}\sum_{u \pmod H} e(u(bmn - ars)/H)$, and parameterize $\theta \in \fM_\theta$ as $\theta = j/q + \omega/Y$ with $1 \le q \le \cL^{A_0}$, $(j,q) = 1$, and $|\omega| \le 2\cL^{A_0}$. Grouping the phases into $(b,m,n)$ and $(a,r,s)$ yields
+\[
+  \widetilde{Q}_Y^{\rm maj} = V^{-2} \sum_{q \le \cL^{A_0}} \sum_{(j,q)=1} \frac{1}{Y} \int_{|\omega| \le 2\cL^{A_0}} \int_\R \widehat{\psi}_1(\xi) \, \mathcal{S}_H(q, j, \omega, \xi)\, d\xi\, d\omega,
+\]
+where
+\[
+  \mathcal{S}_H(q, j, \omega, \xi) := \frac{1}{H} \sum_{u \pmod H} \left| \sum_{b,m,n} \eta_Y(b)\,\alpha_m\beta_n\, e\!\left(\frac{uq+j}{qH} bmn - \frac{jb}{q} + \frac{\omega+\xi}{HY} bmn - \frac{\omega b}{Y}\right) \right|^2.
+\]
+
+\begin{lemma}[Parseval mod $H$, Cauchy--Schwarz mod $qH$, and orthogonal $g$-split] \label{T:lem:parseval-qH}
+Define
+\[
+  G_{q,j,\omega,\xi}(k) := \sum_{\substack{b \in \cA^{(H)},\; m \sim M,\; n \sim N_0 \\ bmn = k}} \eta_Y(b)\,e\!\left(-\frac{jb}{q} - \frac{\omega b}{Y}\right) \alpha_m \beta_n \, e\!\left(\frac{\omega+\xi}{HY} k\right).
+\]
+Then for every $1 \le q \le \cL^{A_0}$, $(j,q)=1$, and $\omega, \xi \in \R$:
+\begin{equation} \label{T:eq:parseval-chain}
+\begin{aligned}
+  \mathcal{S}_H(q,j,\omega,\xi)
+  &= \sum_{r \pmod H} \left| \sum_{c = 0}^{q - 1} e\!\left(\frac{jc}{q}\right) \sum_{k \equiv r + cH \pmod{qH}} G_{q,j,\omega,\xi}(k) \right|^2 \\
+  &\le q \sum_{r' \pmod{qH}} \left| \sum_{k \equiv r' \pmod{qH}} G_{q,j,\omega,\xi}(k) \right|^2.
+\end{aligned}
+\end{equation}
+Moreover, since every $b \in \cA^{(H)}$ and $m \in \operatorname{supp}(\alpha)$ satisfies $\gcd(bm, qH) = 1$, the right-hand side splits orthogonally by $g = \gcd(n, qH)$:
+\begin{equation} \label{T:eq:orth-g-split}
+\begin{aligned}
+  &\sum_{r' \pmod{qH}} \left| \sum_{k \equiv r' \pmod{qH}} G(k) \right|^2 \\
+  &\qquad = \sum_{g \mid qH} \sum_{\substack{r'' \pmod{Q_g} \\ (r'', Q_g) = 1}} \left| \sum_{\substack{b, m, n' \\ bmn' \equiv r'' \pmod{Q_g} \\ \gcd(n', Q_g) = 1}} \widetilde{\eta}(b)\,\alpha_m\,\beta_{gn'}\,e\!\left(\frac{\omega+\xi}{HY} b m g n'\right) \right|^2,
+\end{aligned}
+\end{equation}
+where $Q_g := qH / g$ and $\widetilde{\eta}(b) := \eta_Y(b) e(-jb/q - \omega b/Y)$.
+\end{lemma}
+\begin{proof}
+Parseval's identity over $\Z/H\Z$ gives the equality in \eqref{T:eq:parseval-chain}: writing $k = r + \ell H$ with $0 \le r < H$, we have $e(jk/(qH)) = e(jr/(qH))\,e(j\ell/q)$, where $|e(jr/(qH))| = 1$ and $\ell \pmod q$ determines $c \in \{0, \dots, q-1\}$ with $k \equiv r + cH \pmod{qH}$. Applying Cauchy--Schwarz over $0 \le c < q$ gives the inequality in \eqref{T:eq:parseval-chain}. Finally, $p_{\min}(\cP_0^{(H)}) > e^{\cL^\alpha} > \cL^{A_0} \ge q$ and $P^-(m) > z > q$, together with $\gcd(bm, H) = 1$, imply $\gcd(bm, qH) = 1$; hence $\gcd(bmn, qH) = \gcd(n, qH)$, yielding the exact orthogonal partition \eqref{T:eq:orth-g-split}.
+\end{proof}
+
+Next, we excise the negligible tail of $n \sim N_0$ with $\gcd(n, qH) > N_0^{1/2}$: setting $\beta_n^{\rm bad} := \beta_n \ind_{\gcd(n, qH) > N_0^{1/2}}$, the number of $n \sim N_0$ in $\operatorname{supp}(\beta^{\rm bad})$ is at most $\sum_{g \mid qH, \, g > N_0^{1/2}} (2N_0/g) \le 2 N_0^{1/2} \tau(qH) \ll_\eta N_0^{1/2} H^\eta$. For each fixed $(b_1, b_2, m_1, n_1)$, the congruence $b_2 m_2 n_2 \equiv b_1 m_1 n_1 \pmod{qH}$ pins $m_2 n_2 \in [X, 4X]$ to $O(1)$ values (as $X \le 3H \le 3qH$), each with $\le \tau(m_2 n_2) \ll_\eta H^\eta$ factorizations. Thus $\beta^{\rm bad}$ contributes at most
+\[
+  V^{-2} \cdot \frac{\cL^{O(1)}}{Y} \cdot Y^2 \cdot M \cdot N_0^{1/2} H^{2\eta}
+  \ll X Y H^{-\delta/2 + 2\eta} \ll_A X Y \cL^{-A}.
+\]
+Henceforth we may restrict to $g \mid qH$ with $g \le N_0^{1/2}$, so that $N_1 := N_0 / g \ge H^{\delta/2}$ and $Q_g = qH/g \ge H^{\delta/2}$.
+
+Now separate the Archimedean factor $e((\omega+\xi)bmn/(HY))$ by Mellin inversion. Because $bmn/(HY) \in [\cL^{-2}, 48]$ and $|\omega| + |\xi| \le \cL^{A_0 + 2}$ (the tail $|\xi| > \cL^{A_0+2}$ is $O_A(H^{-10})$ by Schwartz decay of $\widehat{\psi}_1$), a smooth bump $\Phi(u) = \eta_0(u) e((\omega+\xi)(X/H) u)$ has Mellin transform decaying super-polynomially for $|t| > T_1 := \cL^{A_0 + 5}$. Applying multiplicative character orthogonality modulo $Q_g$ inside \eqref{T:eq:orth-g-split}, to prove \eqref{T:eq:maj-goal} it suffices to show uniformly for $q \le \cL^{A_0}$ and $|t| \le T_1$ that
+\begin{equation} \label{T:eq:char-energy-goal}
+  \sum_{\substack{g \mid qH \\ g \le N_0^{1/2}}} \frac{1}{\varphi(Q_g)} \sum_{\chi \pmod{Q_g}}
+  \bigl|A_Y(\chi, t)\bigr|^2\,\bigl|M_\mu(\chi, t)\bigr|^2\,\bigl|N_{\beta,g}(\chi, t)\bigr|^2
+  \ll_A V^2 Y^2 X \cL^{-A},
+\end{equation}
+where
+\begin{align*}
+  A_Y(\chi, t) &:= \sum_{b \in \cA^{(H)}} \eta_Y(b)\,e\!\left(-\frac{jb}{q} - \frac{\omega b}{Y}\right) b^{it}\chi(b), \\
+  M_\mu(\chi, t) &:= \sum_{m \sim M} \mu(m) R_z(m) \ind_{(m,H)=1} m^{i(t-v)}\chi(m), \\
+  N_{\beta,g}(\chi, t) &:= \sum_{n' \sim N_0/g} \beta_{gn'} (gn')^{it} \chi(n').
+\end{align*}
+
+\subsubsection{Character expansion of $e(-jb/q)$, dyadic prime splitting, and Gram duality}
+
+Because every $b \in \cA^{(H)}$ satisfies $\gcd(b, q) = 1$, expand the rational phase $e(-jb/q)$ in Dirichlet characters modulo $q$:
+\begin{equation} \label{T:eq:e-jbq-expand}
+  e\!\left(-\frac{jb}{q}\right) = \sum_{\psi \pmod q} \Omega_\psi(-j)\,\psi(b),
+  \qquad
+  \Omega_\psi(-j) := \frac{1}{\varphi(q)} \sideset{}{^*}\sum_{u \pmod q} \overline{\psi(u)}\,e\!\left(-\frac{ju}{q}\right),
+\end{equation}
+where $|\Omega_\psi(-j)| \le 1$ and there are $\varphi(q) \le \cL^{A_0}$ characters $\psi \pmod q$. Partition each active prime interval $\cP_{j_i}^{(H)} = (e^{\lambda_{j_i}}, e^{2\lambda_{j_i}}] \cap \{p \nmid H\}$ into $O(\lambda_{j_i}) = O(\cL^\beta)$ dyadic subintervals $\cP_{j_i, r_i} := \cP_{j_i}^{(H)} \cap (P_i, 2P_i]$; there are $O_k(\cL^{k\beta})$ tuples $\mathbf{P} = (P_1, \dots, P_k)$ contributing to $\operatorname{supp}(\eta_Y)$, each satisfying $\prod_{i=1}^k P_i \asymp_k Y$ and $e^{\cL^\alpha} \le P_1 \le e^{2\cL^\beta}$. Separating $\eta_Y(b) e(-\omega b/Y)$ by Mellin inversion (costing $O(\cL^{O(A_0)})$ and $|\tau| \le \cL^{A_0+5}$), each tuple's sum factors across the $k$ disjoint dyadic intervals as $\prod_{i=1}^k \sum_{p \in \cP_{j_i, r_i}} (\psi\chi)(p) p^{i(t - \tau)}$, and bounding the factors $i = 2, \dots, k$ trivially by $\prod_{i=2}^k P_i \asymp_k Y/P_1$ yields $|A_{Y,\mathbf{P}}(\chi, t)| \ll_k Y\,|P_\psi(\chi, t)|$ with
+\[
+  P_\psi(\chi, t) := \frac{1}{P_1} \sum_{p \in \cP_{j_1, r_1}} (\psi\chi)(p)\,p^{i(t - \tau)} \qquad (|\tau| \le \cL^{A_0+5}).
+\]
+Applying Cauchy--Schwarz over $\psi \pmod q$ and the $O_k(\cL^{k\beta})$ dyadic tuples $\mathbf{P}$ (costing a harmless factor $\varphi(q)^2 \cL^{2k\beta} \ll_k \cL^{2A_0 + k}$, while $V = (\log 2 + o(1))^k \asymp_k 1$), it suffices to bound \eqref{T:eq:char-energy-goal} with $A_Y(\chi, t)$ replaced by $Y \cdot P_\psi(\chi, t)$. Fix a large threshold $A_s > 0$ and define the character-aspect large-value set
+\[
+  \cX_{\rm large}(g, t, \psi) := \bigl\{ \chi \pmod{Q_g} : |P_\psi(\chi, t)| > \cL^{-A_s} \bigr\}.
+\]
+
+\begin{lemma}[Sparse character set and small-value bound] \label{T:lem:char-sparse}
+Unconditionally, for every $g \mid qH$ with $g \le N_0^{1/2}$, every dyadic tuple $\mathbf{P}$, and every $\psi \pmod q$:
+\begin{enumerate}[label=(\roman*)]
+  \item $|\cX_{\rm large}(g, t, \psi)| \le \exp\bigl(O(\cL^{1-\alpha}\log \cL)\bigr) = H^{o(1)}$.
+  \item The contribution to \eqref{T:eq:char-energy-goal} from all $\chi \notin \cX_{\rm large}(g, t, \psi)$ is $O_k(V^2 Y^2 X \cL^{-2A_s + 2C + 2A_0 + k + O(1)})$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) Put $\ell := \lfloor \log(4 Q_g) / \log(2P_1) \rfloor$. Since $\psi(p)$ is fixed, $P_\psi(\chi, t)^\ell$ is a Dirichlet polynomial in $\chi \pmod{Q_g}$ of length $(2P_1)^\ell \le 4 Q_g$ with squared $\ell^2$-coefficient norm at most $\ell! (2/P_1)^\ell$ by unique factorization. By exact orthogonality of Dirichlet characters modulo $Q_g$,
+\[
+  |\cX_{\rm large}(g, t, \psi)|\,\cL^{-2\ell A_s}
+  \le \sum_{\chi \pmod{Q_g}} |P_\psi(\chi, t)|^{2\ell}
+  \le 4\varphi(Q_g)\,\ell!\left(\frac{2}{P_1}\right)^\ell
+  \ll \ell!\,4^\ell,
+\]
+since $Q_g / P_1^\ell \le 2^{\ell+1} P_1$. Taking logarithms gives $\log(2 + |\cX_{\rm large}|) \ll \ell(\log \ell + \log \cL) + \log P_1 \ll \cL^{1-\alpha}\log \cL$.
+
+(ii) On $\chi \notin \cX_{\rm large}(g, t, \psi)$, $|P_\psi(\chi, t)|^2 \le \cL^{-2A_s}$. Summing the remaining factor over all $\chi \pmod{Q_g}$ and all $g \mid qH$ via Parseval modulo $qH$ gives
+\begin{align*}
+  \sum_{g \mid qH} \frac{1}{\varphi(Q_g)} \sum_{\chi \pmod{Q_g}} |M_\mu(\chi, t) N_{\beta, g}(\chi, t)|^2
+  &= \sum_{r' \pmod{qH}} \left| \sum_{mn \equiv r' \pmod{qH}} \alpha_m \beta_n (mn)^{it} \right|^2 \\
+  &\ll X \cL^{2C+3},
+\end{align*}
+because $mn < H \le qH$ implies each residue class modulo $qH$ contains at most one product $mn$.
+\end{proof}
+
+\begin{proposition}[Character-aspect Gram-matrix duality] \label{T:prop:gram-duality}
+Let $g \mid qH$ with $g \le N_0^{1/2}$, so $N_1 = N_0 / g \ge H^{\delta/2}$. Suppose there exists $\eta_1 > 0$ such that every non-principal character $\xi \pmod{Q_g}$ satisfies
+\begin{equation} \label{T:eq:char-sum-hyp}
+  \left|\sum_{n' \sim N_1} \xi(n')\right| \ll N_1 H^{-\eta_1}.
+\end{equation}
+Then for every $\psi \pmod q$,
+\begin{equation} \label{T:eq:gram-duality-bd}
+  \sum_{\chi \in \cX_{\rm large}(g, t, \psi)} |N_{\beta, g}(\chi, t)|^2 \ll \left(\frac{N_0}{g}\right)^2 \cL^{2C}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Consider the Hermitian Gram matrix $\Gamma_{\chi_1, \chi_2} := \sum_{n' \sim N_1} (\chi_1 \overline{\chi_2})(n')$ indexed by $\chi_1, \chi_2 \in \cX_{\rm large}(g, t, \psi)$. Its diagonal entries satisfy $\Gamma_{\chi_1, \chi_1} \le N_1$. For $\chi_1 \neq \chi_2$, $\xi = \chi_1 \overline{\chi_2}$ is non-principal modulo $Q_g$, so \eqref{T:eq:char-sum-hyp} and Lemma~\ref{T:lem:char-sparse}(i) yield the row-sum bound
+\[
+  \sum_{\chi_2 \in \cX_{\rm large}} |\Gamma_{\chi_1, \chi_2}|
+  \le N_1 + |\cX_{\rm large}|\,O(N_1 H^{-\eta_1})
+  = N_1\bigl(1 + O(H^{-\eta_1 + o(1)})\bigr) \ll N_1.
+\]
+By Hermitian duality, $\sum_{\chi \in \cX_{\rm large}} |\sum_{n' \sim N_1} a_{n'} \chi(n')|^2 \ll N_1 \sum_{n' \sim N_1} |a_{n'}|^2$. Taking $a_{n'} = \beta_{gn'}(gn')^{it}$ gives \eqref{T:eq:gram-duality-bd}.
+\end{proof}
+
+Assuming \eqref{T:eq:char-sum-hyp} and a pointwise rough-M\"obius bound
+\begin{equation} \label{T:eq:rough-mu-hyp}
+  \sup_{\chi \pmod{Q_g}} \sup_{|\tau| \le 2\cL^{A+25}} |M_\mu(\chi, \tau)| \ll_{A'} M \cL^{-A'},
+\end{equation}
+substituting \eqref{T:eq:gram-duality-bd} and \eqref{T:eq:rough-mu-hyp} into the $\cX_{\rm large}$ portion of \eqref{T:eq:char-energy-goal} gives
+\begin{align*}
+  \sum_{\substack{g \mid qH \\ g \le N_0^{1/2}}} \frac{1}{\varphi(Q_g)} \sum_{\chi \in \cX_{\rm large}(g, t, \psi)} |P_\psi|^2 |M_\mu|^2 |N_{\beta,g}|^2
+  &\ll M^2 \cL^{-2A'} \sum_{g \mid qH} \frac{g \log\log H}{qH} \cdot \frac{N_0^2}{g^2} \cL^{2C} \\
+  &\ll X\,\cL^{2C - 2A' + 2} \sum_{g \mid qH} \frac{1}{g}
+  \ll X\,\cL^{2C - 2A' + 3}.
+\end{align*}
+Multiplying by $Y^2 \varphi(q)^2 \cL^{O(A_0) + 2k\beta}$ and choosing $A_s$ and $A'$ sufficiently large in terms of $A, C, A_0, k$ establishes \eqref{T:eq:maj-goal}.
+
+\subsubsection{Verification of the two hypotheses}
+
+Using the elementary identity
+\begin{equation} \label{T:eq:rough-mu-identity}
+  \mu(m) R_z(m) = \sum_{\substack{a \mid m \\ P^+(a) \le z}} \mu(m/a),
+\end{equation}
+splitting $a \le M^{1/2}$ vs.\ $a > M^{1/2}$ (the tail $a > M^{1/2}$ contributes $O_A(M\cL^{-A})$ by Rankin's trick, while $\sum_{a \le M^{1/2}, P^+(a) \le z} 1/a \ll \log z \le \cL$), and writing each subinterval sum $\sum_{M/a < k \le (1+\kappa)M/a}$ as the difference of two initial sums $\sum_{k \le U}$ with $U \in [H^{\delta/2}, 2H]$, \eqref{T:eq:rough-mu-hyp} reduces directly to the plain M\"obius character bound
+\begin{equation} \label{T:eq:plain-mu-hyp}
+  \sup_{\chi \pmod{Q_g}} \sup_{|\tau| \le 2\cL^{A+25}} \sup_{U \in [H^{\delta/2}, 2H]}
+  \left| \sum_{k \le U} \mu(k)\chi(k) k^{i\tau} \right| \ll_{A'} U \cL^{-A' - 2}.
+\end{equation}
+
+\begin{proof}[Verification under \cref{T:hyp:qrh}]
+Assume $L(s, \chi^*) \neq 0$ for $\operatorname{Re}(s) > 1 - \theta_0$ ($\theta_0 \in (0, 1/2]$). By Littlewood's conditional bound (Hadamard three-circles on $\log L(s, \chi^*)$ inside $\operatorname{Re}(s) > 1 - \theta_0$; cf.~\cite[Theorem~13.18]{MV}), both $|L(\sigma + it, \chi^*)|$ and $|1/L(\sigma + it, \chi^*)|$ are $O_{\theta_0, \eta}\bigl((Q_g(|t|+2))^\eta\bigr)$ on $\sigma = 1 - \theta_0/2$ for every $\eta > 0$. Moreover, for \emph{any} $H$ (including primorials, where $\omega(Q_g) \le (1 + o(1))\cL/\log\cL$), the imprimitive Euler factor on $\sigma = 1 - \theta_0/2 \ge 3/4$ satisfies
+\begin{equation} \label{T:eq:imprim-euler-qrh}
+  \prod_{\substack{p \mid Q_g \\ p \nmid q^*}} \bigl|1 - \chi^*(p) p^{-(1 - \theta_0/2 + it)}\bigr|^{\pm 1}
+  \le \prod_{p \le 3\cL} \bigl(1 - p^{-(1 - \theta_0/2)}\bigr)^{-1}
+  \le \exp\!\left(O_{\theta_0}\!\left(\frac{\cL^{\theta_0/2}}{\log \cL}\right)\right)
+  = H^{o(1)}
+\end{equation}
+because $\theta_0/2 \le 1/4 < 1$. Hence $|L(1 - \theta_0/2 + it, \chi)|$ and $|1/L(1 - \theta_0/2 + it, \chi)|$ are both $O_{\theta_0, \eta}(H^{2\eta}(|t| + 2)^\eta)$.
+
+Take Perron truncation height $T := H^{\delta\theta_0 / 8}$ and $\eta := \delta\theta_0 / 64$. Shifting the truncated Perron integral for $\sum_{n' \sim N_1} \xi(n')$ (non-principal $\xi \pmod{Q_g}$, $N_1 \ge H^{\delta/2}$) to $\sigma = 1 - \theta_0/2$ yields vertical error $\ll N_1^{1-\theta_0/2} H^{3\eta} \log T \ll N_1 H^{-\delta\theta_0/6}$ and horizontal plus truncation error $\ll N_1 H^{3\eta} \cL / T \ll N_1 H^{-\delta\theta_0/12}$, verifying \eqref{T:eq:char-sum-hyp} with $\eta_1 = \delta\theta_0 / 12$. Similarly, shifting Perron of height $T = H^{\delta\theta_0 / 8}$ for $\sum_{k \le U} \mu(k)\chi(k)k^{i\tau}$ ($U \ge H^{\delta/2}$, $|\tau| \le 2\cL^{A+25}$) to $\sigma = 1 - \theta_0/2$ gives
+\[
+  \left|\sum_{k \le U} \mu(k)\chi(k) k^{i\tau}\right|
+  \ll U^{1 - \theta_0/2} H^{3\eta}\log T + \frac{U H^{3\eta}\cL}{T}
+  \ll U H^{-\delta\theta_0/12} \ll_{A'} U \cL^{-A' - 2},
+\]
+verifying \eqref{T:eq:plain-mu-hyp} and hence \eqref{T:eq:maj-goal}.
+\end{proof}
+
+
+\subsection{Minor arcs: the lattices of the determinant equation}\label{T:sec:lattice}
+
+We now turn to the minor-arc bilinear form $\widetilde{Q}_Y^{\rm min}$ and prove
+\begin{equation} \label{T:eq:min-goal}
+  \bigl|\widetilde{Q}_Y^{\rm min}\bigr| \ll_A XY \cL^{-A}
+\end{equation}
+unconditionally for every integer $H$.
+
+Retain $J := \lfloor \cL^\jmath \rfloor$ and introduce auxiliary prime lists $d = \prod_{i=1}^k \prod_{l=1}^J p_{i,l} \in [D, 2D)$ with $p_{i,l} \in \cP_i^{(H)}$, $\mu^2(d) = 1$, and $\gcd(d, abns) = 1$ (note $\gcd(d, H) = 1$ automatically). Lift the determinant equation $bmn - ars = H(b - a)$ as in~\cite[Section~9]{Lichtman2026}:
+\begin{equation} \label{T:eq:lifted-H}
+  \sv = \binom{bdm}{s}, \qquad \sv' = \binom{adr}{n}, \qquad \frac{\det(\sv, \sv')}{d} = bmn - ars = H(b - a).
+\end{equation}
+To verify primitivity of $\sv$ and $\sv'$: by Lemma~\ref{T:lem:shared-H}(ii) and $(d, abns) = 1$, any prime $p \mid \gcd(bdm, s)$ must divide $m$, so $p > z$ and $p \nmid H$ (by \eqref{T:eq:m-coprime-H}); yet $p \mid bmn - ars = H(b - a)$ with $0 < |b - a| \le 3Y = o(z)$ would force $p \mid H$, a contradiction. Thus $\sv, \sv' \in B^* := \{\sv \in B \cap \Z^2 : \gcd(\sx, \sy) = 1\}$ where $B := [DYM, 16DYM] \times [N_0, 2N_0]$, and moreover $\gcd(\sx, H) = \gcd(\sx', H) = 1$.
+
+\subsubsection{The $H$ index-$H$ fiber lattices $\Lambda_\alpha$ and reduced bases $\widetilde{G}_H$}
+
+\begin{definition}[$H$-adic fiber lattices] \label{T:def:lambda-alpha}
+For each residue class $\alpha \in \{0, 1, \dots, H - 1\}$, define the index-$H$ sublattice of $\Z^2$:
+\begin{equation} \label{T:eq:lambda-alpha}
+  \Lambda_\alpha := \left\{ \binom{\sx}{\sy} \in \Z^2 : \sy \equiv \alpha \sx \pmod H \right\}
+  = \begin{pmatrix} 1 & 0 \\ \alpha & H \end{pmatrix} \Z^2,
+\end{equation}
+and let $\Lambda_\alpha^*$ denote the set of \emph{lattice-primitive} vectors of $\Lambda_\alpha$, i.e.\ $\sv = \binom{\sx}{\alpha\sx + H\mathsf{z}}$ with $\gcd(\sx, \mathsf{z}) = 1$.
+\end{definition}
+
+Observe three fundamental properties:
+\begin{enumerate}[label=(\roman*)]
+  \item Every $\sv = \binom{\sx}{\sy} \in \operatorname{supp}(f)$ has $\gcd(\sx, H) = 1$ and $\gcd(\sx, \sy) = 1$, hence lies in a \emph{unique} lattice $\Lambda_\alpha$ (with $\alpha \equiv \sy\overline{\sx} \pmod H$) and is automatically lattice-primitive ($\sv \in \Lambda_\alpha^*$, since any $d \mid \gcd(\sx, \mathsf{z})$ divides $\sy = \alpha\sx + H\mathsf{z}$).
+  \item For any two vectors $\sv, \sv' \in \Lambda_\alpha$, we have $\det(\sv, \sv') = \sx\sy' - \sy\sx' \equiv \sx(\alpha\sx') - (\alpha\sx)\sx' = 0 \pmod H$. Conversely, if $\sv \in \Lambda_\alpha$ has $\gcd(\sx, H) = 1$ and $H \mid \det(\sv, \sv')$, then $\sv' \in \Lambda_\alpha$. Hence the fiber-locked transition operator $\sT = \bigoplus_{\alpha \in \Z/H\Z} \sT_\alpha$ is \emph{strictly block-diagonal} across the $H$ lattices $\Lambda_\alpha$, with no edges between different lattices.
+  \item For every $\sv_0 = \binom{\sx}{\sy} \in \Lambda_\alpha^*$ with $\sx \ge 2$ and $\sy = \alpha\sx + H\mathsf{z}$ ($\gcd(\sx, \mathsf{z}) = 1$), choose the unique $0 \le \widetilde{\sx}_0 < \sx$ such that $\mathsf{z}\widetilde{\sx}_0 \equiv 1 \pmod \sx$, set $\mathsf{z}_0 := (\mathsf{z}\widetilde{\sx}_0 - 1)/\sx \in \Z$, $\widetilde{\sy}_0 := \alpha\widetilde{\sx}_0 + H\mathsf{z}_0$, and $\widetilde{r} := \widetilde{\sx}_0/\sx \in [0, 1)$. Define the \emph{reduced lattice basis}
+  \begin{equation} \label{T:eq:G-tilde-H}
+    \widetilde{G}_H := \begin{pmatrix} 1 & 0 \\ \alpha & H \end{pmatrix} \begin{pmatrix} \sx & \widetilde{\sx}_0 \\ \mathsf{z} & \mathsf{z}_0 \end{pmatrix}
+    = \begin{pmatrix} \sx & \widetilde{\sx}_0 \\ \sy & \widetilde{\sy}_0 \end{pmatrix}
+    = \begin{pmatrix} \sx & \sx \widetilde{r} \\ \sy & \sy \widetilde{r} - H/\sx \end{pmatrix}.
+  \end{equation}
+\end{enumerate}
+
+\begin{lemma}[Exact $H$-cancellation and transported completion parameter] \label{T:lem:G-tilde-exact}
+For $\sv_0 \in \Lambda_\alpha^*$ and $\widetilde{G}_H$ as in \eqref{T:eq:G-tilde-H}:
+\begin{enumerate}[label=(\roman*)]
+  \item $\det(\widetilde{G}_H) = -H$, $\widetilde{G}_H \Z^2 = \Lambda_\alpha$, and $\widetilde{G}_H \mathcal{C} = \Lambda_\alpha^*$ where $\mathcal{C} = \{\sw \in \Z^2 : \gcd(w_1, w_2) = 1\}$.
+  \item For any $\sw, \sw' \in \Z^2$ with $\sv = \widetilde{G}_H \sw$ and $\sv' = \widetilde{G}_H \sw'$,
+  \begin{equation} \label{T:eq:exact-rel-det}
+    \det(\sv, \sv') = -H\,\det(\sw, \sw'), \qquad
+    \widetilde{G}_H \sw = \binom{\sx\,\tau(\sw)}{\sy\,\tau(\sw) - \frac{H}{\sx}\,w_2}, \qquad
+    \tau(\sw) := w_1 + \widetilde{r} w_2.
+  \end{equation}
+  In particular, the Goldbach kernel $\widetilde{H}^{\rm min}(\det(\sv,\sv')/d; a, b)$ becomes
+  \[
+    \psi_1\!\left(\frac{-\det(\sw,\sw')}{dY}\right) \int_{\fm_\theta} e\!\left(\theta\left(\frac{-\det(\sw,\sw')}{d} - b + a\right)\right) d\theta,
+  \]
+  which is identically independent of $H$.
+  \item For any $\sw \in \mathcal{C}$ and completion $\widehat{\sw} \in \Z^2$ with $\det(\sw, \widehat{\sw}) = 1$, setting $\sv = \widetilde{G}_H \sw$ and $\widehat{\sv} = \widetilde{G}_H \widehat{\sw}$, we have $\det(\sv, \widehat{\sv}) = -H$, so the transported completion parameter of $\sv$ in $\Lambda_\alpha^*$ satisfies
+  \begin{equation} \label{T:eq:transported-r}
+    \widetilde{r}_{\widetilde{G}_H \sw} \equiv \frac{\tau(\widehat{\sw})}{\tau(\sw)} \pmod 1.
+  \end{equation}
+  \item For every prime $p \nmid H$, $\det(\widetilde{G}_H) = -H \not\equiv 0 \pmod p$, so $\widetilde{G}_H \bmod p \in \mathrm{GL}_2(\F_p)$, and $p \mid \sx_{\widetilde{G}_H\sw} \iff \sx w_1 + \widetilde{\sx}_0 w_2 \equiv 0 \pmod p \iff \bar{\sw} \in \ell_p(\sv_0) \in \PP^1(\F_p)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+All four identities follow directly from $\widetilde{G}_H = \bigl(\begin{smallmatrix} 1 & 0 \\ \alpha & H \end{smallmatrix}\bigr) G_0$ with $\det(G_0) = -1$: (i) $G_0 \in \mathrm{GL}_2(\Z)$ bijects $\Z^2$ and $\mathcal{C}$, while $\bigl(\begin{smallmatrix} 1 & 0 \\ \alpha & H \end{smallmatrix}\bigr)$ is a basis of $\Lambda_\alpha$; (ii) $\det(\widetilde{G}_H \sw, \widetilde{G}_H \sw') = \det(\widetilde{G}_H)\det(\sw, \sw') = -H\det(\sw, \sw')$, and $\sx \widetilde{\sy}_0 - \sy\widetilde{\sx}_0 = -H$ gives $\widetilde{\sy}_0 = \sy\widetilde{r} - H/\sx$; (iii) $\det(\sv, \widehat{\sv}) = -H$ implies $\widehat{\sv}$ is a lattice-basis completion of $\sv$ in $\Lambda_\alpha$, hence $\widetilde{r}_\sv \equiv \widehat{\sx}/\sx_{\sv} = (\sx\tau(\widehat{\sw}))/(\sx\tau(\sw)) = \tau(\widehat{\sw})/\tau(\sw) \pmod 1$; (iv) follows immediately from $\det(\widetilde{G}_H) = -H \not\equiv 0 \pmod p$.
+\end{proof}
+
+\subsubsection{Block interpolation}
+
+Define the good-state projection $\sG$ on $\mathcal{S} := \{(\alpha, \sv, c) : \alpha \in \Z/H\Z,\; \sv \in \Lambda_\alpha^* \cap B,\; c \mid \sx\}$ using the good-state conditions of~\cite[Section~9]{Lichtman2026} with $\widetilde{r}_{\sv}$ in place of $r_{\sv}$, and set $\sA := \sG \sT \sG = \bigoplus_{\alpha} \sA_\alpha$. Put $A := DYM$, $B_0 := N_0$, and
+\[
+  \mathcal{T}_R := \sum_{\alpha \in \Z/H\Z} \sum_{\sv \in \Lambda_\alpha^* \cap B} \langle u_{\alpha,\sv}, \sA_\alpha^{2R} u_{\alpha,\sv} \rangle.
+\]
+
+\begin{lemma}[$R$-independent $H$-adic block interpolation] \label{T:lem:block-interp-H}
+For every $\alpha \in \Z/H\Z$ and every box $B = [DYM, 16DYM] \times [N_0, 2N_0]$ with $MN_0 = X \le 3H$,
+\begin{equation} \label{T:eq:fiber-size-bd}
+  \max_{\alpha \in \Z/H\Z} |\Lambda_\alpha^* \cap B| \ll D Y.
+\end{equation}
+Consequently, for $R = \lceil \cL^\varrho/2 \rceil$ and the endpoint vector $f$ supported on $\gcd(\sx, H) = 1$,
+\begin{equation} \label{T:eq:interp-H}
+  |\langle f, \sA f \rangle| \ll \|f\|^{2 - 1/R} \bigl(DY (\sup|f|)^2 \mathcal{T}_R\bigr)^{1/(2R)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $\alpha$ and any $\sv_0 \in \Lambda_\alpha^* \cap B$. Every $\sv' \in \Lambda_\alpha^* \cap B$ writes uniquely as $\sv' = \widetilde{G}_H \sw$ with $\sw = \binom{w_1}{w_2} \in \mathcal{C}$. Since $\sv_0, \sv' \in B$, we have $|\det(\sv_0, \sv')| \le 32 DYM N_0 \le 96 DYH$, whence \eqref{T:eq:exact-rel-det} gives the \emph{global} bound $|w_2| = |\det(\sv_0, \sv')|/H \le 96 DY$. For each of the $O(DY)$ integer values of $w_2$, the first-coordinate condition $\sx' = \sx(w_1 + \widetilde{r} w_2) \in [DYM, 16DYM]$ forces $w_1 + \widetilde{r} w_2 \in [1/16, 16]$, leaving at most $16$ integer values of $w_1$. This proves \eqref{T:eq:fiber-size-bd} \emph{independently of $R$}.
+
+Since $\sA = \bigoplus_\alpha \sA_\alpha$ is strictly block-diagonal across $\alpha \in \Z/H\Z$, expanding $f = \sum_{\alpha} \sum_{\sv \in \Lambda_\alpha^* \cap B} f(\sv) u_{\alpha,\sv}$ (every $\sv \in \operatorname{supp}(f)$ belongs to a unique $\alpha$) and applying Cauchy--Schwarz within each block $\alpha$ gives
+\[
+  \|\sA^R f\|^2 = \sum_\alpha \left\| \sum_{\sv \in \Lambda_\alpha^* \cap B} f(\sv)\,\sA_\alpha^R u_{\alpha,\sv} \right\|^2
+  \le (\sup|f|)^2 \left(\max_\alpha |\Lambda_\alpha^* \cap B|\right) \mathcal{T}_R
+  \ll DY (\sup|f|)^2 \mathcal{T}_R.
+\]
+Spectral H\"older $|\langle f, \sA f \rangle| \le \|f\|^{2 - 1/R} \|\sA^R f\|^{1/R}$ yields \eqref{T:eq:interp-H}.
+\end{proof}
+
+\subsection{Equidistribution of base points}\label{T:sec:equidist}
+
+To pass from the arithmetic moment $\mathcal{T}_R$ to the averaged relative moment $\mathcal{M}_R$, we establish the exact analogue of~\cite[Lemma~A.1]{LWW2026} and~\cite[Corollary~10.1]{Lichtman2026} summed over all $H$ fibers $\alpha \in \Z/H\Z$ and all lattice-primitive base points $\sv_0 \in \Lambda_\alpha^* \cap B$.
+
+\begin{proposition}[Congruence equidistribution on $\bigcup_\alpha \Lambda_\alpha^*$] \label{T:prop:equidist-H}
+Let $A = DYM \ge H^\delta$, $B_0 = N_0 \ge H^\delta$ with $A B_0 \asymp DYH$, and let $S$ be a squarefree positive integer with $\gcd(S, H) = 1$ and $S \le H^{\delta/100}$. Prescribe a line $\ell_p \in \PP^1(\F_p)$ for each $p \mid S$. Then for any intervals $I_1 \subseteq [1, 16]$, $I_2 \subseteq [1, 2]$, and $I_3 \subseteq [0, 1]$,
+\begin{equation} \label{T:eq:equidist-H}
+\begin{aligned}
+  &\frac{1}{A B_0} \sum_{\alpha \in \Z/H\Z} \#\left\{ \sv_0 = \binom{\sx}{\sy} \in \Lambda_\alpha^* : \begin{gathered} \sx/A \in I_1,\quad \sy/B_0 \in I_2, \\ \widetilde{r}_{\sv_0} \in I_3,\quad \ell_p(\sv_0) = \ell_p \;\forall p \mid S \end{gathered} \right\} \\
+  &\qquad = \frac{|I_1||I_2||I_3|}{\zeta(2)} \prod_{p \mid S} \frac{1}{p + 1} + O\!\left(S^5 H^{-c_0 \delta}\right),
+\end{aligned}
+\end{equation}
+where $c_0 > 0$ is an absolute constant.
+\end{proposition}
+\begin{proof}
+Write $u := \sx \in A I_1$ and $v := \sy \in B_0 I_2$, and set the uniform divisor cutoff $G_0 := \min(A, B_0)^{0.05}$. First, excise the negligible subset where $g := \gcd(u, H) > G_0$ or $\gcd(v, H) > G_0$. Whenever $g \mid \gcd(u, H)$ and $\sy = \alpha\sx + H\mathsf{z}$, we have $g \mid v$, so $g \le 2 B_0$; hence there are at most $(16A/g + 1)$ choices of $u$, at most $3 B_0 / g$ choices of $v$, and at most $g$ lifts of $\alpha \in \Z/H\Z$. Summing over $g \mid H$ with $g > G_0$ yields total count at most
+\[
+  \sum_{\substack{g \mid H \\ G_0 < g \le 2B_0}} \left(\frac{48 A B_0}{g} + 3 B_0\right)
+  \ll \tau(H)\,A B_0\,G_0^{-1} \ll A B_0\,H^{-0.04\delta}.
+\]
+Similarly, if $g' = \gcd(v, H) > G_0$ and $g_0 = \gcd(u, v) \mid H$, writing $u = g_0 u_1$, $v = g_0 v_1$ gives $g' \mid g_0 \alpha$, leaving at most $H/(g'/g_0)$ choices of $\alpha$ and total contribution $O(A B_0 H^{-0.04\delta})$. We treat the two aspect ratios separately.
+
+\emph{Case 1: $A \le B_0$.}
+Fix $u \in A I_1$ with $g = \gcd(u, H) \le A^{0.05}$, and fix $c := \widetilde{\sx}_0 \in [0, u)$ with $\gcd(c, u) = 1$, $c/u \in I_3$, and $(u, c) \bmod p \in \ell_p^\perp$ for all $p \mid S$. Then $z_0 := c^{-1} \bmod u \in \{0, \dots, u-1\}$ is uniquely determined. Every admissible pair $(\alpha, \mathsf{z}) \in \{0, \dots, H-1\} \times \Z$ with $\mathsf{z} \equiv z_0 \pmod u$ writes uniquely as $\mathsf{z} = z_0 + m u$ ($m \in \Z$), and the map $(\alpha, m) \mapsto t := \alpha + m H$ is an \emph{exact bijection} from $\{0, \dots, H-1\} \times \Z$ onto $\Z$, sending
+\begin{equation} \label{T:eq:y-ap}
+  v = \alpha u + H \mathsf{z} = H z_0 + u t.
+\end{equation}
+Thus counting admissible $(\alpha, v)$ with $v \in B_0 I_2$ is identical to counting $t \in \Z$ with $H z_0 + u t \in B_0 I_2$. Smoothing $\ind_{I_2}$ and $\ind_{I_3}$ with transition width $\Delta_2 = \Delta_3 = A^{-0.12}$ and applying Poisson summation in $t \in \Z$ restricts nonzero frequency pairs $(h, k)$ to $|h| \le (u/B_0)\Delta_2^{-1} A^{0.01} \le A^{0.13}$ and $|k| \le A^{0.13}$. Each nonzero pair $(h, k)$ produces a Kloosterman sum $K_{u S_1}(\gamma k + j u,\, \gamma h H)$ modulo $u S_1$ ($S_1 = \gcd(u, S)$). By Weil's bound, since $\gcd(S, H) = 1$ and $g \le A^{0.05}$,
+\[
+  \gcd(\gamma k + j u,\, \gamma h H,\, u S_1) \le S_1\,g\,\gcd(h, u) \le S_1 A^{0.05} \gcd(h, u).
+\]
+Summing $|K_{u S_1}| \ll (u S_1)^{1/2}\tau(u S_1) (S_1 A^{0.05} \gcd(h, u))^{1/2}$ over $|h|, |k| \le A^{0.13}$ (using $\sum_{|h| \le M} \gcd(h,u)^{1/2} \ll M\tau(u)$) yields total error $O(B_0 u^{-0.205} S^2)$ per $u$, and summing over $u \in A I_1$ recovers the main term $\frac{A B_0 |I_1||I_2||I_3|}{\zeta(2)} \prod_{p \mid S}(p+1)^{-1}$ up to $O(A B_0 S^2 A^{-0.12})$ identically as in~\cite[Appendix~A]{LWW2026}.
+
+\emph{Case 2: $B_0 < A$ (exact $e \mid H$ M\"obius inversion and cube averaging).}
+Each point $(\alpha, \sv_0) \in \bigcup_\alpha (\Lambda_\alpha^* \cap B)$ is in exact bijection with triples $(u, v, \widetilde{\sy}_0)$ satisfying
+\[
+  u \widetilde{\sy}_0 - v \widetilde{\sx}_0 = -H, \qquad 0 \le \widetilde{\sx}_0 < u, \qquad \gcd(u, \widetilde{\sx}_0) = 1
+\]
+(indeed, $\gcd(u, \widetilde{\sx}_0) = 1$ gives $au + b\widetilde{\sx}_0 = 1$, uniquely recovering $\alpha \equiv av + b\widetilde{\sy}_0 \pmod H$). Notice from $u \widetilde{\sy}_0 - v \widetilde{\sx}_0 = -H$ that $\gcd(u, \widetilde{\sx}_0) \mid H$ automatically. Expanding $\ind_{\gcd(u, \widetilde{\sx}_0) = 1} = \sum_{e \mid H,\, e \mid u,\, e \mid \widetilde{\sx}_0} \mu(e)$ and setting $u = e u'$, $\widetilde{\sx}_0 = e \widetilde{\sx}_0'$, $H = e H'$ yields the exact identity
+\begin{equation} \label{T:eq:case2-mobius}
+  \#\bigl\{(\alpha, \sv_0) \in \bigcup_\alpha \Lambda_\alpha^* \cap B : \dots\bigr\}
+  = \sum_{e \mid H} \mu(e)\,\#\left\{(u', v, \widetilde{\sy}_0) : \begin{gathered} u'\widetilde{\sy}_0 - v\widetilde{\sx}_0' = -H',\; 0 \le \widetilde{\sx}_0' < u', \\ eu'/A \in I_1,\; v/B_0 \in I_2,\; \widetilde{\sx}_0'/u' \in I_3,\; \ell_p \end{gathered}\right\}.
+\end{equation}
+Since $e \mid \gcd(u, H)$ and we excised $\gcd(u, H) > B_0^{0.05}$, the sum truncates at $e \le B_0^{0.05}$ ($\le \tau(H) = H^{o(1)}$ terms). Partition $I_1 \times I_2$ into cubes $C$ of side length $\Delta_0 := B_0^{-0.02}$. On each cube $C$, $\widetilde{\sy}_0/v = \widetilde{\sx}_0'/u' - H/(uv)$ fixes $\gamma_C := H/(u_C v_C)$ up to $O(\Delta_0/(DY)) \ll \Delta_0$, converting $\widetilde{\sx}_0'/u' \in I_3$ into $\widetilde{\sy}_0/v \in I_3 - \gamma_C \pmod 1$ with boundary error $O(\Delta_0)$ per cube.
+
+Now fix $e \le B_0^{0.05}$, a cube $C$, $v \in B_0 I_2 \cap C$ with $g' = \gcd(v, H') \le B_0^{0.05}$, and $g_0 = \gcd(u', v) \mid g'$. Setting $u_1 = u'/g_0$, $v_1 = v/g_0$, $v_2 = v/g' \in [B_0^{0.95}, 2B_0]$, and $H_2 = H'/g'$ ($\gcd(v_2, H_2) = 1$), the equation $u'\widetilde{\sy}_0 - v\widetilde{\sx}_0' = -H'$ forces $(g'/g_0) \mid \widetilde{\sy}_0$; writing $\widetilde{\sy}_0 = (g'/g_0) d_2$ gives
+\[
+  u_1 d_2 - v_2 \widetilde{\sx}_0' = -H_2, \qquad \frac{\widetilde{\sy}_0}{v} = \frac{d_2}{g_0 v_2}.
+\]
+As $0 \le \widetilde{\sx}_0' < g_0 u_1$, the integer $d_2$ writes uniquely as $d_2 = d_2^{(0)} + m v_2$ with $d_2^{(0)} \in [0, v_2)$ solving $u_1 d_2^{(0)} \equiv -H_2 \pmod{v_2}$ and $m \in \{0, 1, \dots, g_0 - 1\}$; the condition $\widetilde{\sy}_0/v \in I_3 - \gamma_C \pmod 1$ restricts $d_2^{(0)}/v_2$ to an interval $J_m \subseteq [0, 1)$ with $\sum_{m=0}^{g_0-1} |J_m| = g_0 |I_3|$. Removing $\gcd(u_1, g'/g_0) = 1$ by M\"obius inversion over $f \mid (g'/g_0)$ leaves $u_1$-intervals of length $L_{\rm cube} \asymp \Delta_0 A / (e g_0 f) \ge \Delta_0 A / (e g') \ge B_0^{0.88}$ (since $e g' \le B_0^{0.10}$ and $A > B_0$).
+
+Smoothing $J_m$ and the $u_1$-interval with transition width $\Delta_1 = \Delta_3 = B_0^{-0.05}$, Poisson summation modulo $v_2 S_1$ restricts nonzero frequencies to $|k| \le B_0^{0.06}$ and $|h| \le (v_2 S_1 / L_{\rm cube})\Delta_1^{-1} B_0^{0.01} \le B_0^{0.18} S$. Applying Weil's bound modulo $v_2 S_1$ ($\gcd(v_2, H_2) = \gcd(S, H) = 1$) and summing over $0 \le m < g_0 \le B_0^{0.05}$, $f \mid (g'/g_0)$, and $e \le B_0^{0.05}$ yields a normalized Kloosterman error per cube of at most
+\[
+  v_2^{-0.49} B_0^{0.18 + 0.06} g_0 S^2 \tau(H)^2 \ll B_0^{-0.4655 + 0.29 + o(1)} S^2 \ll B_0^{-0.17} S^2.
+\]
+Finally, summing the main terms over $m = 0, \dots, g_0 - 1$ cancels $g_0$ against $1/g_0$, producing $\frac{A |I_1| |I_3|}{e} \sum_{g_0 \mid \gcd(v, H/e)} \frac{\varphi(v/g_0)}{v/g_0}$ for each $v$ (times $\prod_{p \mid S}(p+1)^{-1}$ since $\gcd(S, H) = 1$). Averaging over $v \in B_0 I_2$ yields $\frac{B_0 |I_2|}{\zeta(2)} \sum_{g_0 \mid H/e} \frac{1}{g_0}$, and summing over $e \mid H$ collapses the $H$-dependence identically:
+\[
+  \sum_{e \mid H} \frac{\mu(e)}{e} \sum_{g_0 \mid H/e} \frac{1}{g_0}
+  = \sum_{d \mid H} \frac{1}{d} \sum_{e \mid d} \mu(e) = 1.
+\]
+Summing the cube-volume-weighted errors over all $\Delta_0^{-2} |I_1||I_2|$ cubes gives total error $O(A B_0 S^5 (B_0^{-0.17} + B_0^{-0.05} + B_0^{-0.02})) \ll A B_0 S^5 H^{-0.02\delta}$, proving \eqref{T:eq:equidist-H}.
+\end{proof}
+
+\subsection{Conclusion of the minor-arc estimate} \label{T:sec:minor-closure}
+
+With Lemma~\ref{T:lem:G-tilde-exact}, Lemma~\ref{T:lem:block-interp-H}, and Proposition~\ref{T:prop:equidist-H} in hand, the remaining steps of~\cite[Sections~10--11]{Lichtman2026} are adapted to $H - mn$ as follows.
+
+\begin{enumerate}[label=\textbf{Step \arabic*.}]
+  \item \textbf{Position boundaries and mesh averaging (\cite[Proposition~10.2]{Lichtman2026}).}
+  Writing $\sx = As$ and $\sy = B_0 t_0$, the box condition $\widetilde{G}_H \sw \in B$ reads
+  \[
+    s\,\tau(\sw) \in [1, 16], \qquad t_0\,\tau(\sw) - \frac{H}{A B_0 s}\,w_2 \in [1, 2].
+  \]
+  Because $|w_2| \le 96 DY$ (from Lemma~\ref{T:lem:block-interp-H}) and $A B_0 = DY X \ge DYH \cL^{-2}$, we have $|H w_2 / (A B_0)| \ll \cL^2 = H^{o(1)}$. Every boundary derivative in $s, t_0, \widetilde{r}$ is bounded by $H^{o(1)}$, and the path modulus $S = \prod_{p : J_p \neq \varnothing} p$ satisfies $\log S + \log \mathfrak{W}_R \ll_k \cL^{\varrho + \beta + \jmath + o(1)} = o(\cL)$ (noting $\gcd(S, H) = 1$ by \eqref{T:eq:H-coprime-intervals}). Taking mesh side $h = H^{-c_0\delta/8}$ in Proposition~\ref{T:prop:equidist-H} gives
+  \[
+    \frac{\mathcal{T}_R}{A B_0} = \frac{1}{\zeta(2)} \int_1^{16}\int_1^2\int_0^1 \mathcal{M}_R(As, B_0 t_0, \widetilde{r})\,d\widetilde{r}\,dt_0\,ds + O_E(\cL^{-2ER}),
+  \]
+  and the one-edge version likewise proves Lemma~9.4 of~\cite{Lichtman2026} (removing bad states).
+
+  \item \textbf{Unlinked minor-arc operator norm (\cite[Section~11]{Lichtman2026}).}
+  For fixed $(\sx, \sy, \widetilde{r})$ and shared product $d$, the relative kernel $\widetilde{H}^{\rm min}(-H\det(\sw,\sw')/d; a, b)$ depends only on $\det(\sw, \sw')/d$ and $(a,b)$ (with the sign flip $\det(\sw,\sw')/d = a - b$ absorbed identically either by $\theta \mapsto -\theta$ since $\fm_\theta = -\fm_\theta$ and $\psi_1$ is even, or by the unimodular column change $\widetilde{G}_H^+ = \widetilde{G}_H\bigl(\begin{smallmatrix} 1 & 1 \\ 0 & -1 \end{smallmatrix}\bigr)$ of~\cite[Remark~11.1]{Lichtman2026}, giving $\det \widetilde{G}_H^+ = +H$, $\widetilde{r}_+ = 1 - \widetilde{r}$, and $\det(\sw,\sw')/d = b - a$). Since $w_2'/\tau(\sw') - w_2/\tau(\sw) = \det(\sw,\sw')/(\tau(\sw)\tau(\sw')) \ll DY$ gives bounded block adjacency and $\chi(\sw) = \ind_{\widetilde{G}_H\sw \in B}$ acts as a bounded diagonal endpoint multiplier $\|\chi\|_\infty \le 1$, the Fourier operator bound of~\cite[Section~11]{Lichtman2026} gives
+  \[
+    \|\sE_j^{\mathrm{unlink, min}}\| \ll_k \cL^{\beta - A_0} + Y^{-1/10}\log Y.
+  \]
+
+  \item \textbf{Returning-prime linked-step window (\cite[Section~11]{Lichtman2026}).}
+  For a returning prime $p \in \cP_{i_*}^{(H)}$ ($i_* = \max I$), set $c = bd$ and $U = ad/p$. By Lemma~\ref{T:lem:G-tilde-exact}(ii), the raw relative determinant is
+  \[
+    j_1 = \det(\sw, \sw') = d(a - b) = p U - c \equiv -c \not\equiv 0 \pmod p.
+  \]
+  Writing $\sw' = j_1 \widehat{\sw} + j_0 \sw$ with $\det(\sw, \widehat{\sw}) = 1$, the prescribed line $\ell_p \in \PP^1(\F_p)$ pins $j_0 \equiv j_* \pmod p$ independently of $U$. By Lemma~\ref{T:lem:G-tilde-exact}(iii), $\rho := \tau(\widehat{\sw})/\tau(\sw) \equiv \widetilde{r}_{\widetilde{G}_H\sw} \pmod 1$, and the first-coordinate position restriction $\tau(\sw')/\tau(\sw) = j_0 + (pU - c)\rho \in [1/16, 16]$ forces
+  \[
+    U\rho \in \frac{-j_* + c\rho + [1/16, 16]}{p} \pmod 1,
+  \]
+  an interval of length $< 16/p \le 16 e^{-\lambda_{i_*}}$. The second good-state test separates distinct $U$ by $\ge 100 e^{-\lambda_{i_*}}$, leaving at most one admissible $U$ (and the second-coordinate indicator $\sy' \in [B_0, 2B_0]$ can only decrease the count). Swapping $\sw \leftrightarrow \sw'$ negates $\det(\sw,\sw')$ and exchanges $a \leftrightarrow b$ and $S \leftrightarrow I$, so the adjoint $\sE_j^*$ obeys the exact same window bound when $I = \varnothing, S \neq \varnothing$. Hence $\|\sE_j^{\mathrm{link, raw}}\| \ll_k \cL^{1 - \jmath k/2} + O_A(\cL^{-A})$ and $\|\sE_j^{\mathrm{link, maj}}\| \ll_A \cL^{-A}$ hold verbatim.
+
+  \item \textbf{Collision-rank assembly (\cite[Proposition~9.6]{Lichtman2026}).}
+  The prime-lifetime collision-rank expansion of~\cite[Section~11]{Lichtman2026} operates entirely on the relative Hilbert space at fixed $(\sx, \sy, \widetilde{r})$ and gives $\mathcal{M}_R(\sx,\sy,\widetilde{r}) \ll \cL^{-2R(E_0+4)}$, hence $\mathcal{T}_R / (A B_0) \ll \cL^{-2R E_0}$. Inserting this into Lemma~\ref{T:lem:block-interp-H} yields $|\langle f_D, \sA_D f_D \rangle| \ll_k D Y X \cL^{-E_0 + 4C}$ (using $(DY)^{1/(2R)} = O_k(1)$ since $\beta + \jmath < \varrho$), and summing over $O_k(\cL)$ dyadic scales $D$ establishes \eqref{T:eq:min-goal}.
+\end{enumerate}
+
+Combining \eqref{T:eq:maj-goal} and \eqref{T:eq:min-goal} with Proposition~\ref{T:prop:typeI} completes the proof of \cref{T:prop:typ-qrh} for $\mu$.
+
+\subsection{The Liouville function}
+
+For the Liouville function we replace $\mu(m) R_z(m)$ by $\lambda(m) R_z(m)$ throughout Sections~\ref{T:sec:typeI}--\ref{T:sec:minor-closure}. Only three elementary adjustments occur:
+\begin{enumerate}[label=(\roman*)]
+  \item In Ramar\'e's identity (Section~\ref{T:sec:ramare}), excluding $p^2 \mid H - mn$ for $p \in \cP_0^{(H)}$ still costs $O_A(H\cL^{-A})$, and on the remaining integers $\lambda((H-mn)/a) = (-1)^k \lambda(H-mn)$ holds identically.
+  \item In Vaughan's identity (Section~\ref{T:sec:typeI}), the Dirichlet inverse of $\nu_\lambda(n) = \lambda(n) R_z(n)$ is $\mu^2(n) R_z(n)$ (since $\sum \lambda(n) n^{-s} = \zeta(2s)/\zeta(s)$). In Type~I, writing $\mu^2(h) = \sum_{d^2 \mid h} \mu(d)$ and truncating at $d \le \cL^{A+4}$ (cost $O_A(H\cL^{-A})$) reduces $S_{\rm I}$ to the weighted Bombieri--Vinogradov theorem for $\lambda$ (which follows directly from $\lambda(v) = \sum_{e^2 \mid v} \mu(v/e^2)$ truncated at $e \le \cL^{A+4}$ and~\cite[Lemma~5.4]{Lichtman2026}).
+  \item In the major arcs (Section~\ref{T:sec:major}), the identity $\lambda(m) R_z(m) = \sum_{d^2 \mid m,\, P^-(d) > z} \mu(m/d^2) R_z(m/d^2)$ shows that all $d > 1$ satisfy $d > z$, contributing at most $M \sum_{d > z} d^{-2} \ll M/z \ll_A M\cL^{-A}$. Thus $M_\lambda(\chi, t) = M_\mu(\chi, t) + O_A(M\cL^{-A})$ directly.
+\end{enumerate}
+Hence \cref{T:prop:typ-qrh} holds for $\lam$ as well.
