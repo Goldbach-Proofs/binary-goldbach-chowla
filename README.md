@@ -2,7 +2,7 @@
 
 This repository contains a Lean 4 formalized proof of the binary **Corrádi–Kátai conjecture**. The reflected Liouville correlation is $o(N)$ as $N$ runs through all positive integers, including odd and even targets. The development also proves the Möbius analogue and quantitative bounds for both correlations. The proofs use `New.grh`, a theorem from the accompanying Dirichlet $L$-function GRH formalization. The upstream Dirichlet GRH proof has passed independent formal verification. [Verification records](https://math.mit.edu/~drew/shortgrh/)
 
-[Paper PDF / 论文 PDF](paper/main.pdf) · [LaTeX source / 论文源码](paper/main.tex) · [Lean statements](Results.lean) · [Independent Linux reproduction](https://github.com/Goldbach-Proofs/binary-goldbach-chowla/discussions/3) · [Zenodo v1.0.0](https://doi.org/10.5281/zenodo.24971842)
+[Paper PDF / 论文 PDF](paper/main.pdf) · [LaTeX sources / 论文源码](paper/) · [Lean statements](Results.lean) · [Independent Linux reproduction](https://github.com/Goldbach-Proofs/binary-goldbach-chowla/discussions/3) · [Zenodo v1.0.0](https://doi.org/10.5281/zenodo.24971842)
 
 Alternative spellings include **Corradi-Katai conjecture** and **Corradi and Katai conjecture**. [Original statement in modern notation, equation (1.6)](https://arxiv.org/html/2608.13266v1#S1.SS2)
 
@@ -47,13 +47,31 @@ Cite the archived software version using its version DOI.
 
 ## 论文 / Preprint
 
-**A Lean Formalization of the Binary Corrádi–Kátai Conjecture**
+**A formal proof of the Corrádi–Kátai conjecture under the generalized Riemann hypothesis**
 
-Contributors from the Goldbach Open Conjecture Platform
+Yongkang Li, Yuchang Liu, Zhengwang Luo
 
-预印本给出全整数与偶数定理的精确陈述、反射分解和 Type I/II 证明路线、与 Karalis–Cleveland 手稿的关系，以及独立构建与公理审计的复现方法。英文 LaTeX 源码可单独编译。 [预印本 PDF](paper/main.pdf) · [LaTeX 源码](paper/main.tex)
+[v1.0.2](https://github.com/Goldbach-Proofs/binary-goldbach-chowla/releases/tag/v1.0.2) 收录的[扩充版论文](paper/main.pdf) 介绍全整数与偶数定理、反射分解和 Type I/II 估计，并按 Lean 模块列出贡献者。[v1.0.0 预印本](https://github.com/Goldbach-Proofs/binary-goldbach-chowla/blob/v1.0.0/paper/main.pdf) 使用集体署名 Contributors from the Goldbach Open Conjecture Platform。
 
-The preprint states the all-integer and even-target theorems, describes the reflected decomposition and Type I/II estimates, compares contemporaneous manuscripts, and records the reproducible Lean audit. [Preprint PDF](paper/main.pdf) · [Self-contained LaTeX source](paper/main.tex)
+The [expanded paper](paper/main.pdf) in [v1.0.2](https://github.com/Goldbach-Proofs/binary-goldbach-chowla/releases/tag/v1.0.2) describes the all-integer and even-target theorems, the reflected decomposition and Type I/II estimates. It credits individual contributors by Lean module. The [v1.0.0 preprint](https://github.com/Goldbach-Proofs/binary-goldbach-chowla/blob/v1.0.0/paper/main.pdf) uses the collective byline Contributors from the Goldbach Open Conjecture Platform.
+
+编译完整论文需要 [正文](paper/main.tex)、[附录](paper/typical.tex)和[参考文献](paper/refs.bib)，以及含 pdfLaTeX、BibTeX、`amsart`、`amsplain` 和正文导言区所列宏包的 TeX 发行版。在仓库根目录用 `sh` 运行以下命令，在临时目录中生成 PDF 并打印路径。
+
+To build the full paper, keep [main.tex](paper/main.tex), [typical.tex](paper/typical.tex) and [refs.bib](paper/refs.bib) together. Use a TeX distribution with pdfLaTeX, BibTeX, `amsart`, `amsplain` and the packages listed in the preamble of `main.tex`. Run these commands in `sh` from the repository root to build in a temporary directory and print the PDF path.
+
+```sh
+(
+  set -e
+  out=$(mktemp -d)
+  cp paper/main.tex paper/typical.tex paper/refs.bib "$out/"
+  cd "$out"
+  pdflatex -halt-on-error main.tex
+  bibtex main
+  pdflatex -halt-on-error main.tex
+  pdflatex -halt-on-error main.tex
+  printf '%s\n' "$PWD/main.pdf"
+)
+```
 
 ## 证明了什么猜想 / What conjecture is proved?
 
@@ -180,20 +198,32 @@ The reproducible Lean evidence consists of the proof terms in the source, the pi
 
 All results depend on the vendored GRH formalization through the community modules for reflected exceptional pairs, typical cancellation, Möbius complements and large shifts, Farey hyperbola rectangles, and progression errors. Levent Alpöge and Claude released the work on 2026-11-20. Andrew Sutherland published independent verification records covering both classical RH and Dirichlet GRH. The joint statement by Lean FRO and the Mathlib Initiative confirms the Lean statement and proof of classical RH. Further mathematical exposition is ongoing. [Independent verification records](https://math.mit.edu/~drew/shortgrh/) · [Lean community statement](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/) · [Vendored GRH README](Migrated/lsernau/grh-lean/grh_show_term/README.md)
 
-Lean is pinned to `v4.36.0` and Mathlib to `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`.
+项目锁定 Lean `v4.36.0` 和 Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。以下命令使用 `sh`、Git、Lake 和 ripgrep（`rg`）。
+
+Lean is pinned to `v4.36.0` and Mathlib to `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`. The commands below use `sh`, Git, Lake and ripgrep (`rg`).
 
 ```sh
-git clone https://github.com/Goldbach-Proofs/binary-goldbach-chowla.git
-cd binary-goldbach-chowla
-lake exe cache get
-lake build
-lake env lean Audit.lean
-rg -n '\bsorry\b' Results.lean Audit.lean Conjectures Migrated/lsernau/grh-lean/grh_show_term/src
+(
+  set -e
+  git clone https://github.com/Goldbach-Proofs/binary-goldbach-chowla.git
+  cd binary-goldbach-chowla
+  lake exe cache get
+  lake build
+  lake env lean Audit.lean
+  scan_status=0
+  rg -n '\bsorry\b' Results.lean Audit.lean Conjectures \
+    Migrated/lsernau/grh-lean/grh_show_term/src || scan_status=$?
+  case "$scan_status" in
+    1) exit 0 ;;
+    0) exit 1 ;;
+    *) exit "$scan_status" ;;
+  esac
+)
 ```
 
-核验时，每个 `#print axioms` 应只列出 `propext`、`Classical.choice`、`Quot.sound`。源码扫描应无匹配。Windows 内存紧张时可先在 PowerShell 设置 `$env:LEAN_NUM_THREADS = '3'`。
+请手动核对全部十项 `#print axioms` 输出，每项应只列出 `propext`、`Classical.choice`、`Quot.sound`。源码扫描无匹配时，上述命令将 `rg` 的退出码 1 转为成功（0）。有匹配时打印匹配行并返回 1，扫描出错时保留原错误码。Windows 内存紧张时可先在 PowerShell 设置 `$env:LEAN_NUM_THREADS = '3'`。
 
-Each `#print axioms` should list only `propext`, `Classical.choice`, and `Quot.sound`. The source scan should find no matches. On Windows, set `$env:LEAN_NUM_THREADS = '3'` in PowerShell if memory is limited.
+Manually check all ten `#print axioms` results. Each should list only `propext`, `Classical.choice`, and `Quot.sound`. When the source scan finds no matches, the block maps `rg` exit status 1 to success (0). It prints any matches and returns 1, and preserves the original status on scan errors. On Windows, set `$env:LEAN_NUM_THREADS = '3'` in PowerShell if memory is limited.
 
 ## Credits / 署名
 
